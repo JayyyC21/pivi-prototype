@@ -1,0 +1,500 @@
+{
+const $ = s => document.querySelector(s);
+const S = { flow: null, i: 0, scr: null, seg: 'eb', ok: true, c5: 'a', t1done: false, sheet: null, timers: [], typed: '', free: false, drawer: false };
+const scrEl = $('#screen');
+
+const sb = (w) => `<div class="sb ${w ? 'w' : ''}"><span>9:41</span><span class="ic"><svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.5a9.5 9.5 0 0 1 13 0M4 7.3a5.6 5.6 0 0 1 8 0"/><circle cx="8" cy="10" r=".9" fill="currentColor"/></svg><svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="22" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="19" height="9" rx="2" fill="currentColor"/><path d="M24.5 4.5v4" stroke="currentColor" stroke-linecap="round" opacity=".5"/></svg></span></div>`;
+/* ---------- small parts (khớp component trên page UX Flow) ---------- */
+const hi = w => `<div class="home-ind ${w ? 'w' : ''}"></div>`;
+/* pvcb-icons/eye-open, eye-splash (Type=outline, Corporation Design System) */
+const EYE_ON = '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 14.08C13.1516 14.08 14.08 13.1516 14.08 12C14.08 10.8484 13.1516 9.91998 12 9.91998C10.8484 9.91998 9.92001 10.8484 9.92001 12C9.92001 13.1516 10.8484 14.08 12 14.08ZM12 15.58C13.98 15.58 15.58 13.98 15.58 12C15.58 10.02 13.98 8.41998 12 8.41998C10.02 8.41998 8.42001 10.02 8.42001 12C8.42001 13.98 10.02 15.58 12 15.58Z"/><path fill-rule="evenodd" d="M20.0654 13.6717L20.0667 13.6698C20.3216 13.2921 20.5 12.6902 20.5 12C20.5 11.3098 20.3216 10.7079 20.0667 10.3302L20.0654 10.3283C17.9443 7.17393 15.0103 5.5 12 5.5C8.98971 5.5 6.05566 7.17393 3.93458 10.3283L3.93325 10.3302C3.67839 10.7079 3.5 11.3098 3.5 12C3.5 12.6902 3.67839 13.2921 3.93325 13.6698L3.93458 13.6717C6.05566 16.8261 8.98971 18.5 12 18.5C15.0103 18.5 17.9443 16.8261 20.0654 13.6717ZM21.3102 14.5088C18.9699 17.9891 15.6076 20 12 20C8.39244 20 5.03015 17.9891 2.68983 14.5088C1.77006 13.1456 1.77006 10.8544 2.68983 9.49124C5.03015 6.01088 8.39244 4 12 4C15.6076 4 18.9699 6.01088 21.3102 9.49124C22.2299 10.8544 22.2299 13.1456 21.3102 14.5088Z"/></svg>';
+const EYE_OFF = '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M21.515 4.29526C21.8161 4.01085 21.8297 3.53617 21.5453 3.23503C21.2609 2.9339 20.7862 2.92033 20.485 3.20474L17.7084 5.82711C15.985 4.64283 14.041 4 12.0327 4C8.41333 4 5.04005 6.07407 2.69209 9.66382C1.7693 11.0698 1.7693 13.433 2.69209 14.839C3.41184 15.9377 4.23685 16.9026 5.13113 17.7057L2.48503 20.2047C2.1839 20.4892 2.17033 20.9638 2.45474 21.265C2.73915 21.5661 3.21383 21.5797 3.51497 21.2953L21.515 4.29526ZM6.22584 16.6718L8.61648 14.4139C8.59343 14.3669 8.57066 14.3207 8.54822 14.2753L8.54811 14.275L8.54808 14.275C8.24267 13.6561 8 13.1644 8 12.245C8 9.8977 9.78611 8 11.9953 8C12.9248 8 13.7761 8.33645 14.4539 8.90085L16.589 6.8843C15.1656 5.97333 13.6109 5.5 12.0327 5.5C9.02987 5.5 6.08467 7.21729 3.94741 10.4849L3.94612 10.4869C3.68264 10.8883 3.5 11.5249 3.5 12.2514C3.5 12.9779 3.68264 13.6145 3.94611 14.016L3.94683 14.0171C4.62555 15.0531 5.39948 15.9457 6.22584 16.6718ZM13.5086 9.79356C13.0738 9.48846 12.5557 9.31247 11.9953 9.31247C10.4683 9.31247 9.23529 10.6226 9.23529 12.245C9.23529 12.7897 9.32603 13.0106 9.57 13.5134L13.5086 9.79356ZM9.67969 18.2443C9.40992 18.1775 9.12187 18.2416 8.91793 18.4304C8.49344 18.8235 8.62925 19.5209 9.18897 19.6672C10.0225 19.8851 10.8815 20 11.7501 20C15.4478 20 18.8941 17.9773 21.2929 14.4765C22.2357 13.1053 22.2357 10.8006 21.2929 9.4295C21.0969 9.14271 20.8907 8.8653 20.6783 8.59728C20.4146 8.2646 19.9245 8.23898 19.613 8.5274C19.3163 8.80211 19.2923 9.26094 19.5421 9.57888C19.7207 9.80624 19.8923 10.0386 20.0546 10.276L20.0569 10.2793C20.3184 10.6596 20.5 11.2627 20.5 11.953C20.5 12.6433 20.3184 13.2464 20.0569 13.6266L20.0555 13.6286C17.8816 16.8013 14.8634 18.5 11.7501 18.5C11.0526 18.5 10.3586 18.4126 9.67969 18.2443ZM15.4541 12.0112C15.8162 12.0779 16.0556 12.4256 15.9888 12.7876C15.6929 14.3927 14.3927 15.6929 12.7876 15.9888C12.4256 16.0556 12.0779 15.8162 12.0112 15.4541C11.9444 15.0921 12.1838 14.7444 12.5459 14.6777C13.6073 14.482 14.482 13.6073 14.6777 12.5459C14.7444 12.1838 15.0921 11.9444 15.4541 12.0112Z"/></svg>';
+const spk = (s = 14) => `<svg width="${s}" height="${s}" viewBox="0 0 14 14"><path d="M7 1.17L8.28 5.72L12.83 7L8.28 8.28L7 12.83L5.72 8.28L1.17 7L5.72 5.72Z" fill="currentColor"/></svg>`;
+const chev = (s = 16, c = '#6B6B72') => `<span class="chv" style="color:${c}">${IL('chev', s)}</span>`;
+const hdr = (back = 'BACK', dot = false) => `<div class="hd"><button class="gl" data-act="${back}" aria-label="Quay lại">${ICON.back}</button><button class="pill" data-act="bal"><img src="assets/logo.png" alt=""><span>Số dư</span><b class="bv">••••••</b><i class="eye">${EYE_OFF}</i></button><span class="sp"></span><button class="gl" data-act="menu" aria-label="Menu hội thoại">${ICON.more}${dot ? '<i class="dot"></i>' : ''}</button></div>`;
+const hdrT = (t, s, back = 'BACK') => `<div class="hd pv"><button class="gl" data-act="${back}" aria-label="Quay lại">${ICON.back}</button><div class="tt"><b>${t}</b><small>${s}</small></div></div>`;
+const hdrPivi = (back = 'BACK') => hdrT('Pivi', 'Trợ lý tài chính của anh', back);
+const eb = (t, small) => `<div class="eb ${small ? 's' : ''} a">${spk(small ? 12 : 14)}<span>${t}</span></div>`;
+const t36 = (t, st = true) => `<div class="t36 ${st ? 'st' : 'a'}">${t}</div>`;
+const srcp = t => `<div class="srcp a">${IL('info', 14, '#6B6B72')}${t}</div>`;
+const inp = (ph = 'Hỏi hoặc ra lệnh cho Pivi', to = 'WA') => `<button class="in" data-act="input" data-to="${to}"><img src="assets/pivi-icon.png" alt=""><span class="t">${ph}</span><span class="mic" data-act="mic" role="button" aria-label="Nói">${ICON.wave}</span></button>`;
+const chips = (a, cls = '') => a.length ? `<div class="chips">${a.map(c => `<button class="chip ${cls}" data-act="${c[1] || 'noop'}" ${c[2] ? `data-to="${c[2]}"` : ''}>${c[0]}</button>`).join('')}</div>` : '';
+const foot = (ph, ch = [], chcls) => `<div class="ft">${chips(ch, chcls)}${inp(ph)}</div>`;
+const note = t => `<div class="nt a">${IL('info', 16, '#6B6B73')}${t}</div>`;
+const arrowR = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111113" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10h13M11.5 5l5 5-5 5"/></svg>';
+const slider = (label, act, fid) => fid
+  ? `<div class="sl fid"><span class="lab">Đang mở Face ID…</span><div class="knob">${arrowR}</div></div>`
+  : `<div class="sl" data-slide="${act}"><div class="fill"></div><span class="lab">${label}</span><span class="arr">›››</span><div class="knob">${arrowR}</div></div>`;
+const rows = r => r.map(x => `<div class="rw"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+const mascot = (size, mood = 'Mặc định', blink = true) => `<span class="masc" style="width:${size}px;height:${size * 153 / 176}px"><img src="assets/pivi-body.png" alt="Pivi"><svg viewBox="0 0 176 153"><g class="${blink && mood === 'Mặc định' ? 'blink' : ''}">${EYES[mood]}</g></svg></span>`;
+const ck = (c = '#111113', s = 16) => `<span style="width:${s}px;height:${s}px;display:inline-grid;color:${c}">${ICON.ok.replace('width="18" height="18"', `width="${s}" height="${s}"`)}</span>`;
+/* màn chat: nền trường màu vàng, header, thân cuộn, chân (chip + ô nhập) */
+const chat = ({ top = hdr(), body = '', ft = foot(), extra = '' }) => `<div class="scr chat"><div class="chatwrap chat">${sb()}${top}<div class="bd">${body}</div>${ft}<div class="dim" data-act="closedrawer"></div></div>${extra}${hi()}</div>`;
+const faceid = (t = 'Face ID') => `<div class="fid-ov"><div class="fid-box"><div class="ic"><span class="fa">${ICON.faceid}</span><svg class="okk" viewBox="0 0 64 64" fill="none" stroke="#111113" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 33l10 10 22-24"/></svg></div><span>${t}</span></div></div>`;
+
+/* ---------- screens ---------- */
+const SC = {};
+
+/* Widget ngoài app (W1, W1b, W1c) */
+const WPG = [['HỎI PIVI', 'Anh cần Pivi giúp gì hôm nay?', 'Hỏi Pivi', 'WA'], ['PIVI GỢI Ý', 'Gửi góp 2 tr cho quỹ học?', 'Xem', 'C5b'], ['PIVI NHẮC', 'Hoá đơn điện 1,24 tr, hạn 20/12', 'Thanh toán', 'C5c']];
+const widget = () => `<div class="wg a">
+  <div class="nc"><div class="pages" id="wpages">${WPG.map((p, i) => `<div class="pg"><small>${spk(9)}${p[0]}</small><div class="q">${p[1]}</div><button class="b32 ${i ? '' : 'hot'}" data-act="go" data-to="${p[3]}">${p[2]}</button></div>`).join('')}</div>
+  <div class="vd"><i class="on"></i><i></i><i></i></div></div>
+  <div class="tiles"><button class="tile" data-act="go" data-to="HOME"><span>${ICON.send}</span>Chuyển tiền</button><button class="tile" data-act="toast" data-msg="Quét QR nằm ngoài phạm vi bản demo này."><span>${ICON.qr}</span>Quét QR</button></div>
+</div>`;
+SC.HS = () => `<div class="scr wall">${sb(1)}${widget()}${hi()}</div>`;
+SC.W1 = SC.HS;
+
+const lock = (time, title, text, btns) => `<div class="scr wall">${sb(1)}<div class="lock"><p>Thứ Hai, 25 tháng 11</p><h2>${time}</h2></div>
+  <div class="ntf"><div class="h"><img src="assets/logo.png" alt="">PVConnect · ${title}<span>bây giờ</span></div><p>${text}</p><div class="act">${btns.map(b => `<button class="${b[4] ? 'y' : ''}" data-act="${b[1]}" ${b[2] ? `data-to="${b[2]}"` : ''} ${b[3] ? `data-msg="${b[3]}"` : ''}>${b[0]}</button>`).join('')}</div></div>${hi()}</div>`;
+SC.TB1 = () => lock('09:12', 'Pivi đã xong', 'Pivi đã so sánh xong 3 cách gửi tiết kiệm cho con. Anh xem rồi chọn nhé.', [['Xem kết quả', 'go', 'T1-3', '', 1]]);
+SC.TB2 = () => lock('09:15', 'Cần anh duyệt', 'Mở sổ gửi góp cho con: trích 2.000.000 đ vào ngày lương mỗi tháng, 12 tháng.', [['Để sau', 'toast', '', 'Pivi giữ nguyên thông tin đã điền và nhắc lại sau.'], ['Xem và duyệt', 'go', 'T1-4', '', 1]]);
+SC['T3-4'] = () => lock('08:00', 'Pivi báo trước', 'Ngày 28 số dư có thể không đủ cho lịch trích 2 triệu. Anh muốn dời sang ngày lương về?', [['Giữ nguyên', 'toast', '', 'Giữ lịch cũ: Pivi trích đúng ngày đã hẹn như bình thường.'], ['Dời lịch', 'toastgo', 'T3-2a', 'Pivi đã dời lịch trích sang ngày lương về. Ghi vào "Pivi đã làm", dừng được bất cứ lúc nào.', 1]]);
+
+/* Trang chủ (Homepage concept / T1-7) */
+SC.HOME = () => `<div class="scr hm"><div class="sky"><img src="assets/hero.png" alt=""></div>${sb()}
+  <div class="hh"><div class="row"><button class="gl" data-act="toast" data-msg="Trang cá nhân nằm ngoài phạm vi bản demo này."><img src="assets/avatar.png" alt="Anh Minh"></button><button class="gl" data-act="toast" data-msg="Thông báo nằm ngoài phạm vi bản demo này.">${ICON.bell}</button></div>
+  <h1 class="a">Chào buổi sáng <span style="color:#fff">Anh Minh!</span></h1>
+  ${S.t1done ? `<button class="vx a" data-act="go" data-to="C4">${ck('#111113')}Vừa mở sổ gửi góp cho con <b>Xem lại${IL('chev', 15, '#0346B0')}</b></button>` : ''}
+  <div class="a hin ${S.t1done ? 'after' : ''}">${inp('Hỏi hoặc ra lệnh cho Pivi', 'C1')}</div></div>
+  <div class="paper"><div class="bal a"><small>Tổng số dư ${ICON.eye}</small><div>128.450.000 ₫</div></div>
+  <div class="acts a"><button class="y" data-act="go" data-to="WA">${ICON.send}Chuyển tiền</button><button data-act="toast" data-msg="Quét QR nằm ngoài phạm vi bản demo này.">${ICON.qr}QR</button></div>
+  <div class="cap a">Dịch vụ</div><div class="svc a"><span>Hoá đơn</span><span>Nạp ĐT</span><span>Tiết kiệm</span><span>Tất cả</span></div>
+  <div class="cap a">Dành cho bạn</div><img class="banner a" src="assets/banner.png" alt="PV OIL ưu đãi: hoàn 5% khi đổ xăng bằng thẻ PVConnect, đến 31/12/2026"></div>
+  <div class="tfade"></div>
+  <div class="tabbar"><div class="home">${ICON.tabhome}Trang chủ</div><span class="t">${ICON.tabcard}</span><span class="t"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#5F5F66" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.2 2.4"><circle cx="11" cy="11" r="7.5"/></svg></span><span class="t">${ICON.tabset}</span></div>${hi()}</div>`;
+SC['T1-7'] = () => { S.t1done = true; return SC.HOME(); };
+
+/* Vào chat bằng bàn phím (WA) và voice (WB) */
+const kb = () => `<div class="kb">${['qwertyuiop', 'asdfghjkl'].map(r => `<div class="r">${[...r].map(k => `<button data-key="${k}">${k}</button>`).join('')}</div>`).join('')}
+  <div class="r r3"><button class="fn" data-key="shift">⇧</button><span class="mid">${[...'zxcvbnm'].map(k => `<button data-key="${k}">${k}</button>`).join('')}</span><button class="fn" data-key="del">⌫</button></div>
+  <div class="r r4"><button class="fn n123">123</button><button class="sp" data-key=" ">dấu cách</button><button class="go" data-act="send">Gửi</button></div></div>`;
+SC.WA = () => `<div class="scr chat"><div class="chatwrap chat">${sb()}${hdr()}<div class="bd">${eb('Chào anh Minh', 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div></div>
+  <div class="ft" style="padding-bottom:12px"><div class="in focus"><img src="assets/pivi-icon.png" alt=""><input id="q" autocomplete="off" inputmode="none" enterkeyhint="send" placeholder="Anh cần Pivi giúp gì?" aria-label="Nhập câu hỏi"><button class="mic" data-act="mic" aria-label="Nói">${ICON.wave}</button></div></div>${kb()}</div>${hi()}</div>`;
+SC.WB = () => `<div class="scr chat"><div class="chatwrap chat">${sb()}${hdr()}<div class="bd">${eb('Pivi đang nghe…', 1)}<div class="vt" id="vt">${'Chuyển cho mẹ 2 triệu'.split(' ').map(w => `<span>${w} </span>`).join('')}</div><p class="vsub">Cứ nói tự nhiên, Pivi sẽ hỏi lại nếu chưa rõ.</p></div>
+  <div class="vo"><div class="glow"></div><div class="ring"></div><button class="orb" data-act="go" data-to="W4b" aria-label="Chạm để gửi">${[10, 18, 28, 18, 10].map((h, i) => `<i style="height:${h}px;animation-delay:${i * .13}s"></i>`).join('')}</button>
+  <button class="gl side" style="left:38px" data-act="go" data-to="WA" aria-label="Chuyển sang gõ">${ICON.keyboard}</button><button class="gl side" style="right:38px" data-act="BACK" aria-label="Dừng nghe"><svg viewBox="0 0 22 22" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8.25"/><path d="M8.4 8.4l5.2 5.2M13.6 8.4l-5.2 5.2"/></svg></button><span class="cap2">Chạm để gửi</span></div></div>${hi()}</div>`;
+
+/* C1 · vào từ lối chung */
+const SUG = [['send', 'Gửi góp 2 triệu cho quỹ học', 'Lương tháng 12 đã về', 'C5b'], ['paper', 'Hoá đơn điện tháng 12', '1.240.000 đ · hạn 20/12', 'C5c'], ['chart', 'Chi tiêu tuần này', 'Ăn uống tăng 18% so với tuần trước', 'T3-2']];
+SC.C1 = () => chat({ top: hdr('BACK', true), body: `${eb('Chào anh Minh', 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div>
+  <div class="lbl a">Pivi gợi ý từ bản tin sáng</div>${SUG.map(x => `<button class="sg a" data-act="go" data-to="${x[3]}"><span class="ic32">${IL(x[0], 20)}</span><span class="tx"><b>${x[1]}</b><small>${x[2]}</small></span>${chev(16)}</button>`).join('')}` });
+SC.C3 = SC.C1;
+
+/* T1 */
+SC['T1-2a'] = () => chat({ top: hdrPivi(), body: `<div class="a" style="margin-top:20px">${mascot(96)}</div><div class="a" style="text-align:center;font-size:20px;line-height:24px;font-weight:700;margin-top:25px">Chào anh Minh, em là Pivi</div><p class="a" style="text-align:center;color:#6B6B72;margin:8px auto 0;font-size:14px;line-height:18px;max-width:310px">Trước khi bắt đầu, đây là cách em làm việc với anh:</p>
+  <div class="lst a" style="margin-top:12px">${[['search', 'Em tự làm', 'Tra số dư, lịch sử giao dịch, nhắc việc, tóm tắt chi tiêu'], ['card', 'Cần anh duyệt bằng Face ID', 'Chuyển tiền, mở sổ, đặt lịch, đổi hạn mức'], ['profile', 'Em chuyển RM', 'Vay, đầu tư, khiếu nại và việc cần tư vấn riêng']].map(x => `<div class="lr" style="align-items:flex-start;padding:18px 0 16px"><span class="ic36" style="margin-top:2px">${IL(x[0], 20)}</span><span class="tx"><b style="font-weight:600">${x[1]}</b><small>${x[2]}</small></span></div>`).join('')}</div>
+  <button class="ybtn a" style="margin-top:20px;background:#FFC709;font-weight:600;border-radius:24px" data-act="go" data-to="T1-2">Đã hiểu, bắt đầu</button><button class="lnk a" style="margin-top:14px" data-act="go" data-to="C8">Chỉnh việc em được tự làm</button>`, ft: '' });
+
+const statusLine = () => `<button class="status a" data-act="go:T1-2b"><i class="sdot"></i><span class="shim">Pivi đang so sánh 3 cách gửi cho con</span>${chev(16)}</button>`;
+const WORK = (anim) => `<div class="cd ${anim ? 'xpand' : 'a'}" style="margin-bottom:4px"><div class="whd"><b>Pivi đang làm</b><button data-act="go:T1-2">Thu gọn</button></div>
+  ${[['Đọc câu hỏi của anh', 'ok'], ['Xem số dư và lịch nhận lương', 'ok'], ['So sánh 3 cách gửi cho con', 'run'], ['Soạn đề xuất, nói rõ cái được và cái mất', 'todo']].map(x => `<div class="wl ${x[1]}"><i class="${x[1]}">${x[1] === 'ok' ? ICON.ok : ''}</i>${x[0]}</div>`).join('')}</div>`;
+SC['T1-2'] = () => chat({ body: `${eb('Anh hỏi')}${t36('Gửi tiết kiệm cho con thế nào cho lợi?', false)}<div class="grow"></div>${statusLine()}` });
+SC['T1-2b'] = () => chat({ body: `${eb('Anh hỏi')}${t36('Gửi tiết kiệm cho con thế nào cho lợi?', false)}<div class="grow"></div>${WORK(true)}` });
+
+SC['T1-3'] = () => chat({ body: `${eb('Pivi trả lời')}${t36('Có hai cách hợp với mục tiêu dài hạn của anh')}${srcp('Biểu lãi suất PVcomBank · cập nhật 09:00, 20/12')}
+  <div class="cd p20 a" style="margin-top:16px;padding:18px 16px 16px"><h4 style="font-size:17px;line-height:20px;padding-left:4px">Gửi góp hay linh hoạt?</h4>
+  <div style="display:grid;grid-template-columns:1fr 158px;gap:8px;margin-top:14px">
+   <div style="padding:30px 10px 0;display:grid;gap:16px;align-content:start"><b style="font-size:15px;font-weight:600;line-height:18px">Linh hoạt</b>${[['Lãi', '3,1%/năm'], ['Rút sớm', 'Rút lúc nào cũng được'], ['Kỷ luật', 'Tự nhớ gửi']].map(x => `<div style="font-size:12px;line-height:14px;color:#6B6B73">${x[0]}<div style="font-size:13px;line-height:16px;font-weight:500;color:#111113;margin-top:2px">${x[1]}</div></div>`).join('')}</div>
+   <button class="hot big" data-act="go" data-to="T1-4" style="background:#FFF6D6;border-radius:18px;padding:10px 12px 16px;text-align:left;display:grid;gap:16px;align-content:start;height:212px"><span style="font-size:10px;line-height:12px;font-weight:600;margin-bottom:-8px">PIVI GỢI Ý</span><b style="font-size:15px;font-weight:600;line-height:18px">Gửi góp</b>${[['Lãi', '5,2%/năm'], ['Rút sớm', 'Mất lãi'], ['Kỷ luật', 'Tự trích hằng tháng']].map(x => `<div style="font-size:12px;line-height:14px;color:#6B6B73">${x[0]}<div style="font-size:13px;line-height:16px;font-weight:500;color:#111113;margin-top:2px">${x[1]}</div></div>`).join('')}</button>
+  </div></div><div class="grow"></div>`, ft: foot('Hỏi thêm Pivi', [['Hữu ích', 'chipmsg'], ['Chưa đúng', 'chipmsg']]) });
+
+const confirmCard = (title, r, fid) => `<div class="cd a"><h4>${title}</h4>${rows(r)}${slider('Trượt để xác nhận', 'fid', fid)}</div>${note('Pivi có thể nhầm, anh kiểm tra trước khi trượt.')}`;
+const confirmT1 = fid => chat({ body: `${eb('Pivi đã điền sẵn từ những gì anh vừa nói')}${t36('Anh xem lại rồi xác nhận nhé', !fid)}<div class="grow"></div>
+  ${confirmCard('Gửi góp cho con', [['Số tiền', '2.000.000 ₫ / kỳ'], ['Ngày trích', 'Ngày lương về'], ['Kỳ hạn', '12 tháng'], ['Mục tiêu', 'Học phí cho con']], fid)}`, ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid() : '' });
+SC['T1-4'] = () => confirmT1(false);
+SC['T1-5'] = () => confirmT1(true);
+SC['T2-2'] = SC['T1-4'];
+SC['T2-3'] = SC['T1-5'];
+
+const progressCard = () => `<div class="cd p20 sh a" style="margin-top:16px"><div class="ph"><b>Quỹ học cho con</b><span class="okb">Đúng tiến độ</span></div>
+  <div class="amt"><b>64 triệu</b><span>/ 100 triệu</span></div><div class="blocks">${Array.from({ length: 20 }, (_, i) => `<i class="${i < 13 ? 'f' : i === 13 ? 'h' : ''}" style="animation:rise .4s ${.3 + i * .03}s both"></i>`).join('')}</div>
+  <div class="pf"><span>64% · tháng này +2 triệu</span><span>Mục tiêu 06/2027</span></div></div>`;
+SC['T1-6'] = () => chat({ top: hdr('HOMEBACK'), body: `${eb('Xong rồi')}${t36('Quỹ học của bé đã bắt đầu. Pivi sẽ báo anh mỗi lần trích.')}${progressCard()}<div class="grow"></div>` });
+
+/* T2 */
+const T2 = {
+  eb: { t: 'Gửi góp theo kỳ lương, Pivi trích ngay khi lương về', c: [['Gửi góp cho con · 12 tháng', '6,2%/năm', 'Được: đều đặn, không phải nhớ. Mất: rút trước hạn thì giảm lãi.', 1], ['Gửi một lần 12 tháng', '6,5%/năm', 'Gửi 24 triệu ngay hôm nay.', 0]] },
+  aff: { t: 'Quỹ học vấn, cân đối cùng danh mục của anh', c: [['Quỹ học vấn trong danh mục', 'Có RM', 'RM nhận việc lớn và đã nắm sẵn cuộc trò chuyện này, anh không phải kể lại.', 1, 'rm'], ['Tự gửi online', '5,9%/năm', 'Gửi ngay trên app, không cần gặp RM.', 0]] },
+  mass: { t: 'Gửi linh hoạt, bắt đầu từ số nhỏ', c: [['Tiết kiệm linh hoạt', 'Linh hoạt', 'Được: rút khi cần. Mất: lãi thấp hơn gửi có kỳ hạn.', 1], ['Gửi góp 6 tháng', '5,1%/năm', 'Mỗi tháng 1 triệu, lãi cao hơn gửi linh hoạt.', 0]] }
+};
+const t2top = d => `${eb('Anh nói: Tôi muốn mở cho con')}${t36(d.t)}<div class="grow"></div>`;
+SC['T2-1'] = () => { const d = T2[S.seg]; return chat({ body: `${t2top(d)}
+  <div class="car a" id="car">${d.c.map(c => `<div class="cd" ${S.seg === 'mass' ? 'style="height:185px"' : ''}><div class="hrow"><h5>${c[0]}</h5><span class="tg">${c[1]}</span></div><p>${c[2]}</p>${c[3] ? `<button class="why" data-act="go:T2-why">Vì sao Pivi gợi ý</button>` : ''}<button class="ch38" data-act="${c[4] === 'rm' ? 'toast' : 'go'}" data-to="T2-2" data-msg="Pivi đã chuyển việc cho RM, kèm tóm tắt cuộc trò chuyện. RM sẽ liên hệ anh trong hôm nay.">Chọn cách này</button></div>`).join('')}</div>
+  <div class="cdots a" id="cdots" style="margin-bottom:6px"><span>1/${d.c.length}</span>${d.c.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` }); };
+SC['T2-why'] = () => chat({ body: `${t2top(T2[S.seg])}<div class="whyc xpand"><div class="whd"><b>Vì sao Pivi gợi ý</b><button data-act="go:T2-1">Thu gọn</button></div>
+  ${['Lương về đều ngày 5 hằng tháng, 3 kỳ gần nhất.', 'Sau các khoản chi cố định, anh còn dư khoảng 4–5 triệu mỗi tháng.', 'Anh nói mục tiêu là quỹ học cho con, nên Pivi chọn kỳ hạn 12 tháng.'].map(x => `<p>${x}</p>`).join('')}
+  <small>Nguồn: sao kê tài khoản lương 3 tháng gần nhất</small><button class="yb44" data-act="go" data-to="T2-2">Chọn phương án này</button></div>` });
+SC['T2-4'] = () => chat({ top: hdr('HOMEBACK'), body: `${eb('Xong rồi')}${t36('Quỹ học của bé đã bắt đầu. Pivi sẽ báo anh mỗi lần trích.')}<div class="grow"></div>
+  <div class="cd a"><div style="display:flex;gap:6px;align-items:center;color:#1E7B45;font-size:15px;line-height:18px;font-weight:600">${ck('#1E7B45', 18)}Đã mở gửi góp cho con</div>${rows([['Kỳ đầu', 'Ngày lương tới'], ['Mỗi kỳ', '2.000.000 ₫']])}</div>` });
+SC['T2-err'] = () => chat({ body: `${eb('Giao dịch đang tạm dừng')}${t36('Tiền của anh vẫn an toàn, chưa bị trừ.')}<div class="grow"></div>
+  <div class="cd a"><h4>Vướng ở đâu</h4><div style="font-size:13px;line-height:18px;color:#8E8E93;margin-top:6px">Vượt hạn mức giao dịch trong ngày.</div></div>
+  <div class="cd a" style="margin:8px 0 4px"><h4>Anh có thể</h4><div style="font-size:13px;line-height:18px;color:#8E8E93;margin-top:6px">Đổi hạn mức ngay, hoặc để Pivi chuyển cho RM.</div><div style="font-size:13px;line-height:16px;color:#6B6B72;margin-top:6px">Pivi không tự nâng hạn mức thay anh. Việc này cần anh xác nhận, hoặc RM hỗ trợ.</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px"><button class="gbtn" data-act="toast" data-msg="Pivi đã gửi RM tóm tắt cuộc trò chuyện, anh không phải kể lại.">Gặp RM</button><button class="ybtn" data-act="toast" data-msg="Đổi hạn mức cần anh xác nhận bằng Face ID.">Đổi hạn mức</button></div></div>` });
+
+/* T3 */
+SC['T3-1'] = () => chat({ body: `${eb('Anh nói: Mỗi kỳ lương trích 2 triệu vào quỹ học cho con')}${t36('Pivi tạo lịch như này cho anh nhé')}
+  <div class="cd a" style="margin-top:16px;padding:18px 16px 20px"><div style="padding-left:4px"><h4 style="font-size:17px;line-height:20px">Gửi góp quỹ học</h4><div style="font-size:13px;line-height:16px;color:#6B6B73;margin-top:4px">2.000.000 đ · ngày lương mỗi tháng</div></div>
+  <div class="tl" style="margin-top:10px;margin-bottom:10px">${[['25/12', 'Lần tới · Pivi tự trích', 1], ['25/01', 'Đã lên lịch'], ['25/02', 'Đã lên lịch'], ['25/03', 'Đã lên lịch']].map(x => `<div class="${x[2] ? 'on' : ''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+  ${slider('Trượt để đặt lịch', 'T3-4')}</div><div class="grow"></div>` });
+const seqB = (k, t, type) => `<div class="${k === 'k' ? 'bk' : 'bp'} q" ${type ? 'data-type="1"' : ''}>${t}</div>`;
+SC['T3-2a'] = () => chat({ top: hdrPivi(), body: `<div class="msgs">${seqB('k', 'Tháng này anh tiêu nhiều nhất vào đâu?')}${seqB('p', 'Để trả lời, em cần đọc giao dịch thẻ và tài khoản của anh. Anh cho phép nhé?', 1)}</div>
+  <div class="cd r20 q" style="margin-top:10px"><h4 style="line-height:19.5px">Cho Pivi dùng dữ liệu chi tiêu?</h4>
+  ${[['paper', 'Em dùng giao dịch 12 tháng gần nhất'], ['chart', 'Để phân loại chi tiêu và nhắc khi vượt mức'], ['info', 'Không chia sẻ ra ngoài PVcomBank'], ['setting', 'Tắt hoặc xoá bất cứ lúc nào trong "Pivi nhớ gì về anh"']].map((x, i) => `<div style="display:flex;gap:10px;align-items:flex-start;margin-top:${i ? 13 : 13}px;font-size:13px;line-height:17px">${IL(x[0], 18)}<span style="padding-top:1px">${x[1]}</span></div>`).join('')}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px"><button style="height:44px;border-radius:22px;background:#FFF6D6;font-size:15px;font-weight:600" data-act="go" data-to="T3-2">Chỉ lần này</button><button style="height:44px;border-radius:22px;background:#FFC709;font-size:15px;font-weight:600" data-act="go" data-to="T3-2">Cho phép</button></div>
+  <button class="lnk" style="width:100%;margin-top:12px" data-act="toast" data-msg="Không sao. Pivi chỉ trả lời dựa trên những gì anh nói.">Không cho phép</button></div><div class="grow"></div>` });
+SC['T3-2'] = () => chat({ body: `${eb('Quản trị tài chính')}${t36('Tháng 11, tiền của anh đi đâu')}${srcp('Giao dịch thẻ và tài khoản · đến 09:00, 18/12')}
+  <button class="cd p20 sh hot big a" style="margin-top:16px;text-align:left;width:100%" data-act="go" data-to="T3-3"><div class="ph"><span style="font-size:13px;font-weight:500;color:#6B6B73">Tháng 11 · 16,3 triệu</span><span class="okb" style="background:#FFEBEB;color:#CC2626">Mua sắm +24%</span></div>
+  <div style="font-size:18px;line-height:21px;font-weight:600;margin-top:14px">Mua sắm online tăng mạnh nhất</div>
+  <div class="sbar"><i style="flex:110;background:#111113"></i><i style="flex:90;background:var(--rad)"></i><i style="flex:112;background:#FFF6D6"></i></div>
+  <div class="lg"><span><i style="background:#111113"></i>Ăn uống</span><span><i style="background:var(--radc)"></i>Mua sắm</span><span><i style="background:#FFF6D6"></i>Hoá đơn</span></div>
+  <div style="font-size:12px;line-height:14px;color:#6B6B73;margin-top:14px">Dựa trên: giao dịch thẻ và tài khoản tháng 11</div></button><div class="grow"></div>`, ft: foot(undefined, [['Hữu ích', 'chipmsg'], ['Chưa đúng', 'go:T3-2b']]) });
+SC['T3-2b'] = () => chat({ top: hdrPivi(), body: `<div class="msgs">${seqB('k', 'Tháng này anh tiêu bao nhiêu?')}${seqB('p', 'Tháng 12 anh đã tiêu 18,4 triệu, nhiều hơn tháng 11 khoảng 2,1 triệu, chủ yếu do ăn uống.', 1)}<div class="srcp q" style="margin:-6px 0 4px">${IL('info', 14, '#6B6B72')}Giao dịch thẻ và tài khoản · đến 09:00, 18/12</div>
+  ${seqB('k', 'Chưa đúng')}${seqB('p', 'Cảm ơn anh. Em sai ở đâu ạ?', 1)}${seqB('k', 'Phân loại')}${seqB('p', 'Em xếp nhầm 1,2 triệu học phí của con vào Ăn uống. Đã sửa lại: tháng 12 ăn uống là 6,1 triệu, học cho con 3,4 triệu.', 1)}</div><div class="grow"></div>`, ft: foot(undefined, [['Xem chi tiết ăn uống', 'chipmsg'], ['So với tháng 11', 'chipmsg']], 'y') });
+SC['T3-3'] = () => chat({ body: `${eb('Pivi gợi ý riêng cho anh')}${t36('Mua sắm online tăng 3 tháng liền')}
+  <div class="cd p20 a" style="margin-top:16px;padding-bottom:18px;position:relative"><div style="font-size:11px;line-height:13px;font-weight:600;color:#6B6B73">MUA SẮM ONLINE · 3 THÁNG LIỀN</div><div style="font-size:40px;line-height:48px;font-weight:700;color:#E5474D;margin-top:5px">+24%</div><div style="font-size:13px;line-height:16px;color:#6B6B73;margin-top:4px">so với trung bình 6 tháng trước</div><svg class="spark" viewBox="0 0 154 34" fill="none"><path d="M1 33L32 26L61 30L91 16L122 18L153 1" stroke="#E5474D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="grow"></div>
+  <div class="cd a" style="margin-bottom:-4px"><h4>Nếu giảm 1 triệu mỗi tháng</h4><div style="font-size:13px;line-height:18px;color:#8E8E93;margin-top:6px">Quỹ học của bé đạt mục tiêu sớm hơn 4 tháng.</div>
+  <button class="lnk" style="display:flex;align-items:center;gap:4px;margin-top:6px;line-height:16px" data-act="toast" data-msg="Mua sắm online tăng 3 tháng liền, trong khi quỹ học của bé là mục tiêu anh đặt ưu tiên.">Vì sao Pivi gợi ý${IL('chev', 14, '#0346B0')}</button>${slider('Trượt để áp dụng', 'apply')}</div>`, ft: foot('Để sau hoặc muốn sửa, anh nhắn Pivi') });
+
+/* Widget flow */
+SC.W4b = () => chat({ top: hdrPivi(), body: `<div class="msgs">${seqB('k', 'Chuyển cho mẹ 2 triệu')}${seqB('p', 'Anh có 2 người nhận tên "Mẹ". Anh muốn chuyển cho ai?', 1)}</div>
+  <div class="lst q" style="margin-top:10px">${[['profile', 'Nguyễn Thị Hoa', 'PVcomBank ···4821 · gần nhất 01/12', 'go', 'W5'], ['profile', 'Trần Thị Mai', 'Vietcombank ···0937 · gần nhất 08/2026', 'toast', ''], ['plus', 'Người khác', 'Nhập số tài khoản hoặc tên', 'toast', '']].map((x, i) => `<button class="lr ${i ? '' : 'hot'}" style="border-radius:14px" data-act="${x[3]}" data-to="${x[4]}" data-msg="Trong bản demo, anh chọn Nguyễn Thị Hoa để đi tiếp."><span class="ic36">${IL(x[0], 20)}</span><span class="tx"><b>${x[1]}</b><small>${x[2]}</small></span>${chev(16)}</button>`).join('')}</div>
+  <div class="q" style="font-size:12px;line-height:15.6px;color:#6B6B72;margin:10px 0 0 4px">Pivi chưa chuyển tiền cho tới khi anh chọn và xác nhận.</div><div class="grow"></div>` });
+const confirmW = fid => chat({ body: `${eb('Anh nói: Chuyển cho mẹ 2 triệu')}${t36('Anh xem lại rồi xác nhận nhé', !fid)}<div class="grow"></div>
+  ${confirmCard('Chuyển tiền cho Mẹ', [['Người nhận', 'Nguyễn Thị Hoa'], ['Tài khoản', 'PVcomBank ··· 4821'], ['Số tiền', '2.000.000 đ'], ['Phí', '0 đ']], fid)}`, ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid('Đăng nhập và xác nhận') : '' });
+SC.W5 = () => confirmW(false);
+SC.W6 = () => confirmW(true);
+const RB = [[287, 95, '#0345B0', 10, 10, 40], [113, 113, '#FFC70A', 4, 7, -60], [97, 35, '#0345B0', 10, 6, 80], [209, 13, '#FFE080', 14, 10, -30], [308, 56, '#FFC70A', 7, 7, 120]];
+SC.W7 = () => chat({ body: `<div class="res">${RB.map((c, i) => `<i class="rb" style="left:calc(50% + ${c[0] - 195}px);top:${c[1]}px;width:${c[3]}px;height:${c[4]}px;background:${c[2]};--fx:${(195 - c[0]) * .8}px;--fy:${70 - c[1]}px;--rot:${c[5]}deg;animation-delay:${.25 + i * .05}s"></i>`).join('')}
+  <div class="mw">${mascot(80, 'Vui')}<span class="badge2">${ck('#111113', 13)}</span></div>
+  <div class="l1 a">Chuyển tiền thành công</div><div class="l2 a" id="amt">2.000.000 đ</div><div class="l3 a">cho Mẹ · Nguyễn Thị Hoa</div>
+  <div class="rows a">${rows([['Tài khoản nhận', 'PVcomBank ··· 4821'], ['Thời gian', '20:15 · 20/12/2026'], ['Mã giao dịch', '81624']])}</div>
+  <div class="two a"><button data-act="toast" data-msg="Chia sẻ biên lai nằm ngoài phạm vi bản demo này.">Chia sẻ</button><button class="y" data-act="go" data-to="HOME">Xong</button></div></div><div class="grow"></div>` });
+
+/* Điều hướng */
+const DRAWER = () => `<div class="drw">
+  <button class="pvc" data-act="go" data-to="C5">${mascot(56)}<span class="tx"><b>Pivi</b><small><i></i>1 việc cần duyệt</small></span>${chev(16, '#111113')}</button>
+  <div class="srch gls2">${IL('search', 18, '#6B6B73')}Tìm hội thoại</div>
+  <div class="grp gls2"><button class="lr" data-act="go" data-to="C6"><span class="ic36 w">${IL('chat', 20)}</span><b>Tất cả hội thoại</b>${chev(16)}</button><button class="lr" data-act="drawerwork"><span class="ic36 w">${IL('time', 20)}</span><b>Việc Pivi đang làm</b><span class="badge">2</span>${chev(16)}</button></div>
+  <div class="dlbl">ĐÃ XONG</div>
+  <div class="grp gls2 dx">${[['wallet', 'Tiết kiệm', '18/12', 'C4'], ['send', 'Chuyển tiền', '19/12'], ['paper', 'Hoá đơn', '15/12'], ['card', 'Thẻ', '02/12'], ['chart', 'Chi tiêu', '10/12'], ['profile', 'Hỗ trợ tài khoản', '28/11']].map(x => `<button class="lr" data-act="${x[3] ? 'go' : 'toast'}" data-to="${x[3] || ''}" data-msg="Trong bản demo, mở mục Tiết kiệm để xem mẫu lịch sử."><span class="ic36">${IL(x[0], 20)}</span><b>${x[1]}</b><span class="r">${x[2]}</span></button>`).join('')}</div>
+  <div class="dfoot"><button class="gls2" data-act="toast" data-msg="Liên hệ hỗ trợ: tổng đài PVcomBank 1900 5555 92.">${ICON.call}Liên hệ hỗ trợ</button><button class="gls2 gear" data-act="go" data-to="C7" aria-label="Cài đặt">${IL('setting', 22)}</button></div></div>`;
+const bento = (a, extra0 = '') => `<div class="bento a">${a.map((x, i) => `<button class="big" data-act="${x[2] || 'toast'}" data-to="${x[3] || ''}" data-msg="${x[4] || 'Mục này là gợi ý mẫu trong bản demo.'}"><b>${x[0]}</b><small>${x[1]}</small>${i === 0 ? extra0 : ''}</button>`).join('')}</div>`;
+SC.C2 = () => chat({ top: hdr(), body: `<div class="a" style="display:flex;align-items:center;gap:8px;margin-top:8px"><span style="height:26px;padding:0 10px;border-radius:13px;background:#FFF6D6;color:#8A6500;font-size:13px;font-weight:600;display:flex;align-items:center"># Tiết kiệm</span><span style="font-size:12px;color:#6B6B72">Pivi đã xếp vào channel này</span></div>
+  <div class="eb a" style="margin-top:10px">${spk(14)}<span>Pivi trả lời</span></div>${t36('Có hai cách hợp với mục tiêu dài hạn của anh')}<div class="grow"></div>
+  <div style="margin-bottom:8px">${bento([['Gửi góp định kỳ', 'Được: lãi ổn định, đều đặn mỗi tháng. Mất: rút trước hạn thì giảm lãi.', 'go', 'T1-4'], ['Tiết kiệm linh hoạt', 'Rút lúc nào cũng được, lãi thấp hơn'], ['So sánh chi tiết', 'Theo số tiền và thời gian của anh', 'go', 'T1-3']])}</div>`, ft: foot('Hỏi thêm Pivi') });
+SC.C4 = () => chat({ top: hdrT('Tiết kiệm', 'Việc đã xong, bấm để về đúng chỗ trong chat'), body: `<div class="lbl2 a">Lịch đang chạy</div>
+  <div class="cd r20 a" style="padding:14px;display:flex;gap:12px"><span class="ic36">${IL('time', 20)}</span><div style="flex:1"><b style="font-size:15px;line-height:19.5px;font-weight:600">Gửi góp cho con</b><div style="font-size:12px;line-height:15.6px;color:#6B6B72;margin-top:3px">2.000.000 đ · ngày 5 hằng tháng · tới 05/01</div>
+  <div style="display:flex;gap:8px;margin-top:10px"><button style="height:32px;padding:0 17px;border-radius:16px;background:#FFF6D6;font-size:13px;font-weight:600" data-act="toast" data-msg="Pivi đã dừng lịch. Anh bật lại được bất cứ lúc nào.">Dừng lịch</button><button style="height:32px;padding:0 13px;border-radius:16px;background:#FFC709;font-size:13px;font-weight:600" data-act="toast" data-msg="Muốn sửa gì, anh nhắn cho Pivi.">Sửa</button></div></div></div>
+  <div class="lbl2 a" style="margin-top:26px">Tháng 12</div>
+  ${[['wallet', 'Mở sổ 50.000.000 đ · 6 tháng', '18/12 · lãi 5,2%/năm · đáo hạn 18/06/2027'], ['send', 'Tất toán sổ 20.000.000 đ', '02/12 · tiền về tài khoản ··· 4821']].map((x, i) => `<button class="cd r20 a big" style="padding:14px;display:flex;gap:12px;text-align:left;margin-top:${i ? 10 : 0}px" data-act="go" data-to="T1-6"><span class="ic36">${IL(x[0], 20)}</span><span style="flex:1"><b style="display:block;font-size:15px;line-height:19.5px;font-weight:600">${x[1]}</b><span style="display:block;font-size:12px;line-height:15.6px;color:#6B6B72;margin-top:3px">${x[2]}</span></span></button>`).join('')}`, ft: '' });
+SC.C5 = () => SC['C5' + S.c5]();
+const c5 = (t1, t2, cards, extra0) => chat({ top: hdr('BACK', S.c5 === 'c').replace('••••••', '128.450.000 ₫'), body: `${eb(t1, 1)}${t36(t2)}<div class="grow"></div><div style="margin-bottom:8px">${bento(cards, extra0)}</div>` });
+SC.C5a = () => c5('Chào anh Minh', 'Anh cần Pivi giúp gì hôm nay?', [['Số dư các tài khoản', 'Xem nhanh tất cả tài khoản của anh'], ['Chi tiêu tháng này', 'Tổng hợp theo nhóm', 'go', 'T3-2'], ['Lãi suất hôm nay', 'Theo từng kỳ hạn']]);
+SC.C5b = () => c5('Lương tháng 12 đã về', 'Gửi góp 2 triệu cho quỹ học của bé nhé?', [['Gửi góp 2 triệu ngay', 'Quỹ học của bé đạt 64% mục tiêu sau lần này', 'go', 'T1-4'], ['Đổi số tiền', 'Anh nhắn, Pivi tính lại', 'toast', '', 'Anh nhắn số tiền mới, Pivi tính lại.'], ['Để sau', 'Pivi nhắc lại ngày 25/12', 'toast', '', 'Pivi sẽ nhắc lại ngày 25/12.']],
+  `<span style="margin-top:auto;width:100%;height:8px;border-radius:4px;background:#FFF1C2;overflow:hidden;display:block"><i style="display:block;height:100%;width:64%;border-radius:4px;background:var(--rad);animation:grow64 1s .5s var(--ease) both"></i></span><span style="font-size:12px;font-weight:600;margin:8px 0 -1px">64% → 70%</span>`);
+SC.C5c = () => c5('Pivi nhắc anh', 'Có 1 việc cần anh duyệt hôm nay', [['Duyệt hoá đơn điện', '1.240.000 đ · hạn hôm nay 20/12', 'toast', '', 'Duyệt hoá đơn cần Face ID. Trong bản demo, xem luồng Widget để thấy bước Face ID.'], ['Ăn uống tăng 18%', 'Cao hơn mức anh đặt', 'go', 'T3-2'], ['Gửi góp 25/12', 'Pivi tự làm khi đến ngày']],
+  `<span style="margin-top:auto;margin-bottom:1px;height:32px;padding:0 16px;border-radius:16px;background:var(--rad);font-size:13px;font-weight:600;display:flex;align-items:center">Xem và duyệt</span>`);
+SC.C6 = () => chat({ top: hdrT('Tất cả hội thoại', 'Mọi đoạn chat theo thời gian'), body: `<div class="msgs" style="margin-top:18px;gap:10px">
+  <div class="day a" style="margin:0 0 -2px">Hôm qua</div><div class="bk a">Chuyển cho mẹ 2 triệu</div><div class="bp a">Đã chuyển 2.000.000 đ cho Mẹ (Nguyễn Thị Hoa).</div><button class="xc a" data-act="toast" data-msg="Trong bản demo, mở # Tiết kiệm để xem mẫu lịch sử.">↳ Đã xếp vào # Chuyển tiền</button>
+  <div class="day a" style="margin:8px 0 -2px">Hôm nay</div><div class="bk a">Gửi tiết kiệm cho con thế nào cho lợi?</div><div class="bp a" style="margin-top:6px">Đã mở gửi góp cho con, 2.000.000 đ vào ngày lương mỗi tháng.</div><button class="xc a" data-act="go" data-to="C4">↳ Đã xếp vào # Tiết kiệm</button>
+  <div class="bk a" style="margin-top:8px">Hoá đơn điện tháng này bao nhiêu?</div><div class="bp a">1.240.000 đ, hạn 20/12. Anh muốn thanh toán luôn không?</div><button class="xc a" data-act="toast" data-msg="Trong bản demo, mở # Tiết kiệm để xem mẫu lịch sử.">↳ Đã xếp vào # Hoá đơn</button></div><div class="grow"></div>` });
+SC.C7 = () => chat({ top: hdrT('Pivi nhớ gì về anh', 'Xem, tắt hoặc xoá bất cứ lúc nào'), body: `<div class="lbl2 a">Dữ liệu Pivi được dùng</div>
+  <div class="lst a">${[['paper', 'Giao dịch thẻ và tài khoản', 'Cho phép 18/12 · để phân loại chi tiêu', 1], ['profile', 'Danh sách người nhận', 'Dùng để hiểu "chuyển cho Mẹ"', 1], ['chart', 'Thói quen chi tiêu theo giờ', 'Dùng để nhắc đúng lúc', 0]].map(x => `<div class="lr" style="min-height:64px"><span class="ic36">${IL(x[0], 20)}</span><span class="tx"><b>${x[1]}</b><small>${x[2]}</small></span><button class="tgl ${x[3] ? '' : 'off'}" data-act="tgl" aria-label="Bật tắt"></button></div>`).join('')}</div>
+  <div class="lbl2 a" style="margin-top:20px">Điều Pivi đã nhớ</div>
+  <div class="lst a" style="padding:0 16px">${[['Hay chuyển cho Mẹ vào ngày 1', 'Nhớ từ 3 lần chuyển gần nhất'], ['Nhắc khi ăn uống vượt 3 triệu/tháng', 'Anh dặn ngày 02/12'], ['Anh không muốn nghe gợi ý vay', 'Anh dặn ngày 10/11']].map(x => `<div class="lr mem" style="min-height:62px"><span class="tx"><b style="font-size:14px;line-height:18px">${x[0]}</b><small>${x[1]}</small></span><button style="height:30px;width:58px;border-radius:15px;background:#FFF6D6;font-size:13px;font-weight:600" data-act="del">Xoá</button></div>`).join('')}</div>
+  <button class="lnk a" style="font-size:14px;font-weight:600;margin-top:22px" data-act="toast" data-msg="Bản demo không xoá dữ liệu thật.">Xoá toàn bộ điều Pivi đã nhớ</button>`, ft: '' });
+const LV = [['Nhắc việc, báo chi tiêu', '', 2], ['Trả hoá đơn định kỳ', 'Dưới 2 triệu mỗi lần', 1], ['Gửi góp tiết kiệm', 'Theo lịch anh đã duyệt', 1], ['Chuyển tiền', 'Luôn cần Face ID', 1, 1], ['Gợi ý sản phẩm', 'Chỉ gợi ý, không tự mở', 0]];
+SC.C8 = () => chat({ top: hdrT('Cài đặt Pivi', 'Việc em được tự làm'), body: `<div class="cd r20 a" style="margin-top:20px;padding:14px 16px 10px">${LV.map((x, k) => `<div style="${k ? 'border-top:1px solid #EFE9DA;margin-top:6px;padding-top:9px' : ''}"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px;line-height:19.5px;font-weight:500">${x[0]}</b>${x[3] ? IL('info', 16, '#6B6B72') : ''}</div>${x[1] ? `<div style="font-size:12px;line-height:15.6px;color:#6B6B72;margin-top:3px">${x[1]}</div>` : ''}
+  <div class="seg3 ${x[3] ? 'lock' : ''}" style="margin-top:${x[1] ? 8 : 7}px"><i class="thumb" style="transform:translateX(${x[2] * 100}%)"></i>${['Chỉ gợi ý', 'Cần duyệt', 'Tự làm'].map((o, i) => `<button class="${i === x[2] ? 'on' : ''}" data-act="${x[3] ? 'toast' : 'lvl'}" data-i="${i}" data-msg="Chuyển tiền luôn cần anh duyệt bằng Face ID.">${o}</button>`).join('')}</div></div>`).join('')}</div>
+  <button class="cd r20 a big" style="margin-top:12px;height:52px;padding:0 14px;display:flex;align-items:center;gap:12px;text-align:left" data-act="toast" data-msg="Chỉnh mức báo nằm ngoài phạm vi bản demo này."><span class="ic36">${IL('setting', 20)}</span><b style="flex:1;font-size:15px;font-weight:500">Chỉnh mức báo</b>${chev(16)}</button>`, ft: '' });
+
+/* ---------- engine ---------- */
+const clearT = () => { S.timers.forEach(clearTimeout); S.timers = []; };
+const later = (fn, ms) => S.timers.push(setTimeout(fn, ms));
+const hist = [];
+const WALL = new Set(['HS', 'W1', 'TB1', 'TB2', 'T3-4']);
+const SAME = [['T1-4', 'T1-5'], ['T2-2', 'T2-3'], ['W5', 'W6'], ['T1-2', 'T1-2b'], ['T2-1', 'T2-why'], ['C1', 'C3']];
+const buzz = (ms = 8) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { } };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function render(id, push = true, how) {
+  clearT();
+  if (!SC[id]) id = 'HS';
+  const prev = S.scr;
+  if (push && prev && prev !== id) hist.push(prev);
+  if (!how) {
+    if (!prev) how = 'fade';
+    else if (SAME.some(p => p.includes(prev) && p.includes(id))) how = 'none';
+    else if (WALL.has(prev) && !WALL.has(id)) how = 'zoom';
+    else if (WALL.has(id)) how = 'fade';
+    else how = push ? 'push' : 'back';
+  }
+  S.scr = id;
+  swap(SC[id](), how);
+  syncStep();
+  autoplay(id, prev);
+}
+function swap(html, how) {
+  const old = scrEl.querySelector(':scope > .scr:not(.leaving)');
+  const t = document.createElement('div'); t.innerHTML = html.trim();
+  const nw = t.firstElementChild;
+  if (how !== 'none') nw.classList.add('enter');
+  scrEl.appendChild(nw);
+  prep(nw, how !== 'none');
+  bindScreen(nw);
+  if (!old) return;
+  old.classList.add('leaving'); old.style.pointerEvents = 'none';
+  if (how === 'none' || reduce) { old.remove(); return; }
+  const D = 420, E = 'cubic-bezier(.2,.8,.2,1)';
+  const kill = () => old.remove();
+  if (how === 'push' || how === 'back') {
+    const f = how === 'push' ? 1 : -1;
+    nw.style.zIndex = how === 'push' ? 2 : 0; old.style.zIndex = how === 'push' ? 0 : 2;
+    nw.animate([{ transform: `translateX(${f * 100}%)`, boxShadow: '0 0 40px rgba(0,0,0,.15)' }, { transform: 'translateX(0)', boxShadow: '0 0 0 rgba(0,0,0,0)' }], { duration: D, easing: E });
+    old.animate([{ transform: 'translateX(0)', filter: 'brightness(1)' }, { transform: `translateX(${-f * 28}%)`, filter: 'brightness(.92)' }], { duration: D, easing: E }).onfinish = kill;
+  } else if (how === 'zoom') {
+    nw.style.zIndex = 2;
+    nw.animate([{ transform: 'scale(.88)', opacity: 0, borderRadius: '40px' }, { transform: 'scale(1)', opacity: 1, borderRadius: '0' }], { duration: 460, easing: 'cubic-bezier(.2,.9,.25,1)' });
+    old.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.06)', opacity: 0 }], { duration: 380, easing: E }).onfinish = kill;
+  } else {
+    nw.style.zIndex = 2;
+    nw.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease' }).onfinish = kill;
+  }
+}
+/* stagger entrance, word-by-word title, typing bubbles */
+function prep(el, enter) {
+  el.querySelectorAll('.a').forEach((a, i) => a.style.setProperty('--i', i));
+  el.querySelectorAll('.t36.st').forEach(t => {
+    const words = t.textContent.split(' ');
+    t.innerHTML = words.map((w, k) => `<span class="w" style="--k:${k}">${w}${k < words.length - 1 ? ' ' : ''}</span>`).join('');
+    if (!enter) t.classList.remove('st');
+  });
+  const q = [...el.querySelectorAll('.q')];
+  if (q.length && enter && !reduce) {
+    q.forEach(x => x.style.opacity = 0);
+    let t = 220;
+    q.forEach(x => {
+      const typing = x.dataset.type;
+      later(() => {
+        x.style.opacity = '';
+        if (typing) { const html = x.innerHTML; x.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>'; x.animate([{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 300, easing: 'cubic-bezier(.34,1.56,.64,1)' }); later(() => { x.innerHTML = html; x.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 260 }); }, 650); }
+        else x.animate([{ opacity: 0, transform: x.classList.contains('bk') ? 'scale(.7) translateY(8px)' : 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.34,1.4,.64,1)' });
+      }, t);
+      t += typing ? 900 : 260;
+    });
+  }
+}
+function toast(msg, then) {
+  const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host) return;
+  host.querySelector('.toast')?.remove();
+  const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = `<i>${ICON.ok}</i><span></span>`; t.querySelector('span').textContent = msg;
+  host.appendChild(t); buzz(6);
+  later(() => { t.classList.add('out'); later(() => { t.remove(); then && then(); }, 250); }, then ? 2000 : 2600);
+}
+function autoplay(id, prev) {
+  const nx = { 'T1-5': 'T1-6', W6: 'W7', 'T2-3': S.ok ? 'T2-4' : 'T2-err' }[id];
+  if (nx) { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => go(nx), 1800); }
+  if (id === 'T1-2') later(() => S.scr === 'T1-2' && go('T1-3'), prev === 'T1-2b' ? 1800 : 4200);
+  if (id === 'WB') scrEl.querySelectorAll('.scr:not(.leaving) #vt span').forEach((w, i) => later(() => w.classList.add('on'), 500 + i * 420));
+  if (id === 'WA' && S.flow !== 'free') { const q = scrEl.querySelector('.scr:not(.leaving) #q'); const txt = S.flow === 'w' ? 'Chuyển cho mẹ 2 triệu' : 'Gửi tiết kiệm cho con thế nào cho lợi?'; [...txt].forEach((c, i) => later(() => { q.value += c; }, 500 + i * 55)); }
+  if (id === 'C3') later(openDrawer, 380);
+  if (id === 'T1-2b') { const L = [...scrEl.querySelectorAll('.scr:not(.leaving) .wl')]; const st = (n, c) => { const r = L[n]; if (!r) return; r.className = 'wl ' + c; r.querySelector('i').className = c; r.querySelector('i').innerHTML = c === 'ok' ? ICON.ok : ''; if (c === 'ok') r.querySelector('i').animate([{ transform: 'scale(.4)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'cubic-bezier(.34,1.56,.64,1)' }); };
+    later(() => { st(2, 'ok'); st(3, 'run'); }, 1600); later(() => st(3, 'ok'), 3000); later(() => S.scr === 'T1-2b' && go('T1-3'), 3900); }
+  if (id === 'W7') { buzz(20); const a = scrEl.querySelector('.scr:not(.leaving) #amt'); if (a && !reduce) { const t0 = performance.now(); const tick = now => { const p = Math.min(1, (now - t0) / 700); a.textContent = Math.round(2000000 * (1 - Math.pow(1 - p, 3))).toLocaleString('vi-VN') + ' đ'; if (p < 1 && a.isConnected) requestAnimationFrame(tick); }; a.textContent = '0 đ'; later(() => requestAnimationFrame(tick), 350); } }
+}
+function go(id) { render(id); }
+const _ap = autoplay;
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+function sendQ() {
+  const v = norm(scrEl.querySelector('.scr:not(.leaving) #q')?.value || '');
+  buzz(6);
+  if (S.flow === 't1') return go('T1-2a');
+  if (/chuyen|cho me|\bme\b/.test(v)) return go('W4b');
+  if (/tieu|chi tieu|di dau/.test(v)) return go('T3-2a');
+  if (/lich|dinh ky|trich/.test(v)) return go('T3-1');
+  if (/mo cho con|quy hoc/.test(v)) return go('T2-1');
+  if (/tiet kiem|gui|con|lai/.test(v) || !v.trim()) return go('T1-2');
+  toast('Bản demo trả lời theo kịch bản. Thử: "gửi tiết kiệm cho con", "chuyển cho mẹ 2 triệu", "tháng này tiêu vào đâu".');
+}
+
+function bindScreen(root) {
+  root.querySelectorAll('.sl[data-slide]').forEach(sl => {
+    const k = sl.querySelector('.knob'), f = sl.querySelector('.fill'); let x0 = null, max = 0, dx = 0;
+    const scale = () => sl.getBoundingClientRect().width / sl.offsetWidth || 1;
+    const set = d => { k.style.transform = `translateX(${d}px)`; f.style.width = 56 + d + 'px'; sl.querySelector('.lab').style.opacity = Math.max(0, 1 - d / (max * .6)); };
+    k.addEventListener('pointerdown', e => { x0 = e.clientX; max = sl.offsetWidth - 56; dx = 0; k.classList.remove('back'); sl.classList.add('drag'); k.setPointerCapture(e.pointerId); buzz(4); });
+    k.addEventListener('pointermove', e => { if (x0 === null) return; dx = Math.max(0, Math.min(max, (e.clientX - x0) / scale())); set(dx); });
+    const end = () => {
+      if (x0 === null) return; x0 = null;
+      if (dx > max * .8) { k.classList.add('back'); set(max); sl.classList.add('okd'); buzz(15); later(() => done(sl.dataset.slide, sl), 260); }
+      else { k.classList.add('back'); set(0); sl.querySelector('.lab').style.opacity = 1; sl.classList.remove('drag'); if (dx < 6) k.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(14px)' }, { transform: 'translateX(0)' }], { duration: 420, easing: 'cubic-bezier(.34,1.56,.64,1)' }); }
+    };
+    k.addEventListener('pointerup', end); k.addEventListener('pointercancel', end);
+  });
+  const q = root.querySelector('#q');
+  if (q) { q.addEventListener('keydown', e => { if (e.key === 'Enter') sendQ(); }); later(() => q.focus({ preventScroll: true }), 300); }
+  const pages = root.querySelector('#wpages');
+  if (pages) pages.addEventListener('scroll', () => { const i = Math.round(pages.scrollTop / pages.clientHeight); root.querySelectorAll('.vd i').forEach((d, j) => d.classList.toggle('on', i === j)); }, { passive: true });
+  const car = root.querySelector('#car');
+  if (car) car.addEventListener('scroll', () => { const i = Math.round(car.scrollLeft / (car.firstElementChild.offsetWidth + 12)); const d = root.querySelector('#cdots'); d.firstChild.textContent = `${i + 1}/${car.children.length}`; d.querySelectorAll('i').forEach((x, j) => x.classList.toggle('on', i === j)); }, { passive: true });
+}
+function done(what, sl) {
+  const next = { 'T1-4': 'T1-5', 'T2-2': 'T2-3', W5: 'W6' }[S.scr];
+  if (what === 'apply') return toast('Pivi áp dụng kế hoạch. Ghi vào "Pivi đã làm", anh tắt lại được trong Cài đặt Pivi.');
+  if (what === 'T3-4') return toast('Đã đặt lịch gửi góp quỹ học vào ngày lương mỗi tháng.', () => S.scr === 'T3-1' && go('T3-4'));
+  if (next) go(next);
+}
+/* chip → thành tin nhắn của khách, Pivi trả lời */
+function chipMsg(el) {
+  const host = el.closest('.scr'); const bd = host.querySelector('.bd'); const txt = el.textContent.trim();
+  el.closest('.chips').remove();
+  const k = document.createElement('div'); k.className = 'bk'; k.textContent = txt; k.style.marginTop = '12px';
+  bd.appendChild(k); k.animate([{ opacity: 0, transform: 'scale(.6) translateY(10px)', transformOrigin: 'right bottom' }, { opacity: 1, transform: 'none', transformOrigin: 'right bottom' }], { duration: 420, easing: 'cubic-bezier(.34,1.56,.64,1)' });
+  const reply = { 'Hữu ích': 'Cảm ơn anh. Em ghi nhận để gợi ý tốt hơn.', 'Chưa đúng': 'Cảm ơn anh. Em sai ở đâu ạ?', 'Xem chi tiết ăn uống': 'Tháng 12 ăn uống 6,1 triệu: nhà hàng 3,2 triệu, giao đồ ăn 1,9 triệu, cà phê 1 triệu.', 'So với tháng 11': 'Tháng 12 tiêu nhiều hơn tháng 11 khoảng 2,1 triệu, chủ yếu do ăn uống.' }[txt] || 'Em ghi nhận rồi ạ.';
+  const p = document.createElement('div'); p.className = 'bp'; p.style.marginTop = '12px'; p.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+  later(() => { bd.appendChild(p); p.animate([{ opacity: 0, transform: 'scale(.8)' }, { opacity: 1, transform: 'none' }], { duration: 300 }); bd.scrollTo({ top: bd.scrollHeight, behavior: 'smooth' }); }, 350);
+  later(() => { p.textContent = reply; bd.scrollTo({ top: bd.scrollHeight, behavior: 'smooth' }); }, 1100);
+  bd.scrollTo({ top: bd.scrollHeight, behavior: 'smooth' }); buzz(6);
+}
+function openDrawer() {
+  const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host || !host.querySelector('.chatwrap')) return;
+  if (!host.querySelector('.drw')) host.insertAdjacentHTML('beforeend', DRAWER());
+  prep(host.querySelector('.drw'), false);
+  requestAnimationFrame(() => requestAnimationFrame(() => host.classList.add('pushed')));
+  S.drawer = true; buzz(6);
+}
+function closeDrawer() { scrEl.querySelector(':scope > .scr:not(.leaving)')?.classList.remove('pushed'); S.drawer = false; }
+
+/* Chạm vào phần chưa làm: luôn báo bằng toast để khách biết bản demo không bị đơ */
+const TAP = 'button,.srch,.pill,.lr,.rw,.cd,.chip,.tabbar>*,.svc>*,.ntf,.tile,.sg>*,.bento>*,.lst>*,.bal,.car>*,.vd,.xc,.srcp,.nc,.paper,.why,.ic36,.gl,.wg,.masc,.tl>*,.sbar,.status';
+function noAct(e) {
+  const t = e.target; if (t.closest('.sl,input,textarea,.kb,.toast')) return;
+  const el = t.closest(TAP); if (!el || !scrEl.contains(el)) return;
+  const card = el.closest('.cd');
+  const msg = el.closest('.srch') ? 'Tìm hội thoại chưa có trong bản demo.'
+    : el.closest('.tabbar') ? 'Tab này nằm ngoài phạm vi bản demo.'
+    : el.closest('.svc') ? 'Dịch vụ này nằm ngoài phạm vi bản demo.'
+    : el.closest('.srcp') ? 'Mở nguồn tham khảo chưa có trong bản demo.'
+    : el.closest('.lr') && S.scr === 'T1-2a' ? 'Đây là ví dụ phạm vi của Pivi, bản demo chưa mở chi tiết.'
+    : card && card.querySelector('.sl') ? 'Muốn sửa, anh nhắn Pivi. Đúng rồi thì trượt để xác nhận.'
+    : 'Phần này chưa có trong bản demo.';
+  el.animate([{ transform: 'scale(1)' }, { transform: 'scale(.97)' }, { transform: 'scale(1)' }], { duration: 220, easing: 'ease-out' });
+  toast(msg);
+}
+scrEl.addEventListener('click', e => {
+  const key = e.target.closest('[data-key]');
+  if (key) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; const k = key.dataset.key; if (k === 'shift') return toast('Bàn phím demo chỉ có chữ thường.'); q.value = k === 'del' ? q.value.slice(0, -1) : q.value + k; buzz(3); return; }
+  if (e.target.closest('.n123')) return toast('Bàn phím demo chỉ có chữ cái.');
+  const el = e.target.closest('[data-act]'); if (!el) return noAct(e);
+  const a = el.dataset.act, to = el.dataset.to;
+  if (a.startsWith('go:')) { e.stopPropagation(); return go(a.slice(3)); }
+  if (a === 'mic') { e.stopPropagation(); return go('WB'); }
+  switch (a) {
+    case 'go': if (S.drawer) closeDrawer(); return go(to);
+    case 'input': return go(to || 'WA');
+    case 'send': return sendQ();
+    case 'BACK': { const p = hist.pop(); return p ? render(p, false) : render('HOME', false, 'back'); }
+    case 'HOMEBACK': S.t1done = true; return render(S.flow === 't1' ? 'T1-7' : 'HOME', false, 'back');
+    case 'menu': openDrawer(); if (S.flow === 'c') syncStep('C3'); return;
+    case 'closedrawer': closeDrawer(); if (S.flow === 'c') syncStep('C1'); return;
+    case 'drawerwork': closeDrawer(); return toast('Pivi đang làm 2 việc: so sánh 3 cách gửi cho con, soạn nhắc hoá đơn điện.');
+    case 'toast': return toast(el.dataset.msg);
+    case 'toastgo': return toast(el.dataset.msg, () => (S.flow === 't3' || S.flow === 'free') && go(to));
+    case 'chipmsg': return chipMsg(el);
+    case 'bal': { const b = el.querySelector('.bv'), show = b.textContent.startsWith('•'); b.textContent = show ? '128.450.000 ₫' : '••••••'; const i = el.querySelector('.eye'); if (i) i.innerHTML = show ? EYE_ON : EYE_OFF; buzz(4); return; }
+    case 'tgl': el.classList.toggle('off'); buzz(5); return;
+    case 'del': { const r = el.closest('.lr'); r.animate([{ opacity: 1, height: r.offsetHeight + 'px' }, { opacity: 0, height: '0px' }], { duration: 320, easing: 'ease' }).onfinish = () => r.remove(); return; }
+    case 'lvl': { const s = el.parentElement; s.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); s.querySelector('.thumb').style.transform = `translateX(${el.dataset.i * 100}%)`; buzz(4); return; }
+  }
+});
+/* ---------- shell ---------- */
+const tabs = $('#tabs');
+tabs.innerHTML = `<button data-view="cover">Tổng quan</button>` + ORDER.map(k => `<button data-flow="${k}">${FLOWS[k].tab}</button>`).join('');
+$('#cards').innerHTML = ORDER.map(k => { const f = FLOWS[k]; return `<button class="card ${f.card}" data-flow="${k}"><b>${f.kicker}</b><span>${f.story}</span><i>${k === 'free' ? 'Bắt đầu' : f.steps.length + ' bước'} ›</i></button>`; }).join('');
+
+function startFlow(k, i = 0) {
+  S.flow = k; S.i = i; hist.length = 0; S.t1done = k === 'c' || k === 'free' ? S.t1done : false;
+  $('#cover').hidden = true; $('#stage').hidden = false;
+  tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.flow === k));
+  const f = FLOWS[k];
+  $('#flowKicker').textContent = f.kicker; $('#flowTitle').textContent = f.title; $('#flowStory').textContent = f.story;
+  const seg = $('#seg');
+  seg.hidden = !(k === 't2' || k === 'c');
+  if (k === 't2') seg.innerHTML = `<p>Nhóm khách</p>${[['eb', 'EB'], ['aff', 'Affluent'], ['mass', 'MASS']].map(x => `<button data-seg="${x[0]}" class="${S.seg === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}<p style="margin-top:6px">Kết quả giao dịch</p>${[[1, 'Thành công'], [0, 'Có trục trặc']].map(x => `<button data-ok="${x[0]}" class="${+S.ok === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}`;
+  if (k === 'c') seg.innerHTML = `<p>Trạng thái trang Pivi</p>${[['a', 'Mặc định'], ['b', 'Có đề xuất'], ['c', 'Nhắc việc']].map(x => `<button data-c5="${x[0]}" class="${S.c5 === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}`;
+  $('#stepList').innerHTML = f.steps.map((s, j) => `<li><button data-step="${j}"><span class="n">${j + 1}</span><span>${s.t}</span></button></li>`).join('');
+  location.hash = k === 'free' ? 'tu-trai-nghiem' : k;
+  S.scr = null; render(f.steps[i].s, false, 'fade');
+  fit();
+}
+function syncStep(id = S.scr) {
+  const f = FLOWS[S.flow]; if (!f) return;
+  const j = f.steps.findIndex(s => s.s === id || (s.s === 'T1-2' && id === 'T1-2b') || (s.s === 'C5' && id.startsWith('C5')) || (s.s === 'HS' && id === 'W1'));
+  if (j >= 0) S.i = j;
+  const s = f.steps[S.i];
+  $('#stepList').querySelectorAll('button').forEach((b, k) => { b.classList.toggle('on', k === S.i); b.classList.toggle('done', k < S.i); });
+  $('#noteTitle').textContent = s.t; $('#noteText').textContent = s.d; $('#noteHint').textContent = s.h;
+  $('#prog').textContent = `Bước ${S.i + 1}/${f.steps.length}`;
+  $('#prev').disabled = S.i === 0; $('#next').disabled = S.i === f.steps.length - 1;
+}
+function step(d) { const f = FLOWS[S.flow]; const j = Math.max(0, Math.min(f.steps.length - 1, S.i + d)); S.i = j; const id = f.steps[j].s; if (id === 'T1-7') S.t1done = true; render(id, true, 'fade'); }
+function showCover() { $('#cover').hidden = false; $('#stage').hidden = true; tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.view === 'cover')); clearT(); S.flow = null; history.replaceState(null, '', location.pathname); }
+
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-flow]'); if (f) return startFlow(f.dataset.flow);
+  if (e.target.closest('[data-view=cover]')) return showCover();
+  const st = e.target.closest('[data-step]'); if (st) { S.i = +st.dataset.step; const id = FLOWS[S.flow].steps[S.i].s; if (id === 'T1-7') S.t1done = true; return render(id, true, 'fade'); }
+  const sg = e.target.closest('[data-seg]'); if (sg) { S.seg = sg.dataset.seg; startFlow('t2', S.i); return; }
+  const ok = e.target.closest('[data-ok]'); if (ok) { S.ok = ok.dataset.ok === '1'; startFlow('t2', S.i); return; }
+  const c5 = e.target.closest('[data-c5]'); if (c5) { S.c5 = c5.dataset.c5; startFlow('c', 2); return; }
+});
+$('#prev').onclick = () => step(-1);
+$('#next').onclick = () => step(1);
+$('#restart').onclick = () => startFlow(S.flow);
+addEventListener('keydown', e => { if (!S.flow || e.target.tagName === 'INPUT') return; if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+/* fit phone & mobile mode */
+const mobile = () => matchMedia('(max-width:600px)').matches;
+function fit() {
+  document.body.classList.toggle('m', mobile());
+  $('#mNav').hidden = !mobile() || !S.flow;
+  const w = $('#phoneWrap'); if (!w || mobile()) return;
+  const s = Math.min((w.clientHeight - 8) / 956, (w.clientWidth - 8) / 440, 1);
+  $('#phone').style.setProperty('--s', s > 0 ? s : .7);
+}
+const ro = new ResizeObserver(fit); ro.observe(document.body);
+$('#mNav').innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>';
+$('#mNav').onclick = () => { const m = $('#mSheet'); m.hidden = false; m.innerHTML = `<div class="in"><b style="font-size:18px;margin-bottom:4px">Chọn luồng</b><button data-reset="1" class="rs">↺ Bắt đầu lại luồng này</button>${ORDER.map(k => `<button data-flow="${k}" class="${S.flow === k ? 'cur' : ''}">${FLOWS[k].kicker}</button>`).join('')}<button data-view="cover">Tổng quan</button>${S.flow === 't2' ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${[['eb', 'EB'], ['aff', 'Affluent'], ['mass', 'MASS']].map(x => `<button style="flex:1;height:40px" data-seg="${x[0]}" class="${S.seg === x[0] ? 'cur' : ''}">${x[1]}</button>`).join('')}</div><div style="display:flex;gap:6px">${[[1, 'Thành công'], [0, 'Có trục trặc']].map(x => `<button style="flex:1;height:40px" data-ok="${x[0]}" class="${+S.ok === x[0] ? 'cur' : ''}">${x[1]}</button>`).join('')}</div>` : ''}${S.flow === 'c' ? `<div style="display:flex;gap:6px;margin-top:6px">${[['a', 'Mặc định'], ['b', 'Có đề xuất'], ['c', 'Nhắc việc']].map(x => `<button style="flex:1;height:40px;font-size:13px" data-c5="${x[0]}" class="${S.c5 === x[0] ? 'cur' : ''}">${x[1]}</button>`).join('')}</div>` : ''}${S.flow && S.flow !== 'free' ? `<div style="display:flex;gap:8px;margin-top:6px"><button style="flex:1" data-mstep="-1">‹ Bước trước</button><button style="flex:1;background:var(--grad)" data-mstep="1">Bước tiếp ›</button></div>` : ''}</div>`; };
+$('#mSheet').addEventListener('click', e => { if (e.target.closest('[data-reset]')) resetDemo(); const ms = e.target.closest('[data-mstep]'); if (ms) step(+ms.dataset.mstep); $('#mSheet').hidden = true; });
+
+/* Lắc điện thoại để bắt đầu lại (không thêm gì lên giao diện demo). iOS cần xin quyền cảm biến ở lần chạm đầu tiên. */
+function resetDemo() { if (!S.flow) return; clearT(); hist.length = 0; S.t1done = false; S.drawer = false; startFlow(S.flow, 0); buzz(20); }
+function askReset() {
+  const m = $('#mSheet'); if (!S.flow || !m.hidden) return;
+  m.hidden = false; buzz([30, 40, 30]);
+  m.innerHTML = `<div class="in shake"><b style="font-size:18px">Bắt đầu lại?</b><p style="margin:0 0 6px;color:#6B6B72;font-size:14px;line-height:20px">Bản demo sẽ quay về màn đầu tiên của luồng này.</p><button data-reset="1" class="cur" style="text-align:center">Bắt đầu lại</button><button style="text-align:center">Huỷ</button></div>`;
+}
+(() => {
+  let last = 0, hits = 0, t0 = 0, on = false;
+  const onMotion = e => {
+    const a = e.acceleration && e.acceleration.x != null ? e.acceleration : null;
+    const g = e.accelerationIncludingGravity; if (!a && !g) return;
+    const v = a ? Math.hypot(a.x, a.y, a.z) : Math.abs(Math.hypot(g.x, g.y, g.z) - 9.8);
+    const now = Date.now();
+    if (v > 14) { if (now - t0 > 900) { hits = 0; t0 = now; } if (now - last > 120) { hits++; last = now; } if (hits >= 3 && now - (window._lastShake || 0) > 2000) { window._lastShake = now; hits = 0; askReset(); } }
+  };
+  const start = () => { if (on) return; on = true; addEventListener('devicemotion', onMotion); };
+  const DM = window.DeviceMotionEvent;
+  if (DM && typeof DM.requestPermission === 'function') {
+    const ask = () => { DM.requestPermission().then(r => r === 'granted' && start()).catch(() => {}); removeEventListener('touchend', ask, true); removeEventListener('click', ask, true); };
+    addEventListener('touchend', ask, true); addEventListener('click', ask, true);
+  } else if (DM) start();
+  window.PV_shake = askReset;
+})();
+
+const fromHash = () => { const h = location.hash.slice(1); if (h === 'tu-trai-nghiem') startFlow('free'); else if (FLOWS[h]) startFlow(h); else showCover(); };
+addEventListener('hashchange', () => { const h = location.hash.slice(1); const k = h === 'tu-trai-nghiem' ? 'free' : h; if (k !== S.flow) fromHash(); });
+window.PV = { go: id => render(id, false), S, ids: () => Object.keys(SC) };
+fromHash(); fit();
+}

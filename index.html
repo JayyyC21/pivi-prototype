@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pivi demo">
+<meta name="theme-color" content="#FFC709">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<title>Prototype Pivi trên PVConnect</title>
+<meta name="claude:search" content="Prototype tương tác của trợ lý tài chính Pivi trong app ngân hàng PVConnect. Người xem chọn một luồng (Tầng 1, Tầng 2, Tầng 3, Widget, Điều hướng) để đi từng bước, hoặc tự bấm thử từ widget ngoài app vào Trang chủ và màn chat. Trên máy tính hiện trong khung iPhone, trên điện thoại hiện toàn màn hình. Giống một bản demo sản phẩm, có mascot mèo robot màu vàng và xanh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="shell">
+  <header id="top">
+    <button class="brand" data-view="cover" aria-label="Về màn tổng quan">
+      <img src="assets/logo.png" alt=""><span><b>PVConnect</b> · Pivi</span>
+    </button>
+    <nav id="tabs" class="scroll" aria-label="Chọn luồng"></nav>
+  </header>
+
+  <section id="cover" class="view">
+    <div class="cover-hero">
+      <p class="kicker">Demo trải nghiệm · bản Figma chốt 21/12/2026</p>
+      <h1>Hỏi Pivi một câu,<br>làm xong việc ngay trong chat.</h1>
+      <p class="lead">Năm luồng dựng từ page UX Flow: ba tầng trải nghiệm, widget ngoài app và điều hướng màn chat. Chọn một luồng để đi từng bước, hoặc tự bấm thử như một khách hàng thật.</p>
+      <div class="cover-cta">
+        <button class="btn-y" data-flow="free">Tự trải nghiệm từ widget</button>
+        <button class="btn-g" data-flow="t1">Xem luồng Tầng 1</button>
+      </div>
+    </div>
+    <div id="cards" class="cards"></div>
+    <div class="cover-phone" aria-hidden="true"><div class="mini"></div></div>
+  </section>
+
+  <section id="stage" class="view" hidden>
+    <aside id="steps">
+      <p class="kicker" id="flowKicker"></p>
+      <h2 id="flowTitle"></h2>
+      <p id="flowStory" class="story"></p>
+      <div id="seg" class="seg" hidden></div>
+      <ol id="stepList"></ol>
+    </aside>
+    <div id="phoneWrap">
+      <div id="phone">
+        <div id="screen"></div>
+        <div class="island"></div>
+      </div>
+    </div>
+    <aside id="note">
+      <p class="kicker">Đang xem</p>
+      <h3 id="noteTitle"></h3>
+      <p id="noteText"></p>
+      <p id="noteHint" class="hint"></p>
+    </aside>
+    <div id="dock">
+      <button id="prev" class="dk" aria-label="Bước trước">‹ Trước</button>
+      <span id="prog"></span>
+      <button id="restart" class="dk">Chạy lại</button>
+      <button id="next" class="dk y" aria-label="Bước tiếp">Tiếp ›</button>
+    </div>
+  </section>
+</div>
+
+<button id="mNav" aria-label="Mở danh sách luồng" hidden>☰</button>
+<div id="mSheet" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
