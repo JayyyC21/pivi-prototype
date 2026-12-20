@@ -40,7 +40,7 @@ const WPG = [['HỎI PIVI', 'Anh cần Pivi giúp gì hôm nay?', 'Hỏi Pivi', 
 const widget = () => `<div class="wg a">
   <div class="nc"><div class="pages" id="wpages">${WPG.map((p, i) => `<div class="pg"><small>${spk(9)}${p[0]}</small><div class="q">${p[1]}</div><button class="b32 ${i ? '' : 'hot'}" data-act="go" data-to="${p[3]}">${p[2]}</button></div>`).join('')}</div>
   <div class="vd"><i class="on"></i><i></i><i></i></div></div>
-  <div class="tiles"><button class="tile" data-act="go" data-to="HOME"><span>${ICON.send}</span>Chuyển tiền</button><button class="tile" data-act="toast" data-msg="Quét QR nằm ngoài phạm vi bản demo này."><span>${ICON.qr}</span>Quét QR</button></div>
+  <div class="tiles"><button class="tile" data-act="go" data-to="TR"><span>${ICON.send}</span>Chuyển tiền</button><button class="tile" data-act="toast" data-msg="Quét QR nằm ngoài phạm vi bản demo này."><span>${ICON.qr}</span>Quét QR</button></div>
 </div>`;
 SC.HS = () => `<div class="scr wall">${sb(1)}${widget()}${hi()}</div>`;
 SC.W1 = SC.HS;
@@ -57,12 +57,12 @@ SC.HOME = () => `<div class="scr hm"><div class="sky"><img src="assets/hero.png"
   <h1 class="a">Chào buổi sáng <span style="color:#fff">Anh Minh!</span></h1>
   ${S.t1done ? `<button class="vx a" data-act="go" data-to="C4">${ck('#111113')}Vừa mở sổ gửi góp cho con <b>Xem lại${IL('chev', 15, '#0346B0')}</b></button>` : ''}
   <div class="a hin ${S.t1done ? 'after' : ''}">${inp('Hỏi hoặc ra lệnh cho Pivi', 'C1')}</div></div>
-  <div class="paper"><div class="bal a"><small>Tổng số dư ${ICON.eye}</small><div>128.450.000 ₫</div></div>
-  <div class="acts a"><button class="y" data-act="go" data-to="WA">${ICON.send}Chuyển tiền</button><button data-act="toast" data-msg="Quét QR nằm ngoài phạm vi bản demo này.">${ICON.qr}QR</button></div>
+  <div class="paper"><div class="bal a"><small>Tổng số dư ${ICON.eye}</small><div>128.450.000 <span class="vnd">₫</span></div></div>
+  <div class="acts a"><button class="y" data-act="go" data-to="TR">${ICON.send}Chuyển tiền</button><button data-act="toast" data-msg="Quét QR nằm ngoài phạm vi bản demo này.">${ICON.qr}QR</button></div>
   <div class="cap a">Dịch vụ</div><div class="svc a"><span>Hoá đơn</span><span>Nạp ĐT</span><span>Tiết kiệm</span><span>Tất cả</span></div>
-  <div class="cap a">Dành cho bạn</div><img class="banner a" src="assets/banner.png" alt="PV OIL ưu đãi: hoàn 5% khi đổ xăng bằng thẻ PVConnect, đến 31/12/2026"></div>
+  <div class="cap a">Dành cho bạn</div><div class="promo a"><i class="p3"></i><i class="p2"></i><button class="p1" data-act="toast" data-msg="Ưu đãi nằm ngoài phạm vi bản demo này."><small>PV OIL · ưu đãi</small><b>Hoàn 5% khi đổ xăng bằng thẻ PVConnect</b><span>Đến 31/12/2026</span></button></div></div>
   <div class="tfade"></div>
-  <div class="tabbar"><div class="home">${ICON.tabhome}Trang chủ</div><span class="t">${ICON.tabcard}</span><span class="t"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#5F5F66" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="1.2 2.4"><circle cx="11" cy="11" r="7.5"/></svg></span><span class="t">${ICON.tabset}</span></div>${hi()}</div>`;
+  <div class="tabbar"><div class="home">${ICON.tabhome}Trang chủ</div><span class="t">${ICON.tabcard}</span><span class="t"><img src="assets/tab-history.png" alt="" width="22" height="22"></span><span class="t">${ICON.tabset}</span></div>${hi()}</div>`;
 SC['T1-7'] = () => { S.t1done = true; return SC.HOME(); };
 
 /* Vào chat bằng bàn phím (WA) và voice (WB) */
@@ -157,18 +157,23 @@ SC['T3-3'] = () => chat({ body: `${eb('Pivi gợi ý riêng cho anh')}${t36('Mua
   <button class="lnk" style="display:flex;align-items:center;gap:4px;margin-top:6px;line-height:16px" data-act="toast" data-msg="Mua sắm online tăng 3 tháng liền, trong khi quỹ học của bé là mục tiêu anh đặt ưu tiên.">Vì sao Pivi gợi ý${IL('chev', 14, '#0346B0')}</button>${slider('Trượt để áp dụng', 'apply')}</div>`, ft: foot('Để sau hoặc muốn sửa, anh nhắn Pivi') });
 
 /* Widget flow */
+/* Thẻ người nhận theo concept Transfer (932:11104): logo ngân hàng, tên, ngân hàng | số tài khoản */
+const BANK = { vcb: 'Vietcombank', agribank: 'Agribank', tcb: 'Techcombank', bidv: 'BIDV', mb: 'MB Bank' };
+const rcpt = (label, list, cls = 'a') => `<div class="cd rc ${cls}"><p class="rcl">${label}</p>${list.map(r => `<button class="rr${r.hot ? ' hot' : ''}" data-act="${r.to ? 'go' : 'toast'}" data-to="${r.to || ''}" data-msg="${r.msg || 'Trong bản demo, anh chọn Mẹ để đi tiếp.'}"><img src="assets/bank-${r.b}.png" alt="${BANK[r.b]}"><span><b>${r.n}</b><small>${BANK[r.b]}<i></i>${r.s}</small></span></button>`).join('')}</div>`;
+SC.TR = () => chat({ body: `${eb('Pivi mắc hỏi?')}${t36('Anh muốn chuyển tiền tới đâu?')}
+  ${rcpt('Người nhận đã lưu', [{ n: 'Mẹ', b: 'vcb', s: '1204 2222 1234', to: 'W5', hot: 1 }, { n: 'Bố', b: 'agribank', s: '1204 2222 1234' }, { n: 'Anh Minh', b: 'tcb', s: '1204 2222 1234' }, { n: 'Chị Lan', b: 'bidv', s: '1204 2222 1234' }, { n: 'Bạn Huy', b: 'mb', s: '1204 2222 1234' }])}<div class="grow"></div>`, ft: foot('Chuyển tới người khác?') });
 SC.W4b = () => chat({ top: hdrPivi(), body: `<div class="msgs">${seqB('k', 'Chuyển cho mẹ 2 triệu')}${seqB('p', 'Anh có 2 người nhận tên "Mẹ". Anh muốn chuyển cho ai?', 1)}</div>
-  <div class="lst q" style="margin-top:10px">${[['profile', 'Nguyễn Thị Hoa', 'PVcomBank ···4821 · gần nhất 01/12', 'go', 'W5'], ['profile', 'Trần Thị Mai', 'Vietcombank ···0937 · gần nhất 08/2026', 'toast', ''], ['plus', 'Người khác', 'Nhập số tài khoản hoặc tên', 'toast', '']].map((x, i) => `<button class="lr ${i ? '' : 'hot'}" style="border-radius:14px" data-act="${x[3]}" data-to="${x[4]}" data-msg="Trong bản demo, anh chọn Nguyễn Thị Hoa để đi tiếp."><span class="ic36">${IL(x[0], 20)}</span><span class="tx"><b>${x[1]}</b><small>${x[2]}</small></span>${chev(16)}</button>`).join('')}</div>
-  <div class="q" style="font-size:12px;line-height:15.6px;color:#6B6B72;margin:10px 0 0 4px">Pivi chưa chuyển tiền cho tới khi anh chọn và xác nhận.</div><div class="grow"></div>` });
+  ${rcpt('Có 2 người nhận tên Mẹ', [{ n: 'Mẹ · Nguyễn Thị Hoa', b: 'vcb', s: '1204 2222 1234', to: 'W5', hot: 1 }, { n: 'Mẹ · Trần Thị Mai', b: 'agribank', s: '1204 2222 5678', msg: 'Trong bản demo, anh chọn Nguyễn Thị Hoa để đi tiếp.' }], 'q tight')}
+  <div class="q" style="font-size:12px;line-height:15.6px;color:#6B6B72;margin:10px 0 0 4px">Pivi chưa chuyển tiền cho tới khi anh chọn và xác nhận.</div><div class="grow"></div>`, ft: foot('Chuyển tới người khác?') });
 const confirmW = fid => chat({ body: `${eb('Anh nói: Chuyển cho mẹ 2 triệu')}${t36('Anh xem lại rồi xác nhận nhé', !fid)}<div class="grow"></div>
-  ${confirmCard('Chuyển tiền cho Mẹ', [['Người nhận', 'Nguyễn Thị Hoa'], ['Tài khoản', 'PVcomBank ··· 4821'], ['Số tiền', '2.000.000 đ'], ['Phí', '0 đ']], fid)}`, ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid('Đăng nhập và xác nhận') : '' });
+  ${confirmCard('Chuyển tiền cho Mẹ', [['Người nhận', 'Nguyễn Thị Hoa'], ['Tài khoản', 'Vietcombank ··· 1234'], ['Số tiền', '2.000.000 đ'], ['Phí', '0 đ']], fid)}`, ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid('Đăng nhập và xác nhận') : '' });
 SC.W5 = () => confirmW(false);
 SC.W6 = () => confirmW(true);
 const RB = [[287, 95, '#0345B0', 10, 10, 40], [113, 113, '#FFC70A', 4, 7, -60], [97, 35, '#0345B0', 10, 6, 80], [209, 13, '#FFE080', 14, 10, -30], [308, 56, '#FFC70A', 7, 7, 120]];
 SC.W7 = () => chat({ body: `<div class="res">${RB.map((c, i) => `<i class="rb" style="left:calc(50% + ${c[0] - 195}px);top:${c[1]}px;width:${c[3]}px;height:${c[4]}px;background:${c[2]};--fx:${(195 - c[0]) * .8}px;--fy:${70 - c[1]}px;--rot:${c[5]}deg;animation-delay:${.25 + i * .05}s"></i>`).join('')}
   <div class="mw">${mascot(80, 'Vui')}<span class="badge2">${ck('#111113', 13)}</span></div>
   <div class="l1 a">Chuyển tiền thành công</div><div class="l2 a" id="amt">2.000.000 đ</div><div class="l3 a">cho Mẹ · Nguyễn Thị Hoa</div>
-  <div class="rows a">${rows([['Tài khoản nhận', 'PVcomBank ··· 4821'], ['Thời gian', '20:15 · 20/12/2026'], ['Mã giao dịch', '81624']])}</div>
+  <div class="rows a">${rows([['Tài khoản nhận', 'Vietcombank ··· 1234'], ['Thời gian', '20:15 · 20/12/2026'], ['Mã giao dịch', '81624']])}</div>
   <div class="two a"><button data-act="toast" data-msg="Chia sẻ biên lai nằm ngoài phạm vi bản demo này.">Chia sẻ</button><button class="y" data-act="go" data-to="HOME">Xong</button></div></div><div class="grow"></div>` });
 
 /* Điều hướng */
