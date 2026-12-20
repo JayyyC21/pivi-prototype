@@ -213,6 +213,9 @@ SC.C8 = () => chat({ top: hdrT('Cài đặt Pivi', 'Việc em được tự làm
 const clearT = () => { S.timers.forEach(clearTimeout); S.timers = []; };
 const later = (fn, ms) => S.timers.push(setTimeout(fn, ms));
 const hist = [];
+/* Cùng một luồng chat: chuyển liền mạch (giữ nền, header, ô nhập; chỉ nội dung mới hiện lên). Trang khác hẳn (lịch sử, tất cả hội thoại, trang Pivi, cài đặt) mới trượt. */
+const OTHER = /^C[4-8]/;
+const isChat = id => !!id && !WALL.has(id) && id !== 'HOME' && id !== 'T1-7' && !OTHER.test(id);
 const TRANSIENT = new Set(['T1-2', 'T1-2b', 'T1-5', 'T2-3', 'W6']);
 const WALL = new Set(['HS', 'W1', 'TB1', 'TB2', 'T3-4']);
 const SAME = [['T1-4', 'T1-5'], ['T2-2', 'T2-3'], ['W5', 'W6'], ['T1-2', 'T1-2b'], ['T2-1', 'T2-why'], ['C1', 'C3']];
@@ -231,6 +234,7 @@ function render(id, push = true, how) {
     else if (SAME.some(p => p.includes(prev) && p.includes(id))) how = 'none';
     else if (WALL.has(prev) && !WALL.has(id)) how = 'zoom';
     else if (WALL.has(id)) how = 'fade';
+    else if (isChat(prev) && isChat(id)) how = 'chat';
     else how = push ? 'push' : 'back';
   }
   S.scr = id;
@@ -256,6 +260,14 @@ function swap(html, how) {
     nw.style.zIndex = how === 'push' ? 2 : 0; old.style.zIndex = how === 'push' ? 0 : 2;
     nw.animate([{ transform: `translateX(${f * 100}%)`, boxShadow: '0 0 40px rgba(0,0,0,.15)' }, { transform: 'translateX(0)', boxShadow: '0 0 0 rgba(0,0,0,0)' }], { duration: D, easing: E });
     old.animate([{ transform: 'translateX(0)', filter: 'brightness(1)' }, { transform: `translateX(${-f * 28}%)`, filter: 'brightness(.92)' }], { duration: D, easing: E }).onfinish = kill;
+  } else if (how === 'chat') {
+    nw.style.zIndex = 2;
+    const oh = old.querySelector('.hd'), nh = nw.querySelector('.hd');
+    if (oh && nh && oh.outerHTML !== nh.outerHTML) nh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' });
+    const bd = nw.querySelector('.bd'); if (bd) bd.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: E });
+    const of = old.querySelector('.ft'), nf = nw.querySelector('.ft');
+    if (of && nf && of.innerHTML !== nf.innerHTML) nf.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' });
+    setTimeout(kill, 320);
   } else if (how === 'zoom') {
     nw.style.zIndex = 2;
     nw.animate([{ transform: 'scale(.88)', opacity: 0, borderRadius: '40px' }, { transform: 'scale(1)', opacity: 1, borderRadius: '0' }], { duration: 460, easing: 'cubic-bezier(.2,.9,.25,1)' });
