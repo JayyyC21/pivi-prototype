@@ -213,6 +213,7 @@ SC.C8 = () => chat({ top: hdrT('Cài đặt Pivi', 'Việc em được tự làm
 const clearT = () => { S.timers.forEach(clearTimeout); S.timers = []; };
 const later = (fn, ms) => S.timers.push(setTimeout(fn, ms));
 const hist = [];
+const TRANSIENT = new Set(['T1-2', 'T1-2b', 'T1-5', 'T2-3', 'W6']);
 const WALL = new Set(['HS', 'W1', 'TB1', 'TB2', 'T3-4']);
 const SAME = [['T1-4', 'T1-5'], ['T2-2', 'T2-3'], ['W5', 'W6'], ['T1-2', 'T1-2b'], ['T2-1', 'T2-why'], ['C1', 'C3']];
 const buzz = (ms = 8) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { } };
@@ -222,7 +223,9 @@ function render(id, push = true, how) {
   clearT();
   if (!SC[id]) id = 'HS';
   const prev = S.scr;
-  if (push && prev && prev !== id) hist.push(prev);
+  /* Lịch sử: bỏ qua màn tự chạy (đang xử lý, Face ID) để Back về đúng màn khách đã thấy; nhớ cả trạng thái menu đang mở */
+  if (push && prev && prev !== id && !TRANSIENT.has(prev)) hist.push(S.navDrawer ? prev + '|d' : prev);
+  S.navDrawer = false;
   if (!how) {
     if (!prev) how = 'fade';
     else if (SAME.some(p => p.includes(prev) && p.includes(id))) how = 'none';
@@ -387,6 +390,7 @@ scrEl.addEventListener('click', e => {
   if (key) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; const k = key.dataset.key; if (k === 'shift') return toast('Bàn phím demo chỉ có chữ thường.'); q.value = k === 'del' ? q.value.slice(0, -1) : q.value + k; buzz(3); return; }
   if (e.target.closest('.n123')) return toast('Bàn phím demo chỉ có chữ cái.');
   const el = e.target.closest('[data-act]'); if (!el) return noAct(e);
+  S.navDrawer = !!el.closest('.drw');
   const a = el.dataset.act, to = el.dataset.to;
   if (a.startsWith('go:')) { e.stopPropagation(); return go(a.slice(3)); }
   if (a === 'mic') { e.stopPropagation(); return go('WB'); }
@@ -394,7 +398,7 @@ scrEl.addEventListener('click', e => {
     case 'go': if (S.drawer) closeDrawer(); return go(to);
     case 'input': return go(to || 'WA');
     case 'send': return sendQ();
-    case 'BACK': { const p = hist.pop(); return p ? render(p, false) : render('HOME', false, 'back'); }
+    case 'BACK': { const p = hist.pop(); if (!p) return render('HOME', false, 'back'); const [pid, d] = p.split('|'); render(pid, false); if (d) { if (S.flow === 'c' && pid === 'C1') syncStep('C3'); later(openDrawer, 260); } return; }
     case 'HOMEBACK': S.t1done = true; return render(S.flow === 't1' ? 'T1-7' : 'HOME', false, 'back');
     case 'menu': openDrawer(); if (S.flow === 'c') syncStep('C3'); return;
     case 'closedrawer': closeDrawer(); if (S.flow === 'c') syncStep('C1'); return;
