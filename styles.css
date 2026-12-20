@@ -480,3 +480,7 @@ body.m #cover .cards{grid-template-columns:1fr}
 .scr.pushed{background:#FBF8EF}.scr.pushed::before{opacity:0}.scr.chat::before{transition:opacity .4s}
 .pill .eye{display:flex;color:#111113}.pill .eye svg{width:16px;height:16px}
 #mSheet .in .rs{background:#FFF6D6;color:#111113}#mSheet .in.shake{border-radius:28px;margin:0 12px calc(env(safe-area-inset-bottom,0px) + 12px);width:auto;flex:1}
+/* iOS mở từ màn hình chính: phủ hết chiều cao, không để dải đen ở đáy */
+@supports (height:100lvh){html,body,body.m #stage{height:100lvh}body.m #phoneWrap,body.m #phone{height:100lvh;bottom:auto}}
+html.standalone,html.standalone body{height:var(--fullh)!important}
+html.standalone body.m #stage,html.standalone body.m #phoneWrap,html.standalone body.m #phone{height:var(--fullh)!important;bottom:auto}

@@ -495,6 +495,11 @@ function askReset() {
 
 const fromHash = () => { const h = location.hash.slice(1); if (h === 'tu-trai-nghiem') startFlow('free'); else if (FLOWS[h]) startFlow(h); else showCover(); };
 addEventListener('hashchange', () => { const h = location.hash.slice(1); const k = h === 'tu-trai-nghiem' ? 'free' : h; if (k !== S.flow) fromHash(); });
+/* Màn hình chính iOS (standalone): lấy đúng chiều cao màn hình máy */
+(() => { const sa = navigator.standalone || matchMedia('(display-mode: standalone)').matches; if (!sa) return;
+  const r = document.documentElement; r.classList.add('standalone');
+  const set = () => { const h = Math.max(innerHeight, (matchMedia('(orientation: portrait)').matches ? screen.height : screen.width)); r.style.setProperty('--fullh', h + 'px'); };
+  set(); addEventListener('resize', set); addEventListener('orientationchange', () => setTimeout(set, 300)); })();
 window.PV = { go: id => render(id, false), S, ids: () => Object.keys(SC) };
 fromHash(); fit();
 }
