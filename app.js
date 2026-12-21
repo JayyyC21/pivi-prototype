@@ -540,30 +540,8 @@ $('#mNav').innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="no
 $('#mNav').onclick = () => { const m = $('#mSheet'); m.hidden = false; m.classList.remove('ctr'); m.innerHTML = `<div class="in"><b style="font-size:18px;margin-bottom:4px">Chọn luồng</b><button data-reset="1" class="rs">↺ Bắt đầu lại luồng này</button>${ORDER.map(k => `<button data-flow="${k}" class="${S.flow === k ? 'cur' : ''}">${FLOWS[k].kicker}</button>`).join('')}<button data-view="cover">Tổng quan</button>${S.flow === 't2' ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${[['eb', 'EB'], ['aff', 'Affluent'], ['mass', 'MASS']].map(x => `<button style="flex:1;height:40px" data-seg="${x[0]}" class="${S.seg === x[0] ? 'cur' : ''}">${x[1]}</button>`).join('')}</div><div style="display:flex;gap:6px">${[[1, 'Thành công'], [0, 'Có trục trặc']].map(x => `<button style="flex:1;height:40px" data-ok="${x[0]}" class="${+S.ok === x[0] ? 'cur' : ''}">${x[1]}</button>`).join('')}</div>` : ''}${S.flow === 'c' ? `<div style="display:flex;gap:6px;margin-top:6px">${[['a', 'Mặc định'], ['b', 'Có đề xuất'], ['c', 'Nhắc việc']].map(x => `<button style="flex:1;height:40px;font-size:13px" data-c5="${x[0]}" class="${S.c5 === x[0] ? 'cur' : ''}">${x[1]}</button>`).join('')}</div>` : ''}${S.flow && S.flow !== 'free' ? `<div style="display:flex;gap:8px;margin-top:6px"><button style="flex:1" data-mstep="-1">‹ Bước trước</button><button style="flex:1;background:var(--grad)" data-mstep="1">Bước tiếp ›</button></div>` : ''}</div>`; };
 $('#mSheet').addEventListener('click', e => { if (e.target.closest('[data-reset]')) resetDemo(); const ms = e.target.closest('[data-mstep]'); if (ms) step(+ms.dataset.mstep); $('#mSheet').hidden = true; });
 
-/* Lắc điện thoại để bắt đầu lại (không thêm gì lên giao diện demo). iOS cần xin quyền cảm biến ở lần chạm đầu tiên. */
+/* Bắt đầu lại: nút "↺ Bắt đầu lại luồng này" trong danh sách luồng và thẻ kết thúc (đã bỏ lắc để không phải xin quyền cảm biến) */
 function resetDemo() { if (!S.flow) return; clearT(); hist.length = 0; S.t1done = false; S.drawer = false; startFlow(S.flow, 0); buzz(20); }
-function askReset() {
-  const m = $('#mSheet'); if (!S.flow || !m.hidden) return;
-  m.hidden = false; m.classList.add('ctr'); buzz([30, 40, 30]);
-  m.innerHTML = `<div class="in shake"><b style="font-size:18px">Bắt đầu lại?</b><p style="margin:0 0 6px;color:#6B6B72;font-size:14px;line-height:20px">Bản demo sẽ quay về màn đầu tiên của luồng này.</p><button data-reset="1" class="cur" style="text-align:center">Bắt đầu lại</button><button style="text-align:center">Huỷ</button></div>`;
-}
-(() => {
-  let last = 0, hits = 0, t0 = 0, on = false;
-  const onMotion = e => {
-    const a = e.acceleration && e.acceleration.x != null ? e.acceleration : null;
-    const g = e.accelerationIncludingGravity; if (!a && !g) return;
-    const v = a ? Math.hypot(a.x, a.y, a.z) : Math.abs(Math.hypot(g.x, g.y, g.z) - 9.8);
-    const now = Date.now();
-    if (v > 14) { if (now - t0 > 900) { hits = 0; t0 = now; } if (now - last > 120) { hits++; last = now; } if (hits >= 3 && now - (window._lastShake || 0) > 2000) { window._lastShake = now; hits = 0; askReset(); } }
-  };
-  const start = () => { if (on) return; on = true; addEventListener('devicemotion', onMotion); };
-  const DM = window.DeviceMotionEvent;
-  if (DM && typeof DM.requestPermission === 'function') {
-    const ask = () => { DM.requestPermission().then(r => r === 'granted' && start()).catch(() => {}); removeEventListener('touchend', ask, true); removeEventListener('click', ask, true); };
-    addEventListener('touchend', ask, true); addEventListener('click', ask, true);
-  } else if (DM) start();
-  window.PV_shake = askReset;
-})();
 
 const fromHash = () => { const h = location.hash.slice(1); if (h === 'tu-trai-nghiem') startFlow('free'); else if (FLOWS[h]) startFlow(h); else showCover(); };
 addEventListener('hashchange', () => { const h = location.hash.slice(1); const k = h === 'tu-trai-nghiem' ? 'free' : h; if (k !== S.flow) fromHash(); });
