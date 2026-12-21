@@ -419,13 +419,11 @@ scrEl.addEventListener('click', e => {
     case 'input': return go(to || 'WA');
     case 'send': return sendQ();
     case 'BACK': {
-      /* Trong chat: màn big title luôn về Trang chủ; màn hội thoại dài về lối vào của nó (màn trước khi vào chat) */
+      /* Trong chat: màn big title (header số dư) luôn về Trang chủ; màn hội thoại (header Pivi) về màn big title mặc định C1 */
       const host = scrEl.querySelector(':scope > .scr:not(.leaving)');
       if (isChat(S.scr)) {
-        if (host && host.querySelector('.t36')) { hist.length = 0; return render(S.flow === 't1' && S.t1done ? 'T1-7' : 'HOME', false, 'back'); }
-        let e; while ((e = hist.pop()) && (isChat(e.split('|')[0]) || WALL.has(e.split('|')[0]))) { }
-        if (!e) return render('HOME', false, 'back');
-        const [eid, ed] = e.split('|'); render(eid, false); if (ed) later(openDrawer, 260); return;
+        if (host && !host.querySelector('.hd.pv')) { hist.length = 0; return render(S.flow === 't1' && S.t1done ? 'T1-7' : 'HOME', false, 'back'); }
+        hist.length = 0; return render('C1', false, 'back');
       }
       const p = hist.pop(); if (!p) return render('HOME', false, 'back'); const [pid, d] = p.split('|'); render(pid, false); if (d) { if (S.flow === 'c' && pid === 'C1') syncStep('C3'); later(openDrawer, 260); } return; }
     case 'HOMEBACK': S.t1done = true; return render(S.flow === 't1' ? 'T1-7' : 'HOME', false, 'back');
