@@ -79,7 +79,7 @@ const FLOWS = {
     card: 'yel',
     steps: [
       { s: 'W1', t: 'Bấm "Hỏi Pivi" trên widget', d: 'Widget không gõ hay nói trực tiếp. Bấm "Hỏi Pivi" là vào thẳng chat, khách gõ hoặc nói ngay trong app.', h: 'Bấm nút vàng "Hỏi Pivi" trên widget.' },
-      { s: 'WA', t: 'Gõ câu hỏi trong chat', d: 'Ô nhập đã focus, bàn phím hiện ngay. Gõ xong là gửi.', h: 'Bấm Gửi trên bàn phím.' },
+      { s: 'WA', t: 'Gõ câu hỏi trong chat', d: 'Ô nhập đã focus, bàn phím hiện ngay. Gõ xong là gửi.', h: 'Chạm phím để gõ, xong bấm Gửi.' },
       { s: 'T1-2a', t: 'Lần đầu: Pivi giới thiệu phạm vi', d: 'Pivi nói rõ làm được gì, không làm gì, việc nào chuyển RM. Khách bấm bắt đầu là vào chat như bình thường.', h: 'Bấm "Đã hiểu, bắt đầu".' },
       { s: 'T1-2', t: 'Vào thẳng màn chat', d: 'Câu hỏi nằm sẵn trong chat. Pivi chỉ hiện một dòng ngắn cho biết đang làm gì.', h: 'Bấm vào dòng trạng thái để xem Pivi đang làm gì, hoặc đợi Pivi trả lời.' },
       { s: 'T1-3', t: 'Hỏi đáp', d: 'Ngắn, rõ cái được và cái mất của từng cách. Anh Minh chọn Gửi góp định kỳ.', h: 'Bấm vào cột "Gửi góp" để chọn.' },

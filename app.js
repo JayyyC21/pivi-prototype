@@ -66,12 +66,21 @@ SC.HOME = () => `<div class="scr hm"><div class="sky"><img src="assets/hero.png"
 SC['T1-7'] = () => { S.t1done = true; return SC.HOME(); };
 
 /* Vào chat bằng bàn phím (WA) và voice (WB) */
-const TYPESEL = '[data-key],[data-act=send],.n123';
 const WA_TXT = 'Gửi tiết kiệm cho con thế nào cho lợi?';
 const TRYQ = [['Gửi tiết kiệm cho con', 'Gửi tiết kiệm cho con thế nào cho lợi?'], ['Chuyển cho mẹ 2 triệu', 'Chuyển cho mẹ 2 triệu'], ['Tháng này tiêu vào đâu?', 'Tháng này tiêu vào đâu?'], ['Trích 2 triệu mỗi kỳ lương', 'Mỗi kỳ lương trích 2 triệu vào quỹ học cho con']];
 const keyOf = c => c === ' ' ? ' ' : norm(c).replace(/[^a-z]/g, '');
 function pressKey(c) { const k = keyOf(c); if (!k) return; const b = scrEl.querySelector(`.scr:not(.leaving) .kb button[data-key="${k}"]`); if (!b) return; b.classList.add('kp'); setTimeout(() => b.classList.remove('kp'), 110); }
-function typeQ(txt, send) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; clearT(); q.value = ''; const go_ = scrEl.querySelector('.scr:not(.leaving) .kb .go'); go_ && go_.classList.remove('hint'); [...txt].forEach((c, i) => later(() => { q.value += c; pressKey(c); }, 120 + i * 45)); const end = 120 + txt.length * 45; busy(end + (send ? 650 : 100), 'Pivi đang gõ mẫu, anh chờ chút nhé.', TYPESEL); later(() => { const g = scrEl.querySelector('.scr:not(.leaving) .kb .go'); if (g && S.flow === 'free') g.classList.add('hint'); }, end); if (send) later(() => S.scr === 'WA' && sendQ(), end + 650); }
+/* Bàn phím demo: mỗi lần chạm phím, câu mẫu hiện thêm một đoạn (như đang gõ thật); gõ đủ câu thì nút Gửi sáng lên */
+function typeStep(del) {
+  const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return;
+  const T = WA_TXT; if (!T.startsWith(q.value)) q.value = '';
+  if (del) q.value = q.value.slice(0, -3);
+  else if (q.value.length < T.length) { let n = q.value.length + 3; while (n < T.length && T[n - 1] !== ' ' && n - q.value.length < 6) n++; q.value = T.slice(0, n); }
+  else { const g = scrEl.querySelector('.scr:not(.leaving) .kb .go'); g && g.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' }); }
+  const done = q.value === T; scrEl.querySelector('.scr:not(.leaving) .kb .go')?.classList.toggle('hint', done && !guided());
+  if (guided() && done !== !!S.waDone) { S.waDone = done; guide(); }
+}
+function sendNow(txt) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; q.value = txt; buzz(6); later(() => S.scr === 'WA' && sendQ(), 220); }
 const kb = () => `<div class="kb">${['qwertyuiop', 'asdfghjkl'].map(r => `<div class="r">${[...r].map(k => `<button data-key="${k}">${k}</button>`).join('')}</div>`).join('')}
   <div class="r r3"><button class="fn" data-key="shift">⇧</button><span class="mid">${[...'zxcvbnm'].map(k => `<button data-key="${k}">${k}</button>`).join('')}</span><button class="fn" data-key="del">⌫</button></div>
   <div class="r r4"><button class="fn n123">123</button><button class="sp" data-key=" ">dấu cách</button><button class="go" data-act="send">Gửi</button></div></div>`;
@@ -342,7 +351,7 @@ function autoplay(id, prev) {
   if (nx) { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => go(nx), 1800); }
   if (id === 'T1-2') later(() => S.scr === 'T1-2' && go('T1-3'), prev === 'T1-2b' ? 1800 : 4200);
   if (id === 'WB') scrEl.querySelectorAll('.scr:not(.leaving) #vt span').forEach((w, i) => later(() => w.classList.add('on'), 500 + i * 420));
-  if (id === 'WA' && S.flow !== 'w') { const q = scrEl.querySelector('.scr:not(.leaving) #q'); const txt = WA_TXT; if (S.flow === 'free') { busy(700, 'Pivi đang gõ mẫu, anh chờ chút nhé.', TYPESEL); later(() => { if (S.scr === 'WA' && !q.value) { typeQ(txt); q.dataset.sample = '1'; } }, 500); } else { busy(500 + txt.length * 55 + 150, 'Pivi đang gõ mẫu, anh chờ chút nhé.', TYPESEL); [...txt].forEach((c, i) => later(() => { q.value += c; pressKey(c); }, 500 + i * 55)); } }
+  if (id === 'WA') S.waDone = false;
   if (id === 'C3') later(openDrawer, 380);
   if (id === 'T1-2b') { const L = [...scrEl.querySelectorAll('.scr:not(.leaving) .wl')]; const st = (n, c) => { const r = L[n]; if (!r) return; r.className = 'wl ' + c; r.querySelector('i').className = c; r.querySelector('i').innerHTML = c === 'ok' ? ICON.ok : ''; if (c === 'ok') r.querySelector('i').animate([{ transform: 'scale(.4)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'cubic-bezier(.34,1.56,.64,1)' }); };
     later(() => { st(2, 'ok'); st(3, 'run'); }, 1600); later(() => st(3, 'ok'), 3000); later(() => S.scr === 'T1-2b' && go('T1-3'), 3900); }
@@ -354,6 +363,7 @@ const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '
 function sendQ() {
   const v = norm(scrEl.querySelector('.scr:not(.leaving) #q')?.value || '');
   buzz(6);
+  if (!v.trim()) return toast(S.flow === 'free' ? 'Anh chạm bàn phím để gõ, hoặc chọn một câu gợi ý.' : 'Anh chạm bàn phím để gõ câu hỏi.');
   if (S.flow === 't1') return go('T1-2a');
   if (/chuyen|cho me|\bme\b/.test(v)) return go('W4b');
   if (/tieu|chi tieu|di dau/.test(v)) return go('T3-2a');
@@ -432,7 +442,7 @@ function noAct(e) {
 scrEl.addEventListener('click', e => {
   if (isBusy() && e.target.closest(S.busySel) && !e.target.closest('[data-act=BACK],[data-act=bal],[data-act=HOMEBACK]')) { e.stopPropagation(); e.preventDefault(); return busyToast(); }
   const key = e.target.closest('[data-key]');
-  if (key) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; const k = key.dataset.key; if (k === 'shift') return toast('Bàn phím demo chỉ có chữ thường.'); if (q.dataset.sample) { q.value = ''; delete q.dataset.sample; } q.value = k === 'del' ? q.value.slice(0, -1) : q.value + k; buzz(3); return; }
+  if (key) { const k = key.dataset.key; if (k === 'shift') return toast('Bàn phím demo chỉ có chữ thường.'); buzz(3); return typeStep(k === 'del'); }
   if (e.target.closest('.n123')) return toast('Bàn phím demo chỉ có chữ cái.');
   const el = e.target.closest('[data-act]'); if (!el) return noAct(e);
   S.navDrawer = !!el.closest('.drw');
@@ -444,7 +454,7 @@ scrEl.addEventListener('click', e => {
     case 'go': if (S.drawer) closeDrawer(); if (S.scr === 'T1-6') S.t1done = true; return go(to);
     case 'input': return go(to || 'WA');
     case 'send': return sendQ();
-    case 'qtry': return typeQ(el.dataset.q, true);
+    case 'qtry': return sendNow(el.dataset.q);
     case 'BACK': {
       /* Trong chat: màn big title (header số dư) luôn về Trang chủ; màn hội thoại (header Pivi) về màn big title mặc định C1 */
       const host = scrEl.querySelector(':scope > .scr:not(.leaving)');
@@ -475,7 +485,7 @@ function guideTarget() {
   const f = FLOWS[S.flow], cur = S.scr, nx = f.steps[S.i + 1]?.s;
   const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host || !nx || AUTO.has(cur)) return null;
   if (SLIDE[cur]) return host.querySelector('.sl');
-  if (cur === 'WA') return host.querySelector(nx === 'WB' ? '[data-act=mic]' : '[data-act=send]');
+  if (cur === 'WA') return host.querySelector(nx === 'WB' ? '[data-act=mic]' : S.waDone ? '[data-act=send]' : '.kb');
   if (cur === 'C1' && nx === 'C3') return host.querySelector('[data-act=menu]');
   if (cur === 'T1-6' && nx === 'T1-7') return host.querySelector('[data-to=C1]');
   if (cur === 'C1' && nx === 'T1-7') return host.querySelector('[data-act=BACK]');
@@ -490,6 +500,7 @@ function guideTip(t) {
   const f = FLOWS[S.flow], nx = f.steps[S.i + 1];
   let h = f.steps[S.i].h || 'Chạm vào chỗ đang sáng';
   if (S.scr === 'C1' && nx && nx.s === 'T1-7') h = 'Bấm back để về Trang chủ';
+  if (S.scr === 'WA' && S.waDone) h = 'Bấm Gửi';
   h = h.replace(/\.$/, '');
   if (!tip) { tip = document.createElement('div'); tip.id = 'gtip'; scrEl.appendChild(tip); }
   tip.innerHTML = `<b>${h}</b>${nx ? `<span>Tiếp theo: ${nx.t}</span>` : ''}`;
@@ -513,7 +524,7 @@ function guide() {
     const t = guideTarget();
     if (t) { t.classList.add('guide'); S.gt = t; guideTip(t); return; }
     if (!AUTO.has(id) && !(id === 'C3' && !S.drawer)) later(() => { if (S.scr === id && !S.drawer) { toast('Một lúc sau…', () => S.scr === id && step(1)); } }, 2600);
-  }, id === 'WA' && S.flow !== 'w' ? 500 + WA_TXT.length * 55 + 250 : 650);
+  }, id === 'WA' && S.waDone ? 0 : 650);
 }
 function endCard() {
   if (!guided()) return;
