@@ -242,10 +242,11 @@ function render(id, push = true, how) {
     else if (isChat(prev) && isChat(id)) how = 'chat';
     else how = push ? 'push' : 'back';
   }
-  S.scr = id;
+  S.scr = id; S.drawer = false;
   swap(SC[id](), how);
   syncStep();
   autoplay(id, prev);
+  guide();
 }
 function swap(html, how) {
   const old = scrEl.querySelector(':scope > .scr:not(.leaving)');
@@ -382,7 +383,7 @@ function openDrawer() {
   if (!host.querySelector('.drw')) host.insertAdjacentHTML('beforeend', DRAWER());
   prep(host.querySelector('.drw'), false);
   requestAnimationFrame(() => requestAnimationFrame(() => host.classList.add('pushed')));
-  S.drawer = true; buzz(6);
+  S.drawer = true; buzz(6); later(guide, 420);
 }
 function closeDrawer() { scrEl.querySelector(':scope > .scr:not(.leaving)')?.classList.remove('pushed'); S.drawer = false; }
 
@@ -390,6 +391,7 @@ function closeDrawer() { scrEl.querySelector(':scope > .scr:not(.leaving)')?.cla
 const TAP = 'button,.srch,.pill,.lr,.rw,.cd,.chip,.tabbar>*,.svc>*,.ntf,.tile,.sg>*,.bento>*,.lst>*,.bal,.car>*,.vd,.xc,.srcp,.nc,.paper,.why,.ic36,.gl,.wg,.masc,.tl>*,.sbar,.status';
 function noAct(e) {
   const t = e.target; if (t.closest('.sl,input,textarea,.kb,.toast')) return;
+  if (guided() && S.gt && t.closest(TAP)) return toast('Trong luồng này, anh chạm vào chỗ đang sáng nhé.');
   const el = t.closest(TAP); if (!el || !scrEl.contains(el)) return;
   const card = el.closest('.cd');
   const msg = el.closest('.srch') ? 'Tìm hội thoại chưa có trong bản demo.'
@@ -408,6 +410,7 @@ scrEl.addEventListener('click', e => {
   if (e.target.closest('.n123')) return toast('Bàn phím demo chỉ có chữ cái.');
   const el = e.target.closest('[data-act]'); if (!el) return noAct(e);
   S.navDrawer = !!el.closest('.drw');
+  if (guided() && S.gt && !el.contains(S.gt) && !S.gt.contains(el) && !['BACK', 'bal', 'tgl', 'lvl', 'chipmsg'].includes(el.dataset.act)) { S.gt.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 360, easing: 'ease-out' }); return toast('Trong luồng này, anh chạm vào chỗ đang sáng nhé.'); }
   const a = el.dataset.act, to = el.dataset.to;
   if (a.startsWith('go:')) { e.stopPropagation(); return go(a.slice(3)); }
   if (a === 'mic') { e.stopPropagation(); return go('WB'); }
@@ -417,8 +420,8 @@ scrEl.addEventListener('click', e => {
     case 'send': return sendQ();
     case 'BACK': { const p = hist.pop(); if (!p) return render('HOME', false, 'back'); const [pid, d] = p.split('|'); render(pid, false); if (d) { if (S.flow === 'c' && pid === 'C1') syncStep('C3'); later(openDrawer, 260); } return; }
     case 'HOMEBACK': S.t1done = true; return render(S.flow === 't1' ? 'T1-7' : 'HOME', false, 'back');
-    case 'menu': openDrawer(); if (S.flow === 'c') syncStep('C3'); return;
-    case 'closedrawer': closeDrawer(); if (S.flow === 'c') syncStep('C1'); return;
+    case 'menu': openDrawer(); if (S.flow === 'c' && S.scr === 'C1') syncStep('C3'); return;
+    case 'closedrawer': closeDrawer(); if (S.flow === 'c' && S.scr === 'C1') syncStep('C1'); return;
     case 'drawerwork': closeDrawer(); return toast('Pivi đang làm 2 việc: so sánh 3 cách gửi cho con, soạn nhắc hoá đơn điện.');
     case 'toast': return toast(el.dataset.msg);
     case 'toastgo': return toast(el.dataset.msg, () => (S.flow === 't3' || S.flow === 'free') && go(to));
@@ -429,6 +432,43 @@ scrEl.addEventListener('click', e => {
     case 'lvl': { const s = el.parentElement; s.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); s.querySelector('.thumb').style.transform = `translateX(${el.dataset.i * 100}%)`; buzz(4); return; }
   }
 });
+
+/* ---------- Xem theo luồng: gợi ý chạm + thẻ kết thúc ---------- */
+const AUTO = new Set(['T1-2', 'T1-2b', 'T1-5', 'T2-3', 'W6']);
+const SLIDE = { 'T1-4': 1, 'T2-2': 1, W5: 1 };
+const guided = () => S.flow && S.flow !== 'free';
+function guideTarget() {
+  const f = FLOWS[S.flow], cur = S.scr, nx = f.steps[S.i + 1]?.s;
+  const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host || !nx || AUTO.has(cur)) return null;
+  if (SLIDE[cur]) return host.querySelector('.sl');
+  if (cur === 'WA') return host.querySelector(nx === 'WB' ? '[data-act=mic]' : '[data-act=send]');
+  if (cur === 'C1' && nx === 'C3') return host.querySelector('[data-act=menu]');
+  if (cur === 'T1-6' && nx === 'T1-7') return host.querySelector('[data-act=HOMEBACK]');
+  const scope = S.drawer ? host.querySelector('.drw') || host : host;
+  const t = scope.querySelector(`[data-to="${nx}"],[data-act="go:${nx}"]`);
+  if (t) return t;
+  if (!S.drawer && DRAWER().includes(`data-to="${nx}"`)) return host.querySelector('[data-act=menu]');
+  return null;
+}
+function guide() {
+  scrEl.querySelectorAll('.guide').forEach(e => e.classList.remove('guide'));
+  S.gt = null; if (!guided()) return;
+  const f = FLOWS[S.flow], id = S.scr, last = f.steps[f.steps.length - 1].s;
+  const isEnd = id === last || (S.flow === 't2' && id === 'T2-4');
+  if (isEnd) return later(endCard, id === 'W7' || id === 'T2-4' ? 3200 : 2200);
+  later(() => {
+    if (S.scr !== id) return;
+    const t = guideTarget();
+    if (t) { t.classList.add('guide'); S.gt = t; return; }
+    if (!AUTO.has(id) && !(id === 'C3' && !S.drawer)) later(() => { if (S.scr === id && !S.drawer) { toast('Một lúc sau…', () => S.scr === id && step(1)); } }, 2600);
+  }, 650);
+}
+function endCard() {
+  if (!guided()) return;
+  const k = ORDER.filter(x => x !== 'free'), nx = k[k.indexOf(S.flow) + 1];
+  const m = $('#mSheet'); m.hidden = false; m.classList.add('ctr'); buzz([20, 30, 20]);
+  m.innerHTML = `<div class="in shake end"><b style="font-size:18px">Xong luồng ${FLOWS[S.flow].kicker}</b><p style="margin:0 0 6px;color:#6B6B72;font-size:14px;line-height:20px">Anh muốn xem tiếp gì?</p>${nx ? `<button data-flow="${nx}" class="cur" style="text-align:center">Xem luồng tiếp: ${FLOWS[nx].kicker}</button>` : `<button data-flow="free" class="cur" style="text-align:center">Tự trải nghiệm</button>`}<button data-reset="1" style="text-align:center">Xem lại từ đầu</button><button data-view="cover" style="text-align:center">Về Tổng quan</button></div>`;
+}
 /* ---------- shell ---------- */
 const tabs = $('#tabs');
 tabs.innerHTML = `<button data-view="cover">Tổng quan</button>` + ORDER.map(k => `<button data-flow="${k}">${FLOWS[k].tab}</button>`).join('');

@@ -525,3 +525,7 @@ html.standalone body.m #stage,html.standalone body.m #phoneWrap,html.standalone 
 .subs b{font-size:15px;line-height:20px}
 .subs small{font-size:13px;line-height:18px;color:#6B6B72}
 .subs em{font-style:normal;font-size:13px;font-weight:600;color:#0346B0;flex:none}
+/* Gợi ý chạm khi xem theo luồng */
+.guide{position:relative;animation:guide 1.6s ease-in-out infinite;z-index:2}
+@keyframes guide{0%,100%{box-shadow:0 0 0 0 rgba(255,199,9,.0),0 0 0 2px rgba(255,199,9,.9)}50%{box-shadow:0 0 0 8px rgba(255,199,9,.28),0 0 0 2px rgba(255,199,9,1)}}
+.sl.guide{border-radius:28px}
