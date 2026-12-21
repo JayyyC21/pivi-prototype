@@ -423,7 +423,7 @@ scrEl.addEventListener('click', e => {
       const host = scrEl.querySelector(':scope > .scr:not(.leaving)');
       if (isChat(S.scr)) {
         if (host && host.querySelector('.t36')) { hist.length = 0; return render(S.flow === 't1' && S.t1done ? 'T1-7' : 'HOME', false, 'back'); }
-        let e; while ((e = hist.pop()) && isChat(e.split('|')[0])) { }
+        let e; while ((e = hist.pop()) && (isChat(e.split('|')[0]) || WALL.has(e.split('|')[0]))) { }
         if (!e) return render('HOME', false, 'back');
         const [eid, ed] = e.split('|'); render(eid, false); if (ed) later(openDrawer, 260); return;
       }
