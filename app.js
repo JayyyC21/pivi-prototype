@@ -66,8 +66,11 @@ SC.HOME = () => `<div class="scr hm"><div class="sky"><img src="assets/hero.png"
 SC['T1-7'] = () => { S.t1done = true; return SC.HOME(); };
 
 /* Vào chat bằng bàn phím (WA) và voice (WB) */
+const WA_TXT = 'Gửi tiết kiệm cho con thế nào cho lợi?';
 const TRYQ = [['Gửi tiết kiệm cho con', 'Gửi tiết kiệm cho con thế nào cho lợi?'], ['Chuyển cho mẹ 2 triệu', 'Chuyển cho mẹ 2 triệu'], ['Tháng này tiêu vào đâu?', 'Tháng này tiêu vào đâu?'], ['Trích 2 triệu mỗi kỳ lương', 'Mỗi kỳ lương trích 2 triệu vào quỹ học cho con']];
-function typeQ(txt, send) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; clearT(); q.value = ''; const go_ = scrEl.querySelector('.scr:not(.leaving) .kb .go'); go_ && go_.classList.remove('hint'); [...txt].forEach((c, i) => later(() => { q.value += c; }, 120 + i * 45)); const end = 120 + txt.length * 45; later(() => { const g = scrEl.querySelector('.scr:not(.leaving) .kb .go'); if (g && S.flow === 'free') g.classList.add('hint'); }, end); if (send) later(() => S.scr === 'WA' && sendQ(), end + 650); }
+const keyOf = c => c === ' ' ? ' ' : norm(c).replace(/[^a-z]/g, '');
+function pressKey(c) { const k = keyOf(c); if (!k) return; const b = scrEl.querySelector(`.scr:not(.leaving) .kb button[data-key="${k}"]`); if (!b) return; b.classList.add('kp'); setTimeout(() => b.classList.remove('kp'), 110); }
+function typeQ(txt, send) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; clearT(); q.value = ''; const go_ = scrEl.querySelector('.scr:not(.leaving) .kb .go'); go_ && go_.classList.remove('hint'); [...txt].forEach((c, i) => later(() => { q.value += c; pressKey(c); }, 120 + i * 45)); const end = 120 + txt.length * 45; later(() => { const g = scrEl.querySelector('.scr:not(.leaving) .kb .go'); if (g && S.flow === 'free') g.classList.add('hint'); }, end); if (send) later(() => S.scr === 'WA' && sendQ(), end + 650); }
 const kb = () => `<div class="kb">${['qwertyuiop', 'asdfghjkl'].map(r => `<div class="r">${[...r].map(k => `<button data-key="${k}">${k}</button>`).join('')}</div>`).join('')}
   <div class="r r3"><button class="fn" data-key="shift">⇧</button><span class="mid">${[...'zxcvbnm'].map(k => `<button data-key="${k}">${k}</button>`).join('')}</span><button class="fn" data-key="del">⌫</button></div>
   <div class="r r4"><button class="fn n123">123</button><button class="sp" data-key=" ">dấu cách</button><button class="go" data-act="send">Gửi</button></div></div>`;
@@ -321,7 +324,7 @@ function autoplay(id, prev) {
   if (nx) { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => go(nx), 1800); }
   if (id === 'T1-2') later(() => S.scr === 'T1-2' && go('T1-3'), prev === 'T1-2b' ? 1800 : 4200);
   if (id === 'WB') scrEl.querySelectorAll('.scr:not(.leaving) #vt span').forEach((w, i) => later(() => w.classList.add('on'), 500 + i * 420));
-  if (id === 'WA') { const q = scrEl.querySelector('.scr:not(.leaving) #q'); const txt = S.flow === 'w' ? 'Chuyển cho mẹ 2 triệu' : 'Gửi tiết kiệm cho con thế nào cho lợi?'; if (S.flow === 'free') later(() => S.scr === 'WA' && !q.value && typeQ(txt), 500); else [...txt].forEach((c, i) => later(() => { q.value += c; }, 500 + i * 55)); }
+  if (id === 'WA' && S.flow !== 'w') { const q = scrEl.querySelector('.scr:not(.leaving) #q'); const txt = WA_TXT; if (S.flow === 'free') later(() => S.scr === 'WA' && !q.value && typeQ(txt), 500); else [...txt].forEach((c, i) => later(() => { q.value += c; pressKey(c); }, 500 + i * 55)); }
   if (id === 'C3') later(openDrawer, 380);
   if (id === 'T1-2b') { const L = [...scrEl.querySelectorAll('.scr:not(.leaving) .wl')]; const st = (n, c) => { const r = L[n]; if (!r) return; r.className = 'wl ' + c; r.querySelector('i').className = c; r.querySelector('i').innerHTML = c === 'ok' ? ICON.ok : ''; if (c === 'ok') r.querySelector('i').animate([{ transform: 'scale(.4)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'cubic-bezier(.34,1.56,.64,1)' }); };
     later(() => { st(2, 'ok'); st(3, 'run'); }, 1600); later(() => st(3, 'ok'), 3000); later(() => S.scr === 'T1-2b' && go('T1-3'), 3900); }
@@ -382,13 +385,14 @@ function chipMsg(el) {
   bd.scrollTo({ top: bd.scrollHeight, behavior: 'smooth' }); buzz(6);
 }
 function openDrawer() {
+  guideTip(null);
   const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host || !host.querySelector('.chatwrap')) return;
   if (!host.querySelector('.drw')) host.insertAdjacentHTML('beforeend', DRAWER());
   prep(host.querySelector('.drw'), false);
   requestAnimationFrame(() => requestAnimationFrame(() => host.classList.add('pushed')));
   S.drawer = true; buzz(6); later(guide, 420);
 }
-function closeDrawer() { scrEl.querySelector(':scope > .scr:not(.leaving)')?.classList.remove('pushed'); S.drawer = false; }
+function closeDrawer() { guideTip(null); scrEl.querySelector(':scope > .scr:not(.leaving)')?.classList.remove('pushed'); S.drawer = false; }
 
 /* Chạm vào phần chưa làm: luôn báo bằng toast để khách biết bản demo không bị đơ */
 const TAP = 'button,.srch,.pill,.lr,.rw,.cd,.chip,.tabbar>*,.svc>*,.ntf,.tile,.sg>*,.bento>*,.lst>*,.bal,.car>*,.vd,.xc,.srcp,.nc,.paper,.why,.ic36,.gl,.wg,.masc,.tl>*,.sbar,.status';
@@ -462,8 +466,25 @@ function guideTarget() {
   if (!S.drawer && DRAWER().includes(`data-to="${nx}"`)) return host.querySelector('[data-act=menu]');
   return null;
 }
+function guideTip(t) {
+  let tip = $('#gtip'); if (!t) { if (tip) tip.remove(); return; }
+  const f = FLOWS[S.flow], nx = f.steps[S.i + 1];
+  let h = f.steps[S.i].h || 'Chạm vào chỗ đang sáng';
+  if (S.scr === 'C1' && nx && nx.s === 'T1-7') h = 'Bấm back để về Trang chủ';
+  h = h.replace(/\.$/, '');
+  if (!tip) { tip = document.createElement('div'); tip.id = 'gtip'; scrEl.appendChild(tip); }
+  tip.innerHTML = `<b>${h}</b>${nx ? `<span>Tiếp theo: ${nx.t}</span>` : ''}`;
+  const sr = scrEl.getBoundingClientRect(), k = sr.width / scrEl.offsetWidth || 1, r = t.getBoundingClientRect();
+  const top = (r.top - sr.top) / k, bot = (r.bottom - sr.top) / k, cx = (r.left + r.width / 2 - sr.left) / k;
+  const W = Math.min(260, scrEl.offsetWidth - 32); tip.style.width = W + 'px';
+  tip.style.left = Math.max(16, Math.min(scrEl.offsetWidth - W - 16, cx - W / 2)) + 'px';
+  tip.style.setProperty('--ax', (cx - parseFloat(tip.style.left)) + 'px');
+  const above = top > 140; tip.classList.toggle('below', !above);
+  if (above) { tip.style.top = ''; tip.style.bottom = (scrEl.offsetHeight - top + 12) + 'px'; } else { tip.style.bottom = ''; tip.style.top = (bot + 12) + 'px'; }
+}
 function guide() {
   scrEl.querySelectorAll('.guide').forEach(e => e.classList.remove('guide'));
+  guideTip(null);
   S.gt = null; if (!guided()) return;
   const f = FLOWS[S.flow], id = S.scr, last = f.steps[f.steps.length - 1].s;
   const isEnd = id === last || (S.flow === 't2' && id === 'T2-4');
@@ -471,9 +492,9 @@ function guide() {
   later(() => {
     if (S.scr !== id) return;
     const t = guideTarget();
-    if (t) { t.classList.add('guide'); S.gt = t; return; }
+    if (t) { t.classList.add('guide'); S.gt = t; guideTip(t); return; }
     if (!AUTO.has(id) && !(id === 'C3' && !S.drawer)) later(() => { if (S.scr === id && !S.drawer) { toast('Một lúc sau…', () => S.scr === id && step(1)); } }, 2600);
-  }, 650);
+  }, id === 'WA' && S.flow !== 'w' ? 500 + WA_TXT.length * 55 + 250 : 650);
 }
 function endCard() {
   if (!guided()) return;

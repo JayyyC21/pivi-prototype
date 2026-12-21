@@ -540,3 +540,11 @@ html.standalone body.m #stage,html.standalone body.m #phoneWrap,html.standalone 
 .tryq{margin:0 -16px 10px;padding:0 16px}
 .tryq .chip{background:rgba(255,255,255,.85)}
 .kb .go.hint{animation:guide 1.4s ease-in-out infinite}
+
+/* Chú thích cạnh chỗ đang sáng (xem theo luồng) */
+#gtip{position:absolute;z-index:60;padding:10px 12px;border-radius:14px;background:#111113;color:#fff;font-size:13px;line-height:17px;pointer-events:none;box-shadow:0 8px 24px rgba(17,17,19,.25);animation:popin .35s var(--spring) both}
+#gtip b{display:block;font-weight:600}
+#gtip span{display:block;margin-top:2px;color:#FFDB62;font-size:12px;line-height:16px}
+#gtip::after{content:'';position:absolute;left:calc(var(--ax) - 6px);bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#111113}
+#gtip.below::after{bottom:auto;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#111113}
+.kb button.kp{background:#C4C8D0;transform:scale(1.12)}

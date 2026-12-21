@@ -85,7 +85,7 @@ const FLOWS = {
       { s: 'T1-3', t: 'Hỏi đáp', d: 'Ngắn, rõ cái được và cái mất của từng cách. Anh Minh chọn Gửi góp định kỳ.', h: 'Bấm vào cột "Gửi góp" để chọn.' },
       { s: 'T1-4', t: 'Mở sổ tiết kiệm', d: 'Thông tin điền sẵn từ cuộc trò chuyện, anh xem lại và xác nhận. Muốn sửa thì nhắn Pivi.', h: 'Kéo nút vàng sang phải để xác nhận.' },
       { s: 'T1-5', t: 'Xác thực Face ID', d: 'Face ID một lần, đúng lúc cần.', h: 'Face ID đang quét…' },
-      { s: 'T1-6', t: 'Hoàn thành', d: 'Mở sổ thành công, Pivi ghi nhớ cho lần sau.', h: 'Bấm nút back để về Trang chủ.' },
+      { s: 'T1-6', t: 'Hoàn thành', d: 'Mở sổ thành công, Pivi ghi nhớ cho lần sau.', h: 'Bấm Xong để về màn chat mặc định.' },
       { s: 'T1-7', t: 'Back về Trang chủ', d: 'Xong việc, anh bấm back mới về Trang chủ. Pivi nhắc việc vừa xong ngay trên Trang chủ.', h: 'Bấm "Xem lại" để mở lại việc vừa xong.' },
       { s: 'TB1', t: 'Nhánh: thoát app khi Pivi đang làm', d: 'Pivi làm tiếp phía sau. Xong thì báo một lần, bấm vào là về đúng chỗ trong chat.', h: 'Bấm "Xem kết quả".' },
       { s: 'TB2', t: 'Nhánh: khách chưa duyệt ngay', d: 'Pivi giữ nguyên thông tin đã điền và nhắc lại. Duyệt vẫn cần Face ID trong app.', h: 'Bấm "Xem và duyệt".' }
