@@ -128,7 +128,7 @@ const FLOWS = {
       { s: 'W4b', t: 'Pivi hỏi lại khi chưa rõ người nhận', d: 'Có 2 người tên "Mẹ". Pivi chưa chuyển tiền cho tới khi anh chọn và xác nhận.', h: 'Chọn Nguyễn Thị Hoa.' },
       { s: 'W5', t: 'Xác nhận', d: 'Pivi soạn sẵn giao dịch. Chỉ một thao tác: trượt để xác nhận. Muốn sửa thì nhắn cho Pivi.', h: 'Kéo nút vàng sang phải.' },
       { s: 'W6', t: 'Face ID', d: 'Trượt xong thì Face ID hiện một lần, vừa đăng nhập vừa xác nhận.', h: 'Face ID đang quét…' },
-      { s: 'W7', t: 'Báo kết quả', d: 'Báo kết quả ngay trong chat, có mã giao dịch. Khách có thể hỏi tiếp hoặc back về Trang chủ.', h: '' }
+      { s: 'W7', t: 'Báo kết quả', d: 'Báo kết quả ngay trong chat, có mã giao dịch. Khách có thể hỏi tiếp hoặc bấm Xong để về màn chat mặc định.', h: '' }
     ]
   },
   c: {

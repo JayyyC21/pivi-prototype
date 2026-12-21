@@ -174,7 +174,7 @@ SC.W7 = () => chat({ body: `<div class="res">${RB.map((c, i) => `<i class="rb" s
   <div class="mw">${mascot(80, 'Vui')}<span class="badge2">${ck('#111113', 13)}</span></div>
   <div class="l1 a">Chuyển tiền thành công</div><div class="l2 a" id="amt">2.000.000 đ</div><div class="l3 a">cho Mẹ · Nguyễn Thị Hoa</div>
   <div class="rows a">${rows([['Tài khoản nhận', 'Vietcombank ··· 1234'], ['Thời gian', '20:15 · 20/12/2026'], ['Mã giao dịch', '81624']])}</div>
-  <div class="two a"><button data-act="toast" data-msg="Chia sẻ biên lai nằm ngoài phạm vi bản demo này.">Chia sẻ</button><button class="y" data-act="go" data-to="HOME">Xong</button></div></div><div class="grow"></div>` });
+  <div class="two a"><button data-act="toast" data-msg="Chia sẻ biên lai nằm ngoài phạm vi bản demo này.">Chia sẻ</button><button class="y" data-act="go" data-to="C1">Xong</button></div></div><div class="grow"></div>` });
 
 /* Điều hướng */
 const DRAWER = () => `<div class="drw">
