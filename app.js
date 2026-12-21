@@ -66,11 +66,13 @@ SC.HOME = () => `<div class="scr hm"><div class="sky"><img src="assets/hero.png"
 SC['T1-7'] = () => { S.t1done = true; return SC.HOME(); };
 
 /* Vào chat bằng bàn phím (WA) và voice (WB) */
+const TRYQ = [['Gửi tiết kiệm cho con', 'Gửi tiết kiệm cho con thế nào cho lợi?'], ['Chuyển cho mẹ 2 triệu', 'Chuyển cho mẹ 2 triệu'], ['Tháng này tiêu vào đâu?', 'Tháng này tiêu vào đâu?'], ['Trích 2 triệu mỗi kỳ lương', 'Mỗi kỳ lương trích 2 triệu vào quỹ học cho con']];
+function typeQ(txt, send) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; clearT(); q.value = ''; const go_ = scrEl.querySelector('.scr:not(.leaving) .kb .go'); go_ && go_.classList.remove('hint'); [...txt].forEach((c, i) => later(() => { q.value += c; }, 120 + i * 45)); const end = 120 + txt.length * 45; later(() => { const g = scrEl.querySelector('.scr:not(.leaving) .kb .go'); if (g && S.flow === 'free') g.classList.add('hint'); }, end); if (send) later(() => S.scr === 'WA' && sendQ(), end + 650); }
 const kb = () => `<div class="kb">${['qwertyuiop', 'asdfghjkl'].map(r => `<div class="r">${[...r].map(k => `<button data-key="${k}">${k}</button>`).join('')}</div>`).join('')}
   <div class="r r3"><button class="fn" data-key="shift">⇧</button><span class="mid">${[...'zxcvbnm'].map(k => `<button data-key="${k}">${k}</button>`).join('')}</span><button class="fn" data-key="del">⌫</button></div>
   <div class="r r4"><button class="fn n123">123</button><button class="sp" data-key=" ">dấu cách</button><button class="go" data-act="send">Gửi</button></div></div>`;
 SC.WA = () => `<div class="scr chat"><div class="chatwrap chat">${sb()}${hdr()}<div class="bd">${eb('Chào anh Minh', 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div></div>
-  <div class="ft" style="padding-bottom:12px"><div class="in focus"><img src="assets/pivi-icon.png" alt=""><input id="q" autocomplete="off" inputmode="none" enterkeyhint="send" placeholder="Anh cần Pivi giúp gì?" aria-label="Nhập câu hỏi"><button class="mic" data-act="mic" aria-label="Nói">${ICON.wave}</button></div></div>${kb()}</div>${hi()}</div>`;
+  <div class="ft" style="padding-bottom:12px">${S.flow === 'free' ? `<div class="chips tryq">${TRYQ.map(([l, q]) => `<button class="chip" data-act="qtry" data-q="${q}">${l}</button>`).join('')}</div>` : ''}<div class="in focus"><img src="assets/pivi-icon.png" alt=""><input id="q" autocomplete="off" inputmode="none" enterkeyhint="send" placeholder="Anh cần Pivi giúp gì?" aria-label="Nhập câu hỏi"><button class="mic" data-act="mic" aria-label="Nói">${ICON.wave}</button></div></div>${kb()}</div>${hi()}</div>`;
 SC.WB = () => `<div class="scr chat"><div class="chatwrap chat">${sb()}${hdr()}<div class="bd">${eb('Pivi đang nghe…', 1)}<div class="vt" id="vt">${'Chuyển cho mẹ 2 triệu'.split(' ').map(w => `<span>${w} </span>`).join('')}</div><p class="vsub">Cứ nói tự nhiên, Pivi sẽ hỏi lại nếu chưa rõ.</p></div>
   <div class="vo"><div class="glow"></div><div class="ring"></div><button class="orb" data-act="go" data-to="W4b" aria-label="Chạm để gửi">${[10, 18, 28, 18, 10].map((h, i) => `<i style="height:${h}px;animation-delay:${i * .13}s"></i>`).join('')}</button>
   <button class="gl side" style="left:38px" data-act="go" data-to="WA" aria-label="Chuyển sang gõ">${ICON.keyboard}</button><button class="gl side" style="right:38px" data-act="BACK" aria-label="Dừng nghe"><svg viewBox="0 0 22 22" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8.25"/><path d="M8.4 8.4l5.2 5.2M13.6 8.4l-5.2 5.2"/></svg></button><span class="cap2">Chạm để gửi</span></div></div>${hi()}</div>`;
@@ -319,7 +321,7 @@ function autoplay(id, prev) {
   if (nx) { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => go(nx), 1800); }
   if (id === 'T1-2') later(() => S.scr === 'T1-2' && go('T1-3'), prev === 'T1-2b' ? 1800 : 4200);
   if (id === 'WB') scrEl.querySelectorAll('.scr:not(.leaving) #vt span').forEach((w, i) => later(() => w.classList.add('on'), 500 + i * 420));
-  if (id === 'WA' && S.flow !== 'free') { const q = scrEl.querySelector('.scr:not(.leaving) #q'); const txt = S.flow === 'w' ? 'Chuyển cho mẹ 2 triệu' : 'Gửi tiết kiệm cho con thế nào cho lợi?'; [...txt].forEach((c, i) => later(() => { q.value += c; }, 500 + i * 55)); }
+  if (id === 'WA') { const q = scrEl.querySelector('.scr:not(.leaving) #q'); const txt = S.flow === 'w' ? 'Chuyển cho mẹ 2 triệu' : 'Gửi tiết kiệm cho con thế nào cho lợi?'; if (S.flow === 'free') later(() => S.scr === 'WA' && !q.value && typeQ(txt), 500); else [...txt].forEach((c, i) => later(() => { q.value += c; }, 500 + i * 55)); }
   if (id === 'C3') later(openDrawer, 380);
   if (id === 'T1-2b') { const L = [...scrEl.querySelectorAll('.scr:not(.leaving) .wl')]; const st = (n, c) => { const r = L[n]; if (!r) return; r.className = 'wl ' + c; r.querySelector('i').className = c; r.querySelector('i').innerHTML = c === 'ok' ? ICON.ok : ''; if (c === 'ok') r.querySelector('i').animate([{ transform: 'scale(.4)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'cubic-bezier(.34,1.56,.64,1)' }); };
     later(() => { st(2, 'ok'); st(3, 'run'); }, 1600); later(() => st(3, 'ok'), 3000); later(() => S.scr === 'T1-2b' && go('T1-3'), 3900); }
@@ -419,6 +421,7 @@ scrEl.addEventListener('click', e => {
     case 'go': if (S.drawer) closeDrawer(); if (S.scr === 'T1-6') S.t1done = true; return go(to);
     case 'input': return go(to || 'WA');
     case 'send': return sendQ();
+    case 'qtry': return typeQ(el.dataset.q, true);
     case 'BACK': {
       /* Trong chat: màn big title (header số dư) luôn về Trang chủ; màn hội thoại (header Pivi) về màn big title mặc định C1 */
       const host = scrEl.querySelector(':scope > .scr:not(.leaving)');
