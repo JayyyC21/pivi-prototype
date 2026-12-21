@@ -416,7 +416,7 @@ scrEl.addEventListener('click', e => {
   if (a.startsWith('go:')) { e.stopPropagation(); return go(a.slice(3)); }
   if (a === 'mic') { e.stopPropagation(); return go('WB'); }
   switch (a) {
-    case 'go': if (S.drawer) closeDrawer(); return go(to);
+    case 'go': if (S.drawer) closeDrawer(); if (S.scr === 'T1-6') S.t1done = true; return go(to);
     case 'input': return go(to || 'WA');
     case 'send': return sendQ();
     case 'BACK': {
@@ -451,7 +451,8 @@ function guideTarget() {
   if (SLIDE[cur]) return host.querySelector('.sl');
   if (cur === 'WA') return host.querySelector(nx === 'WB' ? '[data-act=mic]' : '[data-act=send]');
   if (cur === 'C1' && nx === 'C3') return host.querySelector('[data-act=menu]');
-  if (cur === 'T1-6' && nx === 'T1-7') return host.querySelector('[data-act=HOMEBACK]');
+  if (cur === 'T1-6' && nx === 'T1-7') return host.querySelector('[data-to=C1]');
+  if (cur === 'C1' && nx === 'T1-7') return host.querySelector('[data-act=BACK]');
   const scope = S.drawer ? host.querySelector('.drw') || host : host;
   const t = scope.querySelector(`[data-to="${nx}"],[data-act="go:${nx}"]`);
   if (t) return t;
