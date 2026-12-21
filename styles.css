@@ -287,12 +287,12 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .seg3.lock button:not(.on){color:#B5AE9A}
 
 /* toast */
-.toast{position:absolute;left:50%;top:calc(var(--ist) + var(--ih) + 8px);z-index:45;width:max-content;min-width:calc(var(--iw) + 40px);max-width:calc(100% - 24px);transform:translateX(-50%);display:flex;gap:10px;align-items:center;padding:8px 16px 8px 8px;border-radius:26px;background:#000;box-shadow:0 12px 32px rgba(17,17,19,.28);color:#fff;font-size:14px;line-height:19px;transform-origin:50% calc(-1 * (var(--ih) + 8px));animation:toastin .55s var(--spring) both}
+.toast{position:absolute;left:50%;top:var(--tt);z-index:45;width:max-content;min-width:calc(var(--iw) + 40px);max-width:calc(100% - 24px);transform:translateX(-50%);display:flex;gap:10px;align-items:center;padding:8px 16px 8px 8px;border-radius:26px;background:#000;box-shadow:0 12px 32px rgba(17,17,19,.28);color:#fff;font-size:14px;line-height:19px;transform-origin:50% calc(var(--ist) - var(--tt));animation:toastin .55s var(--spring) both}
 /* Cổ nối viên toast với Dynamic Island thật (cùng màu đen) để toast như nở ra từ island, không đè giờ và pin */
-.toast::before{content:'';position:absolute;left:50%;top:calc(-1 * (var(--ih) + 8px));width:var(--iw);height:calc(var(--ih) + 30px);margin-left:calc(var(--iw) / -2);border-radius:calc(var(--ih) / 2);background:#000;z-index:-1}
-#screen{--ist:11px;--iw:124px;--ih:36px}
-body.m #screen{--ist:-52px;--iw:0px;--ih:52px}
-html.hasdi body.m #screen{--ist:11px;--iw:126px;--ih:37px}
+.toast::before{content:'';position:absolute;left:50%;top:calc(var(--ist) - var(--tt));width:var(--iw);height:calc(var(--tt) - var(--ist) + 20px);margin-left:calc(var(--iw) / -2);border-radius:19px;background:#000;z-index:-1}
+#screen{--ist:11px;--iw:124px;--tt:55px}
+/* Trên điện thoại: đặt theo safe area. Máy có Dynamic Island (safe-top ≥ 51) thì toast nằm ngay dưới giờ/pin và có cổ nối lên island; không có thì nằm ở đỉnh */
+body.m #screen{--ist:11px;--tt:max(8px,calc(var(--stop) - 4px));--iw:clamp(0px,calc((var(--stop) - 50px) * 100),126px)}
 .toast.out{animation:toastout .3s cubic-bezier(.4,0,1,1) forwards}
 .toast i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;overflow:hidden}
 .toast i img{width:32px;height:32px;object-fit:cover}

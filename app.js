@@ -603,7 +603,6 @@ addEventListener('hashchange', () => { const h = location.hash.slice(1); const k
 /* Màn hình chính iOS (standalone): lấy đúng chiều cao màn hình máy */
 (() => { const sa = navigator.standalone || matchMedia('(display-mode: standalone)').matches; if (!sa) return;
   const r = document.documentElement; r.classList.add('standalone');
-  const pr = document.createElement('div'); pr.style.cssText = 'position:fixed;top:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden'; document.body.appendChild(pr); if (parseFloat(getComputedStyle(pr).paddingTop) >= 51) r.classList.add('hasdi'); pr.remove();
   const set = () => { const h = Math.max(innerHeight, (matchMedia('(orientation: portrait)').matches ? screen.height : screen.width)); r.style.setProperty('--fullh', h + 'px'); };
   set(); addEventListener('resize', set); addEventListener('orientationchange', () => setTimeout(set, 300)); })();
 window.PV = { go: id => render(id, false), S, ids: () => Object.keys(SC) };
