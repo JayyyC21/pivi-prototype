@@ -70,15 +70,16 @@ const WA_TXT = 'Gửi tiết kiệm cho con thế nào cho lợi?';
 const TRYQ = [['Gửi tiết kiệm cho con', 'Gửi tiết kiệm cho con thế nào cho lợi?'], ['Chuyển cho mẹ 2 triệu', 'Chuyển cho mẹ 2 triệu'], ['Tháng này tiêu vào đâu?', 'Tháng này tiêu vào đâu?'], ['Trích 2 triệu mỗi kỳ lương', 'Mỗi kỳ lương trích 2 triệu vào quỹ học cho con']];
 const keyOf = c => c === ' ' ? ' ' : norm(c).replace(/[^a-z]/g, '');
 function pressKey(c) { const k = keyOf(c); if (!k) return; const b = scrEl.querySelector(`.scr:not(.leaving) .kb button[data-key="${k}"]`); if (!b) return; b.classList.add('kp'); setTimeout(() => b.classList.remove('kp'), 110); }
-/* Bàn phím demo: mỗi lần chạm phím, câu mẫu hiện thêm một đoạn (như đang gõ thật); gõ đủ câu thì nút Gửi sáng lên */
+/* Bàn phím demo: chạm một phím bất kỳ là câu mẫu tự gõ ra với nhịp vừa phải (phím sáng theo từng chữ); gõ xong nút Gửi sáng lên */
 function typeStep(del) {
   const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return;
-  const T = WA_TXT; if (!T.startsWith(q.value)) q.value = '';
-  if (del) q.value = q.value.slice(0, -3);
-  else if (q.value.length < T.length) { let n = q.value.length + 3; while (n < T.length && T[n - 1] !== ' ' && n - q.value.length < 6) n++; q.value = T.slice(0, n); }
-  else { const g = scrEl.querySelector('.scr:not(.leaving) .kb .go'); g && g.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' }); }
-  const done = q.value === T; scrEl.querySelector('.scr:not(.leaving) .kb .go')?.classList.toggle('hint', done && !guided());
-  if (guided() && done !== !!S.waDone) { S.waDone = done; guide(); }
+  const T = WA_TXT;
+  if (S.typing) return;
+  if (del) { q.value = ''; S.waDone = false; scrEl.querySelector('.scr:not(.leaving) .kb .go')?.classList.remove('hint'); if (guided()) guide(); return; }
+  if (q.value === T) { const g = scrEl.querySelector('.scr:not(.leaving) .kb .go'); g && g.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' }); return; }
+  S.typing = true; q.value = ''; let t = 0;
+  [...T].forEach((c, i) => { t += c === ' ' ? 80 : 45 + (i % 3) * 6; later(() => { if (!q.isConnected) return; q.value += c; pressKey(c); }, t); });
+  later(() => { S.typing = false; if (!q.isConnected) return; S.waDone = true; scrEl.querySelector('.scr:not(.leaving) .kb .go')?.classList.toggle('hint', !guided()); if (guided()) guide(); }, t + 120);
 }
 function sendNow(txt) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; q.value = txt; buzz(6); later(() => S.scr === 'WA' && sendQ(), 220); }
 const kb = () => `<div class="kb">${['qwertyuiop', 'asdfghjkl'].map(r => `<div class="r">${[...r].map(k => `<button data-key="${k}">${k}</button>`).join('')}</div>`).join('')}
@@ -351,7 +352,7 @@ function autoplay(id, prev) {
   if (nx) { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => go(nx), 1800); }
   if (id === 'T1-2') later(() => S.scr === 'T1-2' && go('T1-3'), prev === 'T1-2b' ? 1800 : 4200);
   if (id === 'WB') scrEl.querySelectorAll('.scr:not(.leaving) #vt span').forEach((w, i) => later(() => w.classList.add('on'), 500 + i * 420));
-  if (id === 'WA') S.waDone = false;
+  if (id === 'WA') { S.waDone = false; S.typing = false; }
   if (id === 'C3') later(openDrawer, 380);
   if (id === 'T1-2b') { const L = [...scrEl.querySelectorAll('.scr:not(.leaving) .wl')]; const st = (n, c) => { const r = L[n]; if (!r) return; r.className = 'wl ' + c; r.querySelector('i').className = c; r.querySelector('i').innerHTML = c === 'ok' ? ICON.ok : ''; if (c === 'ok') r.querySelector('i').animate([{ transform: 'scale(.4)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'cubic-bezier(.34,1.56,.64,1)' }); };
     later(() => { st(2, 'ok'); st(3, 'run'); }, 1600); later(() => st(3, 'ok'), 3000); later(() => S.scr === 'T1-2b' && go('T1-3'), 3900); }
