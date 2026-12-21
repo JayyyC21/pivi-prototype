@@ -42,7 +42,7 @@ const widget = () => `<div class="wg a">
   <div class="vd"><i class="on"></i><i></i><i></i></div></div>
   <div class="tiles"><button class="tile" data-act="go" data-to="TR"><span>${ICON.send}</span>Chuyển tiền</button><button class="tile" data-act="toast" data-msg="Quét QR nằm ngoài phạm vi bản demo này."><span>${ICON.qr}</span>Quét QR</button></div>
 </div>`;
-SC.HS = () => `<div class="scr wall">${sb(1)}${widget()}${hi()}</div>`;
+SC.HS = () => `<div class="scr wall">${sb(1)}${widget()}<div class="wgl">PVConnect</div>${hi()}</div>`;
 SC.W1 = SC.HS;
 
 const lock = (time, title, text, btns) => `<div class="scr wall">${sb(1)}<div class="lock"><p>Thứ Hai, 25 tháng 11</p><h2>${time}</h2></div>
@@ -575,3 +575,6 @@ addEventListener('hashchange', () => { const h = location.hash.slice(1); const k
 window.PV = { go: id => render(id, false), S, ids: () => Object.keys(SC) };
 fromHash(); fit();
 }
+
+/* widget theo đúng cỡ widget vừa của iOS (376×176 trên màn 440pt), co theo bề ngang màn */
+(function(){const f=()=>{const el=document.getElementById('screen');if(el&&el.clientWidth)document.documentElement.style.setProperty('--wz',(el.clientWidth/440).toFixed(4));};f();addEventListener('resize',f);addEventListener('load',f);const el=document.getElementById('screen');if(el&&window.ResizeObserver)new ResizeObserver(f).observe(el);})();
