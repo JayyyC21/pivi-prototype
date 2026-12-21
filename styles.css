@@ -287,10 +287,14 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .seg3.lock button:not(.on){color:#B5AE9A}
 
 /* toast */
-.toast{position:absolute;left:16px;right:16px;bottom:calc(var(--sbot) + 64px);z-index:45;background:#111113;color:#fff;border-radius:20px;padding:14px 16px;font-size:14px;line-height:19px;display:flex;gap:10px;align-items:flex-start;animation:toastin .4s var(--spring) both}
+.toast{position:absolute;left:16px;right:16px;bottom:calc(var(--sbot) + 64px);z-index:45;background:#F7F7F5;border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:12px;display:flex;gap:8px;align-items:flex-start;box-shadow:0 3px 3px -1.5px rgba(0,0,0,.03),0 1px 1px -.5px rgba(0,0,0,.03),0 8px 24px rgba(17,17,19,.08);font-size:14px;line-height:20px;animation:toastin .4s var(--spring) both}
 .toast.out{animation:toastout .25s ease forwards}
-.toast i{flex:none;width:20px;height:20px;border-radius:50%;background:#FFC709;display:grid;place-items:center;color:#111113}
-.toast i svg{width:14px;height:14px}
+.toast i{flex:none;width:20px;height:20px;display:grid;place-items:center}
+.toast i svg{width:20px;height:20px}
+.toast.info i{color:#138EE0}.toast.warning i{color:#FFC30A}.toast.success i{color:#409B3F}.toast.neutral i{color:#070707}
+.toast .tx{flex:1;min-width:0}
+.toast b{display:block;font-weight:600;color:#070707}
+.toast .tx span{display:block;font-weight:400;color:#2D2D2B}
 @keyframes toastin{from{opacity:0;transform:translateY(16px) scale(.96)}}
 @keyframes toastout{to{opacity:0;transform:translateY(10px)}}
 .hot{animation:hot 1.8s 1s infinite}
@@ -548,3 +552,4 @@ html.standalone body.m #stage,html.standalone body.m #phoneWrap,html.standalone 
 #gtip::after{content:'';position:absolute;left:calc(var(--ax) - 6px);bottom:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#111113}
 #gtip.below::after{bottom:auto;top:-6px;border:6px solid transparent;border-top:0;border-bottom-color:#111113}
 .kb button.kp{background:#C4C8D0;transform:scale(1.12)}
+.scr:has(.kb) .toast{bottom:auto;top:calc(var(--stop) + 64px)}
