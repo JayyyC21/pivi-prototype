@@ -30,7 +30,7 @@ const mascot = (size, mood = 'Mặc định', blink = true) => `<span class="mas
 const ck = (c = '#111113', s = 16) => `<span style="width:${s}px;height:${s}px;display:inline-grid;color:${c}">${ICON.ok.replace('width="18" height="18"', `width="${s}" height="${s}"`)}</span>`;
 /* màn chat: nền trường màu vàng, header, thân cuộn, chân (chip + ô nhập) */
 const chat = ({ top = hdr(), body = '', ft = foot(), extra = '' }) => `<div class="scr chat"><div class="chatwrap chat">${sb()}${top}<div class="bd">${body}</div>${ft}<div class="dim" data-act="closedrawer"></div></div>${extra}${hi()}</div>`;
-const faceid = (t = 'Face ID') => `<div class="fid-ov"><div class="fid-box"><div class="ic"><span class="fa">${ICON.faceid}</span><svg class="okk" viewBox="0 0 64 64" fill="none" stroke="#111113" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 33l10 10 22-24"/></svg></div><span>${t}</span></div></div>`;
+const faceid = (t = 'Face ID') => `<div class="fid-ov"><div class="fid-box"><div class="ic"><span class="fa">${ICON.faceid}</span><span class="okk">${ICON.faceok}</span></div><span>${t}</span></div></div>`;
 
 /* ---------- screens ---------- */
 const SC = {};

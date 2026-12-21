@@ -163,8 +163,11 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .fid-box{width:170px;height:170px;border-radius:36px;background:rgba(255,255,255,.92);display:grid;place-items:center;align-content:center;gap:12px;font-size:15px;line-height:18px;color:#111113;animation:popin .45s var(--spring) both;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 .fid-box .ic{width:64px;height:64px;position:relative}
 .fid-box .ic svg{position:absolute;inset:0}
-.fid-box .scan{stroke-dasharray:240;stroke-dashoffset:240;animation:draw .7s .15s ease forwards}
-.fid-box .face{opacity:0;animation:fadein .3s .55s forwards}
+.fid-box .ic>span{position:absolute;inset:0}
+.fid-box .crn{transform-origin:12px 12px;animation:fidcrn .6s .1s var(--spring) both}
+@keyframes fidcrn{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}
+.fid-box .face{animation:fidface .3s .55s both}
+@keyframes fidface{from{opacity:0}to{opacity:1}}
 .fid-box .okk{opacity:0;transform:scale(.4)}
 .fid-box.done .okk{opacity:1;transform:scale(1);transition:all .35s var(--spring)}
 .fid-box.done .fa{opacity:0;transition:opacity .2s}
