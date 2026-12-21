@@ -66,11 +66,12 @@ SC.HOME = () => `<div class="scr hm"><div class="sky"><img src="assets/hero.png"
 SC['T1-7'] = () => { S.t1done = true; return SC.HOME(); };
 
 /* Vào chat bằng bàn phím (WA) và voice (WB) */
+const TYPESEL = '[data-key],[data-act=send],.n123';
 const WA_TXT = 'Gửi tiết kiệm cho con thế nào cho lợi?';
 const TRYQ = [['Gửi tiết kiệm cho con', 'Gửi tiết kiệm cho con thế nào cho lợi?'], ['Chuyển cho mẹ 2 triệu', 'Chuyển cho mẹ 2 triệu'], ['Tháng này tiêu vào đâu?', 'Tháng này tiêu vào đâu?'], ['Trích 2 triệu mỗi kỳ lương', 'Mỗi kỳ lương trích 2 triệu vào quỹ học cho con']];
 const keyOf = c => c === ' ' ? ' ' : norm(c).replace(/[^a-z]/g, '');
 function pressKey(c) { const k = keyOf(c); if (!k) return; const b = scrEl.querySelector(`.scr:not(.leaving) .kb button[data-key="${k}"]`); if (!b) return; b.classList.add('kp'); setTimeout(() => b.classList.remove('kp'), 110); }
-function typeQ(txt, send) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; clearT(); q.value = ''; const go_ = scrEl.querySelector('.scr:not(.leaving) .kb .go'); go_ && go_.classList.remove('hint'); [...txt].forEach((c, i) => later(() => { q.value += c; pressKey(c); }, 120 + i * 45)); const end = 120 + txt.length * 45; busy(end + (send ? 650 : 100), 'Pivi đang gõ mẫu, anh chờ chút nhé.'); later(() => { const g = scrEl.querySelector('.scr:not(.leaving) .kb .go'); if (g && S.flow === 'free') g.classList.add('hint'); }, end); if (send) later(() => S.scr === 'WA' && sendQ(), end + 650); }
+function typeQ(txt, send) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; clearT(); q.value = ''; const go_ = scrEl.querySelector('.scr:not(.leaving) .kb .go'); go_ && go_.classList.remove('hint'); [...txt].forEach((c, i) => later(() => { q.value += c; pressKey(c); }, 120 + i * 45)); const end = 120 + txt.length * 45; busy(end + (send ? 650 : 100), 'Pivi đang gõ mẫu, anh chờ chút nhé.', TYPESEL); later(() => { const g = scrEl.querySelector('.scr:not(.leaving) .kb .go'); if (g && S.flow === 'free') g.classList.add('hint'); }, end); if (send) later(() => S.scr === 'WA' && sendQ(), end + 650); }
 const kb = () => `<div class="kb">${['qwertyuiop', 'asdfghjkl'].map(r => `<div class="r">${[...r].map(k => `<button data-key="${k}">${k}</button>`).join('')}</div>`).join('')}
   <div class="r r3"><button class="fn" data-key="shift">⇧</button><span class="mid">${[...'zxcvbnm'].map(k => `<button data-key="${k}">${k}</button>`).join('')}</span><button class="fn" data-key="del">⌫</button></div>
   <div class="r r4"><button class="fn n123">123</button><button class="sp" data-key=" ">dấu cách</button><button class="go" data-act="send">Gửi</button></div></div>`;
@@ -249,7 +250,7 @@ function render(id, push = true, how) {
     else how = push ? 'push' : 'back';
   }
   S.scr = id; S.drawer = false; S.how = how;
-  S.busyUntil = 0; if (how !== 'none') busy(how === 'chat' ? 450 : 500, 'Đợi chút, màn hình đang chuyển.');
+  S.busyUntil = 0;
   swap(SC[id](), how);
   syncStep();
   autoplay(id, prev);
@@ -313,35 +314,35 @@ function prep(el, enter) {
     });
   }
 }
-/* Toast theo PVCB-COMPONENTS/Toast (appearance default): nền #F7F7F5, viền mờ, bo 12, icon 20 màu theo variant, label 14 Semibold + mô tả 14 Regular */
-const TOAST_IC = '<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M10 8.23c.46 0 .83.37.83.83v4.69a.83.83 0 0 1-1.66 0V9.06c0-.46.37-.83.83-.83Z"/><path d="M10 4.96a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/><path fill-rule="evenodd" clip-rule="evenodd" d="M10 1.67a8.33 8.33 0 1 1 0 16.66 8.33 8.33 0 0 1 0-16.66Zm0 1.66a6.67 6.67 0 1 0 0 13.34 6.67 6.67 0 0 0 0-13.34Z"/></svg>';
-const toastKind = m => /^Một lúc sau/.test(m) ? 'neutral' : /^(Pivi đã|Đã )/.test(m) ? 'success' : /(chỗ đang sáng|chờ chút|cần anh xác nhận|luôn cần anh duyệt)/.test(m) ? 'warning' : 'info';
+/* Toast "Pivi island": viên glass nổi từ đỉnh màn (kiểu Dynamic Island), icon tròn theo vibe concept (Pivi, gradient vàng), chữ ink */
+const TOAST_IC = '<svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M10 8.23c.46 0 .83.37.83.83v4.69a.83.83 0 0 1-1.66 0V9.06c0-.46.37-.83.83-.83Z"/><path d="M10 4.96a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg>';
+const toastKind = m => /^Một lúc sau|chờ chút/.test(m) ? 'neutral' : /^(Pivi đã|Đã )/.test(m) ? 'success' : /(chỗ đang sáng|cần anh xác nhận|luôn cần anh duyệt)/.test(m) ? 'warning' : 'info';
 function toast(msg, then, kind) {
   const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host) return;
   host.querySelector('.toast')?.remove();
   kind = kind || toastKind(msg);
   const m = msg.match(/^(.+?[.:])\s+(.+)$/s); const lab = (m ? m[1] : msg).replace(/\.$/, ''), desc = m ? m[2] : '';
+  const ic = kind === 'success' ? ICON.ok.replace('width="18" height="18"', 'width="16" height="16"') : kind === 'warning' ? TOAST_IC : kind === 'neutral' ? '<em></em><em></em><em></em>' : '<img src="assets/pivi-icon.png" alt="">';
   const t = document.createElement('div'); t.className = 'toast ' + kind; t.setAttribute('role', 'status');
-  t.innerHTML = `<i>${kind === 'success' ? ICON.ok.replace('width="18" height="18"', 'width="20" height="20"') : TOAST_IC}</i><div class="tx"><b></b>${desc ? '<span></span>' : ''}</div>`;
+  t.innerHTML = `<i>${ic}</i><div class="tx"><b></b>${desc ? '<span></span>' : ''}</div>`;
   t.querySelector('b').textContent = lab; if (desc) t.querySelector('span').textContent = desc;
   host.appendChild(t); buzz(6);
-  const tm = setTimeout(() => { t.classList.add('out'); setTimeout(() => { t.remove(); then && then(); }, 250); }, then ? 2000 : 2600);
+  const tm = setTimeout(() => { t.classList.add('out'); setTimeout(() => { t.remove(); then && then(); }, 300); }, then ? 2000 : 2600);
   if (then) S.timers.push(tm);
 }
 /* Chặn chạm khi đang chạy animation (chuyển màn, tự gõ, Face ID, Pivi đang xử lý, con số chạy) */
 S.busyUntil = 0; S.busyMsg = '';
-const busy = (ms, msg = 'Đợi chút, Pivi đang chạy hiệu ứng.') => { const u = performance.now() + ms; if (u > S.busyUntil) { S.busyUntil = u; S.busyMsg = msg; } };
+/* Chỉ chặn đúng thao tác gây nhiễu: sel = các phần tử bị chặn trong lúc chạy */
+const busy = (ms, msg, sel = '[data-act],[data-key],.n123,.knob') => { const u = performance.now() + ms; if (u > S.busyUntil) { S.busyUntil = u; S.busyMsg = msg; S.busySel = sel; } };
 const isBusy = () => performance.now() < S.busyUntil;
 function busyToast() { if (!scrEl.querySelector(':scope > .scr:not(.leaving) .toast.bz')) { toast(S.busyMsg, null, 'neutral'); scrEl.querySelector(':scope > .scr:not(.leaving) .toast')?.classList.add('bz'); } }
 function autoplay(id, prev) {
-  if (AUTO.has(id)) busy(1e7, /T1-5|T2-3|W6/.test(id) ? 'Face ID đang quét, anh chờ chút nhé.' : 'Pivi đang xử lý, anh chờ chút nhé.');
-  if (id === 'WB') busy(500 + 5 * 420 + 200, 'Pivi đang nghe, anh chờ chút nhé.');
-  if (['W7', 'T1-6', 'T2-4'].includes(id)) busy(1300, 'Đợi chút, Pivi đang báo kết quả.');
+  if (['T1-5', 'T2-3', 'W6'].includes(id)) busy(1e7, 'Face ID đang quét, anh chờ chút nhé.');
   const nx = { 'T1-5': 'T1-6', W6: 'W7', 'T2-3': S.ok ? 'T2-4' : 'T2-err' }[id];
   if (nx) { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => go(nx), 1800); }
   if (id === 'T1-2') later(() => S.scr === 'T1-2' && go('T1-3'), prev === 'T1-2b' ? 1800 : 4200);
   if (id === 'WB') scrEl.querySelectorAll('.scr:not(.leaving) #vt span').forEach((w, i) => later(() => w.classList.add('on'), 500 + i * 420));
-  if (id === 'WA' && S.flow !== 'w') { const q = scrEl.querySelector('.scr:not(.leaving) #q'); const txt = WA_TXT; if (S.flow === 'free') { busy(700, 'Pivi đang gõ mẫu, anh chờ chút nhé.'); later(() => { if (S.scr === 'WA' && !q.value) { typeQ(txt); q.dataset.sample = '1'; } }, 500); } else { busy(500 + txt.length * 55 + 150, 'Pivi đang gõ mẫu, anh chờ chút nhé.'); [...txt].forEach((c, i) => later(() => { q.value += c; pressKey(c); }, 500 + i * 55)); } }
+  if (id === 'WA' && S.flow !== 'w') { const q = scrEl.querySelector('.scr:not(.leaving) #q'); const txt = WA_TXT; if (S.flow === 'free') { busy(700, 'Pivi đang gõ mẫu, anh chờ chút nhé.', TYPESEL); later(() => { if (S.scr === 'WA' && !q.value) { typeQ(txt); q.dataset.sample = '1'; } }, 500); } else { busy(500 + txt.length * 55 + 150, 'Pivi đang gõ mẫu, anh chờ chút nhé.', TYPESEL); [...txt].forEach((c, i) => later(() => { q.value += c; pressKey(c); }, 500 + i * 55)); } }
   if (id === 'C3') later(openDrawer, 380);
   if (id === 'T1-2b') { const L = [...scrEl.querySelectorAll('.scr:not(.leaving) .wl')]; const st = (n, c) => { const r = L[n]; if (!r) return; r.className = 'wl ' + c; r.querySelector('i').className = c; r.querySelector('i').innerHTML = c === 'ok' ? ICON.ok : ''; if (c === 'ok') r.querySelector('i').animate([{ transform: 'scale(.4)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'cubic-bezier(.34,1.56,.64,1)' }); };
     later(() => { st(2, 'ok'); st(3, 'run'); }, 1600); later(() => st(3, 'ok'), 3000); later(() => S.scr === 'T1-2b' && go('T1-3'), 3900); }
@@ -367,7 +368,7 @@ function bindScreen(root) {
     const k = sl.querySelector('.knob'), f = sl.querySelector('.fill'); let x0 = null, max = 0, dx = 0;
     const scale = () => sl.getBoundingClientRect().width / sl.offsetWidth || 1;
     const set = d => { k.style.transform = `translateX(${d}px)`; f.style.width = 56 + d + 'px'; sl.querySelector('.lab').style.opacity = Math.max(0, 1 - d / (max * .6)); };
-    k.addEventListener('pointerdown', e => { if (isBusy()) return busyToast(); x0 = e.clientX; max = sl.offsetWidth - 56; dx = 0; k.classList.remove('back'); sl.classList.add('drag'); k.setPointerCapture(e.pointerId); buzz(4); });
+    k.addEventListener('pointerdown', e => { if (isBusy() && k.matches(S.busySel)) return busyToast(); x0 = e.clientX; max = sl.offsetWidth - 56; dx = 0; k.classList.remove('back'); sl.classList.add('drag'); k.setPointerCapture(e.pointerId); buzz(4); });
     k.addEventListener('pointermove', e => { if (x0 === null) return; dx = Math.max(0, Math.min(max, (e.clientX - x0) / scale())); set(dx); });
     const end = () => {
       if (x0 === null) return; x0 = null;
@@ -407,7 +408,7 @@ function openDrawer() {
   if (!host.querySelector('.drw')) host.insertAdjacentHTML('beforeend', DRAWER());
   prep(host.querySelector('.drw'), false);
   requestAnimationFrame(() => requestAnimationFrame(() => host.classList.add('pushed')));
-  S.drawer = true; buzz(6); busy(420, 'Đợi chút, menu đang mở.'); later(guide, 420);
+  S.drawer = true; buzz(6); later(guide, 420);
 }
 function closeDrawer() { guideTip(null); scrEl.querySelector(':scope > .scr:not(.leaving)')?.classList.remove('pushed'); S.drawer = false; }
 
@@ -429,7 +430,7 @@ function noAct(e) {
   toast(msg);
 }
 scrEl.addEventListener('click', e => {
-  if (isBusy() && !e.target.closest('.toast') && (e.target.closest('[data-act],[data-key],.n123') || e.target.closest(TAP))) { e.stopPropagation(); e.preventDefault(); return busyToast(); }
+  if (isBusy() && e.target.closest(S.busySel) && !e.target.closest('[data-act=BACK],[data-act=bal],[data-act=HOMEBACK]')) { e.stopPropagation(); e.preventDefault(); return busyToast(); }
   const key = e.target.closest('[data-key]');
   if (key) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; const k = key.dataset.key; if (k === 'shift') return toast('Bàn phím demo chỉ có chữ thường.'); if (q.dataset.sample) { q.value = ''; delete q.dataset.sample; } q.value = k === 'del' ? q.value.slice(0, -1) : q.value + k; buzz(3); return; }
   if (e.target.closest('.n123')) return toast('Bàn phím demo chỉ có chữ cái.');
