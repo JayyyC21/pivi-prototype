@@ -432,7 +432,9 @@ scrEl.addEventListener('click', e => {
 /* ---------- shell ---------- */
 const tabs = $('#tabs');
 tabs.innerHTML = `<button data-view="cover">Tổng quan</button>` + ORDER.map(k => `<button data-flow="${k}">${FLOWS[k].tab}</button>`).join('');
-$('#cards').innerHTML = ORDER.map(k => { const f = FLOWS[k]; return `<button class="card ${f.card}" data-flow="${k}"><b>${f.kicker}</b><span>${f.story}</span><i>${k === 'free' ? 'Bắt đầu' : f.steps.length + ' bước'} ›</i></button>`; }).join('');
+$('#cards').innerHTML = `<button class="act1" data-flow="free"><span class="n">1</span><b>Tự trải nghiệm</b><span>Bắt đầu từ màn hình chính có widget. Bấm thử, gõ hoặc nói với Pivi như một khách hàng thật.</span><i>Bắt đầu ›</i></button>
+<div class="act2"><span class="n">2</span><b>Xem theo luồng</b><span>Đi từng bước theo UX Flow đã chốt. Chọn một luồng:</span>
+<div class="subs">${ORDER.filter(k => k !== 'free').map(k => { const f = FLOWS[k]; return `<button data-flow="${k}"><span><b>${f.kicker}</b><small>${f.title}</small></span><em>${f.steps.length} bước ›</em></button>`; }).join('')}</div></div>`;
 
 function startFlow(k, i = 0) {
   S.flow = k; S.i = i; hist.length = 0; S.t1done = k === 'c' || k === 'free' ? S.t1done : false;

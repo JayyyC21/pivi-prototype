@@ -509,3 +509,19 @@ html.standalone body.m #stage,html.standalone body.m #phoneWrap,html.standalone 
 .promo b{font-size:16px;line-height:22px;font-weight:500;color:#111113;margin-top:4px;max-width:214px}
 .promo span{font-size:13px;line-height:18px;color:#5F5F66;margin-top:4px}
 .cd.rc.tight{margin-top:10px}
+/* Tổng quan: 2 hành động lớn, luồng là lựa chọn con */
+#cover .acts2{grid-column:1;display:grid;gap:14px;align-content:start}
+.act1,.act2{border-radius:28px;padding:22px 20px 20px;text-align:left;display:flex;flex-direction:column;gap:6px;position:relative}
+.act1{background:var(--grad);box-shadow:0 10px 24px rgba(255,199,9,.3)}
+.act2{background:#fff}
+.act1 .n,.act2 .n{width:28px;height:28px;border-radius:14px;display:grid;place-items:center;font-size:13px;font-weight:700;background:rgba(255,255,255,.7);margin-bottom:4px}
+.act2 .n{background:#F4F1EA}
+.act1>b,.act2>b{font-size:22px;line-height:28px}
+.act1>span,.act2>span{font-size:14px;line-height:20px;color:#45454C}
+.act1 i{font-style:normal;font-weight:600;font-size:15px;margin-top:10px}
+.subs{display:grid;gap:8px;margin-top:12px}
+.subs button{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:18px;background:#F7F5EF;text-align:left}
+.subs button span{flex:1;min-width:0;display:flex;flex-direction:column}
+.subs b{font-size:15px;line-height:20px}
+.subs small{font-size:13px;line-height:18px;color:#6B6B72}
+.subs em{font-style:normal;font-size:13px;font-weight:600;color:#0346B0;flex:none}
