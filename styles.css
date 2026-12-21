@@ -435,7 +435,9 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .res .l1{margin-top:26px;font-size:15px;line-height:18px;font-weight:500;color:#6B6B73}
 .res .l2{font-size:44px;line-height:53px;font-weight:700;margin-top:4px;letter-spacing:-.5px}
 .res .l3{font-size:17px;line-height:20px;margin-top:4px}
-.res .rows{margin:24px 24px 0;text-align:left}
+.res .cust{margin:24px 16px 0;text-align:left}
+.res .cust>.cd{margin-top:0!important}
+.res .rows{margin:0 8px;text-align:left}
 .res .rows .rw{height:47px;margin:0;border-color:#EFE9DA}
 .res .rows .rw:last-child{border:0}
 .res .rows .rw span{color:#6B6B73}
