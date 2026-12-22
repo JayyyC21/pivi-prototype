@@ -666,3 +666,32 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .gap b{font-size:30px;line-height:36px;font-weight:600}
 .gap p{font-size:15px;line-height:21px;color:rgba(255,255,255,.75);margin:0}
 @keyframes gapin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* 23/12 · T1 theo Figma: so sánh dạng dòng, sát mục tiêu, thẻ mở sổ */
+.cmp2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;padding:16px}
+.cmp2 .cch{display:grid;gap:2px;padding-bottom:12px;border-bottom:1px solid #EFE9DA}
+.cmp2 .cch b{font-size:17px;line-height:22px;font-weight:600}.cmp2 .cch span{font-size:12px;line-height:16px;color:#6B6B73}
+.cmp2 .ccr{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid #EFE9DA}.cmp2 .ccr:last-child{border-bottom:0;padding-bottom:0}
+.cmp2 .ccr small{font-size:12px;line-height:14px;color:#6B6B73}.cmp2 .ccr b{font-size:14px;line-height:18px;font-weight:500}
+.goal{margin-top:12px;padding:16px}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:#FFF6DB}
+.seg3 span{display:grid;justify-items:center;gap:1px;padding:8px 4px;border-radius:10px}.seg3 span b{font-size:14px;line-height:18px;font-weight:600}.seg3 span small{font-size:11px;line-height:14px;color:#6B6B73}
+.seg3 span.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.goal .gl1{margin-top:16px;font-size:13px;line-height:16px;color:#6B6B73}.goal .gl2{font-size:28px;line-height:34px;font-weight:600;margin:2px 0 6px}
+.goal .gl3{font-size:12px;line-height:16px;color:#8E8E93;margin-top:10px}
+.sv .svn{font-size:28px;line-height:34px;font-weight:600;margin:4px 0 4px}
+.sv .src{display:grid;gap:4px;margin:12px 0 16px;padding:12px 14px;border-radius:16px;background:#FFF6DB}
+.sv .src small{font-size:12px;line-height:16px;color:#6B6B73}.sv .src div{display:flex;justify-content:space-between;font-size:14px;line-height:18px}.sv .src div b{font-weight:600}
+.sl.fid.done .knob{left:auto;right:4px}
+/* 23/12 · nền chat sáng hơn theo Figma (#FFECB2 → #FFF6DB → #FFFCF4) */
+.chatwrap{background:#FFFCF4}
+.chatwrap.chat::before{background:linear-gradient(180deg,#FFECB2 0%,#FFF6DB 35%,#FFFCF4 100%)}
+
+.scr.gap.ld{background:linear-gradient(180deg,#FFECB2,#FFF6DB 35%,#FFFCF4);color:#111113}
+.ld .dots{display:flex;gap:6px;justify-content:center;margin-top:6px}.ld .dots i{width:6px;height:6px;border-radius:50%;background:#FFC709;animation:ldd 1s infinite}.ld .dots i:nth-child(2){animation-delay:.15s}.ld .dots i:nth-child(3){animation-delay:.3s}
+@keyframes ldd{0%,100%{opacity:.3}50%{opacity:1}}
+.rsm{display:grid;gap:6px;text-align:left;padding:16px;width:100%}.rsm small{font-size:12px;line-height:16px;color:#6B6B73}.rsm b{font-size:15px;line-height:20px;font-weight:600}
+.bar4{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px}.bar4 i{height:4px;border-radius:2px;background:#EFE9DA}.bar4 i.f{background:#FFC709}
+.rsm .rs{font-size:13px;line-height:16px;font-weight:600;margin-top:4px}
+.dtl{align-self:center;font-size:12px;line-height:16px;color:#8E8E93}
+.newest{align-self:center;margin:8px auto;height:36px;padding:0 16px;border-radius:18px;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px rgba(255,255,255,.9) inset,0 4px 12px rgba(0,0,0,.08);font-size:13px;font-weight:600}
