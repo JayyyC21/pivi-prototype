@@ -120,7 +120,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 /* input */
 .in{height:52px;width:100%;border-radius:999px;background:rgba(255,255,255,.55);box-shadow:var(--gls);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;padding:0 8px 0 15px;gap:4px;font-size:16px;line-height:22px;color:#5F5F66;text-align:left;font-family:inherit}
 .in.focus{box-shadow:inset 0 0 0 1px #FFC709}
-.in>img{width:22px;height:20px;flex:none}
+.in>img{width:19px;height:auto;flex:none;margin:0 1px 0 -1px;object-fit:contain}
 .in .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:3px}
 .in input{flex:1;min-width:0;border:0;background:none;font:16px/22px var(--ui);color:#111113;outline:none;padding:0 0 0 3px;caret-color:#2F7BF6}
 .in input::placeholder{color:#5F5F66}
@@ -295,7 +295,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 body.m #screen{--ist:11px;--tt:max(8px,calc(var(--stop) - 4px));--iw:clamp(0px,calc((var(--stop) - 50px) * 100),126px)}
 .toast.out{animation:toastout .3s cubic-bezier(.4,0,1,1) forwards}
 .toast i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;overflow:hidden}
-.toast i img{width:32px;height:32px;object-fit:cover}
+.toast i img{width:22px;height:auto;object-fit:contain}
 .toast.info i{background:#1F1F22}
 .toast.success i,.toast.warning i{background:var(--radc);color:#111113}
 .toast.neutral i{background:#1F1F22;display:flex;gap:3px;justify-content:center}

@@ -17,7 +17,7 @@ const hdrPivi = (back = 'BACK') => hdrT('Pivi', 'Trợ lý tài chính của anh
 const eb = (t, small) => `<div class="eb ${small ? 's' : ''} a">${spk(small ? 12 : 14)}<span>${t}</span></div>`;
 const t36 = (t, st = true) => `<div class="t36 ${st ? 'st' : 'a'}">${t}</div>`;
 const srcp = t => `<div class="srcp a">${IL('info', 14, '#6B6B72')}${t}</div>`;
-const inp = (ph = 'Hỏi hoặc ra lệnh cho Pivi', to = 'WA') => `<button class="in" data-act="input" data-to="${to}"><img src="assets/pivi-icon.png" alt=""><span class="t">${ph}</span><span class="mic" data-act="mic" role="button" aria-label="Nói">${ICON.wave}</span></button>`;
+const inp = (ph = 'Hỏi hoặc ra lệnh cho Pivi', to = 'WA') => `<button class="in" data-act="input" data-to="${to}"><img src="assets/pivi-mascot.png" alt=""><span class="t">${ph}</span><span class="mic" data-act="mic" role="button" aria-label="Nói">${ICON.wave}</span></button>`;
 const chips = (a, cls = '') => a.length ? `<div class="chips">${a.map(c => `<button class="chip ${cls}" data-act="${c[1] || 'noop'}" ${c[2] ? `data-to="${c[2]}"` : ''}>${c[0]}</button>`).join('')}</div>` : '';
 const foot = (ph, ch = [], chcls) => `<div class="ft">${chips(ch, chcls)}${inp(ph)}</div>`;
 const note = t => `<div class="nt a">${IL('info', 16, '#6B6B73')}${t}</div>`;
@@ -86,7 +86,7 @@ const kb = () => `<div class="kb">${['qwertyuiop', 'asdfghjkl'].map(r => `<div c
   <div class="r r3"><button class="fn" data-key="shift">⇧</button><span class="mid">${[...'zxcvbnm'].map(k => `<button data-key="${k}">${k}</button>`).join('')}</span><button class="fn" data-key="del">⌫</button></div>
   <div class="r r4"><button class="fn n123">123</button><button class="sp" data-key=" ">dấu cách</button><button class="go" data-act="send">Gửi</button></div></div>`;
 SC.WA = () => `<div class="scr chat"><div class="chatwrap chat">${sb()}${hdr()}<div class="bd">${eb('Chào anh Minh', 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div></div>
-  <div class="ft" style="padding-bottom:12px">${S.flow === 'free' ? `<div class="chips tryq">${TRYQ.map(([l, q]) => `<button class="chip" data-act="qtry" data-q="${q}">${l}</button>`).join('')}</div>` : ''}<div class="in focus"><img src="assets/pivi-icon.png" alt=""><input id="q" autocomplete="off" inputmode="none" enterkeyhint="send" placeholder="Anh cần Pivi giúp gì?" aria-label="Nhập câu hỏi"><button class="mic" data-act="mic" aria-label="Nói">${ICON.wave}</button></div></div>${kb()}</div>${hi()}</div>`;
+  <div class="ft" style="padding-bottom:12px">${S.flow === 'free' ? `<div class="chips tryq">${TRYQ.map(([l, q]) => `<button class="chip" data-act="qtry" data-q="${q}">${l}</button>`).join('')}</div>` : ''}<div class="in focus"><img src="assets/pivi-mascot.png" alt=""><input id="q" autocomplete="off" inputmode="none" enterkeyhint="send" placeholder="Anh cần Pivi giúp gì?" aria-label="Nhập câu hỏi"><button class="mic" data-act="mic" aria-label="Nói">${ICON.wave}</button></div></div>${kb()}</div>${hi()}</div>`;
 SC.WB = () => `<div class="scr chat"><div class="chatwrap chat">${sb()}${hdr()}<div class="bd">${eb('Pivi đang nghe…', 1)}<div class="vt" id="vt">${'Chuyển cho mẹ 2 triệu'.split(' ').map(w => `<span>${w} </span>`).join('')}</div><p class="vsub">Cứ nói tự nhiên, Pivi sẽ hỏi lại nếu chưa rõ.</p></div>
   <div class="vo"><div class="glow"></div><div class="ring"></div><button class="orb" data-act="go" data-to="W4b" aria-label="Chạm để gửi">${[10, 18, 28, 18, 10].map((h, i) => `<i style="height:${h}px;animation-delay:${i * .13}s"></i>`).join('')}</button>
   <button class="gl side" style="left:38px" data-act="go" data-to="WA" aria-label="Chuyển sang gõ">${ICON.keyboard}</button><button class="gl side" style="right:38px" data-act="BACK" aria-label="Dừng nghe"><svg viewBox="0 0 22 22" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8.25"/><path d="M8.4 8.4l5.2 5.2M13.6 8.4l-5.2 5.2"/></svg></button><span class="cap2">Chạm để gửi</span></div></div>${hi()}</div>`;
@@ -332,7 +332,7 @@ function toast(msg, then, kind) {
   host.querySelector('.toast')?.remove();
   kind = kind || toastKind(msg);
   const m = msg.match(/^(.+?[.:])\s+(.+)$/s); const lab = (m ? m[1] : msg).replace(/\.$/, ''), desc = m ? m[2] : '';
-  const ic = kind === 'success' ? ICON.ok.replace('width="18" height="18"', 'width="16" height="16"') : kind === 'warning' ? TOAST_IC : kind === 'neutral' ? '<em></em><em></em><em></em>' : '<img src="assets/pivi-icon.png" alt="">';
+  const ic = kind === 'success' ? ICON.ok.replace('width="18" height="18"', 'width="16" height="16"') : kind === 'warning' ? TOAST_IC : kind === 'neutral' ? '<em></em><em></em><em></em>' : '<img src="assets/pivi-mascot.png" alt="">';
   const t = document.createElement('div'); t.className = 'toast ' + kind; t.setAttribute('role', 'status');
   t.innerHTML = `<i>${ic}</i><div class="tx"><b></b>${desc ? '<span></span>' : ''}</div>`;
   t.querySelector('b').textContent = lab; if (desc) t.querySelector('span').textContent = desc;
