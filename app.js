@@ -58,7 +58,7 @@ SC['T3-4'] = () => lock('09:05', 'Pivi báo trước', 'Lương tháng 1 về í
 SC.HOME = () => `<div class="scr hm"><div class="sky"><img src="assets/hero.png" alt=""></div>${sb()}
   <div class="hh"><div class="row"><button class="gl" data-act="toast" data-msg="Trang cá nhân nằm ngoài phạm vi bản demo này."><img src="assets/avatar.png" alt="Anh Minh"></button><button class="gl" data-act="toast" data-msg="Thông báo nằm ngoài phạm vi bản demo này.">${ICON.bell}</button></div>
   <h1 class="a">Chào buổi sáng <span style="color:#fff">Anh Minh!</span></h1>
-  ${S.t1done ? `<button class="vx a" data-act="go" data-to="C4">${ck('#111113')}Vừa mở sổ gửi góp cho con <b>Xem lại${IL('chev', 15, '#0346B0')}</b></button>` : ''}
+  ${S.t1done ? `<button class="vx a" data-act="go" data-to="C4">${ck('#111113')}Vừa mở sổ tiết kiệm cho con <b>Xem lại${IL('chev', 15, '#0346B0')}</b></button>` : ''}
   <div class="a hin ${S.t1done ? 'after' : ''}">${inp('Hỏi hoặc ra lệnh cho Pivi', 'C1')}</div></div>
   <div class="paper"><div class="bal a"><small>Tổng số dư ${ICON.eye}</small><div>128.450.000 <span class="vnd">₫</span></div></div>
   <div class="acts a"><button class="y" data-act="go" data-to="TR">${ICON.send}Chuyển tiền</button><button data-act="toast" data-msg="Quét QR nằm ngoài phạm vi bản demo này.">${ICON.qr}QR</button></div>
@@ -97,7 +97,7 @@ SC.WB = () => `<div class="scr chat"><div class="chatwrap chat">${sb()}${hdr()}<
 /* C1 · vào từ lối chung */
 const SUG = [['send', 'Gửi góp 2 triệu cho quỹ học', 'Lương tháng 12 đã về', 'C5b'], ['paper', 'Hoá đơn điện tháng 12', '1.240.000 đ · hạn 20/12', 'C5c'], ['chart', 'Chi tiêu tuần này', 'Ăn uống tăng 18% so với tuần trước', 'T3-2']];
 SC.C1 = () => chat({ top: hdr('BACK', true), body: `${eb(greet(), 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div>
-  <div class="lbl a">Pivi gợi ý từ bản tin sáng</div>${SUG.map(x => `<button class="sg a" data-act="go" data-to="${x[3]}"><span class="ic32">${IL(x[0], 20)}</span><span class="tx"><b>${x[1]}</b><small>${x[2]}</small></span>${chev(16)}</button>`).join('')}` });
+  <div class="lbl a">Pivi gợi ý từ bản tin sáng</div>${SUG.map(x => `<button class="sg a" data-act="go" data-to="${x[3]}"><span class="ic32">${IL(x[0], 20)}</span><span class="tx"><b>${x[1]}</b><small>${x[2]}</small></span>${chev(16)}</button>`).join('')}<button class="lnk a" style="margin:8px auto 4px;display:block" data-act="go" data-to="C6">Xem toàn bộ hội thoại</button>` });
 SC.C3 = SC.C1;
 
 /* T1 */
@@ -157,7 +157,7 @@ SC['T2-err'] = () => chat({ body: `${eb('Giao dịch đang tạm dừng')}${t36(
 
 /* T3 */
 const t31 = fid => chat({ body: `${eb(greet(), 1)}${t36('Pivi đặt lịch trích tự động như này nhé', !fid)}<div class="grow"></div>
-  <div class="cd a"><h4>Trích tự động mỗi kỳ lương</h4>${rows([['Số tiền', '2.000.000 đ / kỳ'], ['Từ', 'Tài khoản lương'], ['Vào', 'Sổ gửi góp của con']])}
+  <div class="cd a"><h4>Trích tự động mỗi kỳ lương</h4><div class="sub13">2.000.000 đ / kỳ · Tài khoản lương → Sổ của con</div>
   <div class="tl" style="margin-top:6px;margin-bottom:8px">${[['Kỳ 1', 'Khi lương tháng 1 về (thường ngày 5)', 1], ['Kỳ 2', 'Khi lương tháng 2 về'], ['Kỳ 12', 'Tháng 12/2027 · xong lịch']].map(x => `<div class="${x[2] ? 'on' : ''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
   ${slider('Trượt để đặt lịch', 'fid', fid)}</div>${note('Mỗi lần trích, Pivi báo anh. Muốn dừng hay đổi, anh nhắn Pivi.')}`, ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid() : '' });
 const gap = (k, d, t) => `<div class="scr gap"><div class="gp"><small>${k}</small><b>${d}</b><p>${t}</p></div></div>`;
@@ -190,12 +190,12 @@ const BANK = { vcb: 'Vietcombank', agribank: 'Agribank', tcb: 'Techcombank', bid
 const rcpt = (label, list, cls = 'a') => `<div class="cd rc ${cls}"><p class="rcl">${label}</p>${list.map(r => `<button class="rr${r.hot ? ' hot' : ''}" data-act="${r.to ? 'go' : 'toast'}" data-to="${r.to || ''}" data-msg="${r.msg || 'Trong bản demo, anh chọn Mẹ để đi tiếp.'}"><img src="assets/bank-${r.b}.png" alt="${BANK[r.b]}"><span><b>${r.n}</b><small>${BANK[r.b]}<i></i>${r.s}</small></span></button>`).join('')}</div>`;
 /* 22/12 (comment anh): không làm nổi một người nhận; cho đủ lựa chọn nhanh: Thường chuyển / Đã lưu / Gần đây */
 const RQ = {
-  f: [{ n: 'Mẹ', b: 'vcb', s: 'Hằng tháng · lần trước 2.000.000 ₫', to: 'W5' }, { n: 'Bố', b: 'agribank', s: '2 lần/tháng · lần trước 1.000.000 ₫' }, { n: 'Chị Lan', b: 'bidv', s: 'Hằng tháng · lần trước 500.000 ₫' }],
-  s: [{ n: 'Mẹ', b: 'vcb', s: '1204 2222 1234', to: 'W5' }, { n: 'Bố', b: 'agribank', s: '1204 2222 1234' }, { n: 'Anh Minh', b: 'tcb', s: '1204 2222 1234' }, { n: 'Chị Lan', b: 'bidv', s: '1204 2222 1234' }, { n: 'Bạn Huy', b: 'mb', s: '1204 2222 1234' }],
+  f: [{ n: 'Mẹ', b: 'vcb', a: '1204 2222 1234', s: 'Hằng tháng · lần trước 2.000.000 ₫', to: 'W5' }, { n: 'Bố', b: 'agribank', a: '3301 8820 4417', s: '2 lần/tháng · lần trước 1.000.000 ₫' }, { n: 'Chị Lan', b: 'bidv', a: '2150 0047 3362', s: 'Thỉnh thoảng · lần trước 500.000 ₫' }],
+  s: [{ n: 'Mẹ', b: 'vcb', s: '1204 2222 1234', to: 'W5' }, { n: 'Bố', b: 'agribank', s: '3301 8820 4417' }, { n: 'Anh Minh', b: 'tcb', s: '1903 5521 0098' }, { n: 'Chị Lan', b: 'bidv', s: '2150 0047 3362' }, { n: 'Bạn Huy', b: 'mb', s: '0868 1234 567' }],
   r: [{ n: 'Bạn Huy', b: 'mb', s: 'Hôm qua · 350.000 ₫' }, { n: 'Mẹ', b: 'vcb', s: '05/12 · 2.000.000 ₫', to: 'W5' }, { n: 'Anh Minh', b: 'tcb', s: '02/12 · 1.200.000 ₫' }]
 };
 const RQT = [['f', 'Thường chuyển'], ['s', 'Đã lưu'], ['r', 'Gần đây']];
-const rrows = list => list.map(r => `<button class="rr" data-act="${r.to ? 'go' : 'toast'}" data-to="${r.to || ''}" data-msg="Trong bản demo, anh chọn Mẹ để đi tiếp."><img src="assets/bank-${r.b}.png" alt="${BANK[r.b]}"><span><b>${r.n}</b><small>${BANK[r.b]}<i></i>${r.s}</small></span></button>`).join('');
+const rrows = list => list.map(r => `<button class="rr" data-act="${r.to ? 'go' : 'toast'}" data-to="${r.to || ''}" data-msg="Trong bản demo, anh chọn Mẹ để đi tiếp."><img src="assets/bank-${r.b}.png" alt="${BANK[r.b]}"><span><b>${r.n}</b><small>${BANK[r.b]}<i></i>${r.a || r.s}</small>${r.a ? `<small class="rh">${r.s}</small>` : ''}</span></button>`).join('');
 const rpick = (k = 'f') => `<div class="cd rc a rq"><div class="rqt" role="tablist">${RQT.map(([id, l]) => `<button role="tab" class="${id === k ? 'on' : ''}" data-act="rtab" data-k="${id}">${l}</button>`).join('')}</div><div class="rql">${rrows(RQ[k])}</div></div>`;
 SC.TR = () => chat({ body: `${eb('Pivi mắc hỏi?')}${t36('Anh muốn chuyển tiền tới đâu?')}
   ${rpick()}<div class="grow"></div>`, ft: foot('Chuyển tới người khác?') });
@@ -203,7 +203,7 @@ SC.W4b = () => chat({ top: hdrPivi(), body: `<div class="msgs">${seqB('k', 'Chuy
   ${rcpt('Có 2 người nhận tên Mẹ', [{ n: 'Mẹ · Nguyễn Thị Hoa', b: 'vcb', s: '1204 2222 1234', to: 'W5' }, { n: 'Mẹ · Trần Thị Mai', b: 'agribank', s: '1204 2222 5678', msg: 'Trong bản demo, anh chọn Nguyễn Thị Hoa để đi tiếp.' }], 'q tight')}
   <div class="q" style="font-size:12px;line-height:15.6px;color:#6B6B72;margin:10px 0 0 4px">Pivi chưa chuyển tiền cho tới khi anh chọn và xác nhận.</div><div class="grow"></div>`, ft: foot('Chuyển tới người khác?') });
 const confirmW = fid => chat({ body: `${eb('Anh nói: Chuyển cho mẹ 2 triệu')}${t36('Anh xem lại rồi xác nhận nhé', !fid)}<div class="grow"></div>
-  ${confirmCard('Chuyển tiền cho Mẹ', [['Người nhận', 'Nguyễn Thị Hoa'], ['Tài khoản', 'Vietcombank ··· 1234'], ['Số tiền', '2.000.000 đ'], ['Phí', '0 đ']], fid)}`, ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid('Đăng nhập và xác nhận') : '' });
+  ${confirmCard('Chuyển tiền cho Mẹ', [['Người nhận', 'Nguyễn Thị Hoa'], ['Tài khoản', 'Vietcombank ··· 1234'], ['Số tiền', '2.000.000 ₫'], ['Phí', '0 ₫']], fid)}`, ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid('Đăng nhập và xác nhận') : '' });
 SC.W5 = () => confirmW(false);
 SC.W6 = () => confirmW(true);
 const RB = [[287, 95, '#0345B0', 10, 10, 40], [113, 113, '#FFC70A', 4, 7, -60], [97, 35, '#0345B0', 10, 6, 80], [209, 13, '#FFE080', 14, 10, -30], [308, 56, '#FFC70A', 7, 7, 120]];
@@ -234,8 +234,8 @@ SC.C4 = () => chat({ top: hdrT('Tiết kiệm', 'Việc đã xong, bấm để v
   ${[['wallet', 'Mở sổ 50.000.000 đ · 6 tháng', '18/12 · lãi 5,2%/năm · đáo hạn 18/06/2027'], ['send', 'Tất toán sổ 20.000.000 đ', '02/12 · tiền về tài khoản ··· 4821']].map((x, i) => `<button class="cd r20 a big" style="padding:14px;display:flex;gap:12px;text-align:left;margin-top:${i ? 10 : 0}px" data-act="go" data-to="T1-6"><span class="ic36">${IL(x[0], 20)}</span><span style="flex:1"><b style="display:block;font-size:15px;line-height:19.5px;font-weight:600">${x[1]}</b><span style="display:block;font-size:12px;line-height:15.6px;color:#6B6B72;margin-top:3px">${x[2]}</span></span></button>`).join('')}`, ft: '' });
 SC.C5 = () => SC['C5' + S.c5]();
 const c5 = (t1, t2, cards, extra0) => chat({ top: hdr('BACK', S.c5 === 'c').replace('••••••', '128.450.000 ₫'), body: `${eb(t1, 1)}${t36(t2)}<div class="grow"></div><div style="margin-bottom:8px">${bento(cards, extra0)}</div>` });
-SC.D2 = () => `<div class="scr gap ld"><div class="gp">${mascot(96)}<b style="font-size:20px;line-height:26px">PVConnect</b><span class="dots"><i></i><i></i><i></i></span></div></div>`;
-SC.D3 = () => chat({ top: hdrNB(), body: `${eb(greet(), 1)}${t36('Hôm nay anh muốn tìm hiểu điều gì?')}<div class="grow"></div><div style="margin-bottom:8px">${bento([['Gửi tiết kiệm sao cho lợi?', 'Pivi so sánh các cách gửi theo mục tiêu của anh', 'go', 'T1-2'], ['Pivi làm được gì?', 'Xem những việc Pivi hỗ trợ', 'go', 'T1-2a'], ['Lãi suất hôm nay', 'Theo từng kỳ hạn']])}</div>` });
+SC.D2 = () => `<div class="scr gap ld"><div class="gp">${mascot(96)}<b style="font-size:17px;line-height:22px;font-weight:500">Pivi đang chuẩn bị…</b><span class="dots"><i></i><i></i><i></i></span></div></div>`;
+SC.D3 = () => chat({ top: hdrNB(), body: `${eb(greet().split(',')[0], 1)}${t36('Hôm nay anh muốn tìm hiểu điều gì?')}<div class="grow"></div><div style="margin-bottom:8px">${bento([['Gửi tiết kiệm sao cho lợi?', 'Pivi so sánh các cách gửi theo mục tiêu của anh', 'go', 'T1-2'], ['Pivi làm được gì?', 'Xem những việc Pivi hỗ trợ', 'go', 'T1-2a'], ['Lãi suất hôm nay', 'Theo từng kỳ hạn']])}</div>` });
 const resume = () => `<button class="cd a rsm" data-act="go" data-to="B2"><small>Mở sổ Cố Định 24 tháng</small><b>50.000.000 ₫ · đã chọn xong, chỉ còn bước xác nhận</b><span class="bar4"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span class="rs">Bước 3/4 · Tiếp tục →</span></button>`;
 SC.B1 = () => chat({ top: hdrNB(), body: `${eb('Việc đang dở · 10 phút trước', 1)}${t36('Anh làm tiếp việc mở sổ nhé?')}<div class="grow"></div>${resume()}<div style="margin:8px 0">${bento([['Pivi làm được gì?', 'Xem những việc Pivi hỗ trợ', 'go', 'T1-2a'], ['Lãi suất hôm nay', 'Theo từng kỳ hạn']])}</div>` });
 SC.B2 = () => chat({ top: hdrNB(), body: `<div class="msgs"><div class="dtl a">Hôm nay 14:20</div>${qK('Gửi tiết kiệm cho con thế nào cho lợi?')}${qP('Có 2 cách hợp với tiền để dành cho con: Tích Lũy góp dần từ 10.000 ₫, hoặc Cố Định lãi đến 6,5%/năm.')}${qK('Để dành học phí, con tôi 5 tuổi')}${qP('Mục tiêu dài thì Cố Định lợi hơn. Pivi gợi ý kỳ hạn 24 tháng.')}${qK('Mở sổ 50 triệu')}</div><div class="grow"></div><button class="newest a" data-act="go" data-to="T1-5b">${'Mới nhất'} ↓</button>` });

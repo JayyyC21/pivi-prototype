@@ -695,3 +695,6 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .rsm .rs{font-size:13px;line-height:16px;font-weight:600;margin-top:4px}
 .dtl{align-self:center;font-size:12px;line-height:16px;color:#8E8E93}
 .newest{align-self:center;margin:8px auto;height:36px;padding:0 16px;border-radius:18px;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px rgba(255,255,255,.9) inset,0 4px 12px rgba(0,0,0,.08);font-size:13px;font-weight:600}
+
+.rr small.rh{color:#6B6B73}
+.sub13{font-size:13px;line-height:16px;color:#6B6B73;margin-top:4px}
