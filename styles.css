@@ -1,4 +1,4 @@
-:root{color-scheme:light;--y:#FFC709;--y2:#FFE27A;--ly:#FFF6D6;--ink:#111113;--sub:#6B6B73;--line:#EFE9DA;--navy:#0E2A47;--blue:#0346B0;--shell:#F4F1EA;
+:root{color-scheme:only light;--y:#FFC709;--y2:#FFE27A;--ly:#FFF6D6;--ink:#111113;--sub:#6B6B73;--line:#EFE9DA;--navy:#0E2A47;--blue:#0346B0;--shell:#F4F1EA;
 --grad:linear-gradient(135deg,#FFE58A 0%,#FFD43B 45%,#FFC709 100%);
 --glass:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.4));
 --ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",Inter,"Segoe UI",sans-serif}
@@ -474,7 +474,7 @@ body.m #screen{--ist:11px;--tt:max(8px,calc(var(--stop) - 4px));--iw:clamp(0px,c
 /* responsive */
 @media (max-width:1180px){#stage{grid-template-columns:250px minmax(0,1fr)}#note{display:none}}
 @media (max-width:980px){#cover{grid-template-columns:1fr}.cover-phone{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-body.m{overflow:hidden;background:#000}
+body.m{overflow:hidden;background:#F4F4F5}
 body.m #top,body.m #steps,body.m #note,body.m #dock,body.m .island{display:none}
 body.m #stage{display:block;padding:0;height:100%}
 body.m #phoneWrap{position:fixed;inset:0}
@@ -576,3 +576,4 @@ html.standalone body.m #stage,html.standalone body.m #phoneWrap,html.standalone 
 .toast.di.out{animation:toastdiout .32s cubic-bezier(.4,0,1,1) forwards}
 @keyframes toastdi{0%{opacity:0;transform:scale(.3,.44);border-radius:19px}30%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes toastdiout{to{opacity:0;transform:scale(.3,.44)}}
+html{background:#F4F4F5}
