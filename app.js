@@ -327,13 +327,19 @@ function prep(el, enter) {
 /* Toast "Pivi island": viên glass nổi từ đỉnh màn (kiểu Dynamic Island), icon tròn theo vibe concept (Pivi, gradient vàng), chữ ink */
 const TOAST_IC = '<svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor"><path d="M10 8.23c.46 0 .83.37.83.83v4.69a.83.83 0 0 1-1.66 0V9.06c0-.46.37-.83.83-.83Z"/><path d="M10 4.96a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2Z"/></svg>';
 const toastKind = m => /^Một lúc sau|chờ chút/.test(m) ? 'neutral' : /^(Pivi đã|Đã )/.test(m) ? 'success' : /(chỗ đang sáng|cần anh xác nhận|luôn cần anh duyệt)/.test(m) ? 'warning' : 'info';
+/* Có Dynamic Island: khung máy tính luôn có; điện thoại thì safe area đỉnh ≥ 51pt */
+function hasIsland() {
+  if (!document.body.classList.contains('m')) return true;
+  const d = document.createElement('div'); d.style.cssText = 'position:absolute;visibility:hidden;height:var(--stop)'; scrEl.appendChild(d);
+  const h = d.getBoundingClientRect().height; d.remove(); return h >= 51;
+}
 function toast(msg, then, kind) {
   const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host) return;
   host.querySelector('.toast')?.remove();
   kind = kind || toastKind(msg);
   const m = msg.match(/^(.+?[.:])\s+(.+)$/s); const lab = (m ? m[1] : msg).replace(/\.$/, ''), desc = m ? m[2] : '';
   const ic = kind === 'success' ? ICON.ok.replace('width="18" height="18"', 'width="16" height="16"') : kind === 'warning' ? TOAST_IC : kind === 'neutral' ? '<em></em><em></em><em></em>' : '<img src="assets/pivi-mascot.png" alt="">';
-  const t = document.createElement('div'); t.className = 'toast ' + kind; t.setAttribute('role', 'status');
+  const t = document.createElement('div'); t.className = 'toast ' + kind + (hasIsland() ? ' di' : ''); t.setAttribute('role', 'status');
   t.innerHTML = `<i>${ic}</i><div class="tx"><b></b>${desc ? '<span></span>' : ''}</div>`;
   t.querySelector('b').textContent = lab; if (desc) t.querySelector('span').textContent = desc;
   host.appendChild(t); buzz(6);
