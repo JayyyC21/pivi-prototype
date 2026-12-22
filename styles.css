@@ -577,3 +577,21 @@ html.standalone body.m #stage,html.standalone body.m #phoneWrap,html.standalone 
 @keyframes toastdi{0%{opacity:0;transform:scale(.3,.44);border-radius:19px}30%{opacity:1}100%{opacity:1;transform:none}}
 @keyframes toastdiout{to{opacity:0;transform:scale(.3,.44)}}
 html{background:#F4F4F5}
+/* 22/12 · Pivi gợi ý khi khách lưỡng lự */
+.nudge{animation:nudge 1.8s ease-in-out infinite;position:relative;z-index:1}
+@keyframes nudge{0%,100%{box-shadow:0 0 0 0 rgba(255,199,9,0),var(--gls,0 0 0 0 transparent)}50%{box-shadow:0 0 0 6px rgba(255,199,9,.35),0 0 24px 4px rgba(255,199,9,.45)}}
+.hin{position:relative}
+.pask{background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-radius:24px;padding:14px 14px 12px;box-shadow:0 14px 36px rgba(17,17,19,.16),inset 0 0 0 1px rgba(255,255,255,.9);margin-bottom:10px;transform-origin:50% 100%;animation:pask .5s var(--spring) both}
+.hm .pask{position:absolute;left:0;right:0;top:calc(100% + 10px);z-index:6;margin:0;transform-origin:50% 0}
+.pask.out{animation:paskout .25s ease-in forwards}
+.pask .ph{display:flex;gap:10px;align-items:flex-start}
+.pask .ph img{width:30px;height:auto;flex:none;margin-top:1px}
+.pask .ph>div{flex:1;min-width:0}
+.pask b{display:block;font-size:15px;line-height:20px;font-weight:600;color:#111113}
+.pask span{display:block;font-size:13px;line-height:18px;color:#6B6B72;margin-top:1px}
+.pask .px{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#111113;background:rgba(17,17,19,.06)}
+.pask .pc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pask .chip{background:var(--rad);box-shadow:none;font-weight:600}
+@keyframes pask{0%{opacity:0;transform:translateY(10px) scale(.92)}100%{opacity:1;transform:none}}
+@keyframes paskout{to{opacity:0;transform:translateY(6px) scale(.96)}}
+.hh:has(.pask){z-index:6}

@@ -265,6 +265,7 @@ function render(id, push = true, how) {
   syncStep();
   autoplay(id, prev);
   guide();
+  idleStart(id);
 }
 function swap(html, how) {
   const old = scrEl.querySelector(':scope > .scr:not(.leaving)');
@@ -434,6 +435,7 @@ const TAP = 'button,.srch,.pill,.lr,.rw,.cd,.chip,.tabbar>*,.svc>*,.ntf,.tile,.s
 function noAct(e) {
   const t = e.target; if (t.closest('.sl,input,textarea,.kb,.toast')) return;
   if (guided() && S.gt && t.closest(TAP)) return toast('Trong luồng này, anh chạm vào chỗ đang sáng nhé.');
+  hesitate();
   const el = t.closest(TAP); if (!el || !scrEl.contains(el)) return;
   const card = el.closest('.cd');
   const msg = el.closest('.srch') ? 'Tìm hội thoại chưa có trong bản demo.'
@@ -462,6 +464,7 @@ scrEl.addEventListener('click', e => {
     case 'input': return go(to || 'WA');
     case 'send': return sendQ();
     case 'qtry': return sendNow(el.dataset.q);
+    case 'nudgex': return idleStop(true);
     case 'BACK': {
       /* Trong chat: màn big title (header số dư) luôn về Trang chủ; màn hội thoại (header Pivi) về màn big title mặc định C1 */
       const host = scrEl.querySelector(':scope > .scr:not(.leaving)');
@@ -611,9 +614,58 @@ addEventListener('hashchange', () => { const h = location.hash.slice(1); const k
   const r = document.documentElement; r.classList.add('standalone');
   const set = () => { const h = Math.max(innerHeight, (matchMedia('(orientation: portrait)').matches ? screen.height : screen.width)); r.style.setProperty('--fullh', h + 'px'); };
   set(); addEventListener('resize', set); addEventListener('orientationchange', () => setTimeout(set, 300)); })();
+/* 22/12 · Pivi gợi ý khi khách lưỡng lự (Trang chủ, C1; chỉ ở chế độ Tự trải nghiệm).
+   Nấc 1: đứng yên → hành động chính sáng nhẹ. Nấc 2: đứng yên lâu hơn hoặc có dấu hiệu do dự (chạm chỗ không bấm được, cuộn lên xuống)
+   → Pivi hỏi + chip theo ngữ cảnh. Mỗi màn chỉ một lần trong phiên; bỏ qua thì không hiện lại. Ngưỡng demo rút ngắn (thật: ~30 giây). */
+const NUDGE = {
+  HOME: { t1: 6000, t2: 12000, q: 'Anh đang tìm gì ạ?', d: 'Chọn nhanh, Pivi dẫn anh đi.', tgt: '.hin .in',
+    chips: [['Chuyển tiền', 'TR'], ['Xem chi tiêu', 'T3-2'], ['Gửi tiết kiệm', 'C5b']] },
+  C1: { t1: 5000, t2: 10000, q: 'Anh chưa biết bắt đầu từ đâu?', d: 'Anh chọn một việc, hoặc cứ nhắn tự nhiên.', tgt: '.sg',
+    chips: [['Chuyển tiền cho mẹ', 'TR'], ['Tiền tháng này đi đâu', 'T3-2'], ['Pivi làm được gì?', 'T1-2a']] }
+};
+S.nudged = new Set(); S.idle = null;
+function idleStop(seen) {
+  const n = S.idle; if (!n) return; clearTimeout(n.a); clearTimeout(n.b); clearTimeout(n.c);
+  const host = scrEl.querySelector(':scope > .scr:not(.leaving)');
+  host?.querySelectorAll('.nudge').forEach(x => x.classList.remove('nudge'));
+  const ask = host?.querySelector('.pask'); if (ask) { ask.classList.add('out'); setTimeout(() => ask.remove(), 260); }
+  if (seen || n.lv) S.nudged.add(n.id);
+  S.idle = null;
+}
+function idleArm() {
+  const n = S.idle; if (!n) return; clearTimeout(n.a); clearTimeout(n.b);
+  if (n.lv < 1) n.a = setTimeout(() => idleLevel(1), n.cfg.t1);
+  if (n.lv < 2) n.b = setTimeout(() => idleLevel(2), n.cfg.t2);
+}
+function idleStart(id) {
+  idleStop(false);
+  const cfg = NUDGE[id]; if (!cfg || guided() || S.nudged.has(id) || (id === 'HOME' && S.flow !== 'free')) return;
+  S.idle = { id, cfg, lv: 0, hes: 0 }; idleArm();
+}
+function hesitate() {
+  const n = S.idle; if (!n || n.lv >= 2) return; n.hes++;
+  clearTimeout(n.c); n.c = setTimeout(() => idleLevel(2), n.hes >= 2 ? 600 : 3000);
+}
+function idleLevel(lv) {
+  const n = S.idle; if (!n || n.lv >= lv || S.drawer || S.typing) return;
+  const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host) return;
+  n.lv = lv;
+  if (lv === 1) { host.querySelector(n.cfg.tgt)?.classList.add('nudge'); return; }
+  host.querySelectorAll('.nudge').forEach(x => x.classList.remove('nudge'));
+  const box = document.createElement('div'); box.className = 'pask'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', n.cfg.q);
+  box.innerHTML = `<div class="ph"><img src="assets/pivi-mascot.png" alt=""><div><b></b><span></span></div><button class="px" data-act="nudgex" aria-label="Đóng gợi ý"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div><div class="pc">${n.cfg.chips.map(([l, to]) => `<button class="chip" data-act="go" data-to="${to}">${l}</button>`).join('')}</div>`;
+  box.querySelector('b').textContent = n.cfg.q; box.querySelector('span').textContent = n.cfg.d;
+  if (n.id === 'HOME') host.querySelector('.hin').appendChild(box); else host.querySelector('.ft').prepend(box);
+  buzz(6); S.nudged.add(n.id);
+}
+/* Khách thao tác thật (chạm có hành động, cuộn) → đếm lại giờ; cuộn đổi chiều nhiều lần = do dự */
+scrEl.addEventListener('pointerdown', e => { if (!S.idle || e.target.closest('.pask')) return; if (e.target.closest('[data-act],[data-key],input')) idleStop(false); else idleArm(); }, true);
+let lastY = 0, lastDir = 0;
+scrEl.addEventListener('scroll', e => { const n = S.idle; if (!n) return; const y = e.target.scrollTop || 0, d = Math.sign(y - lastY); if (d && lastDir && d !== lastDir) hesitate(); if (d) lastDir = d; lastY = y; if (n.lv < 2) idleArm(); }, true);
 window.PV = { go: id => render(id, false), S, ids: () => Object.keys(SC) };
 fromHash(); fit();
 }
 
 /* widget theo đúng cỡ widget vừa của iOS (376×176 trên màn 440pt), co theo bề ngang màn */
 (function(){const f=()=>{const el=document.getElementById('screen');if(el&&el.clientWidth)document.documentElement.style.setProperty('--wz',(el.clientWidth/440).toFixed(4));};f();addEventListener('resize',f);addEventListener('load',f);const el=document.getElementById('screen');if(el&&window.ResizeObserver)new ResizeObserver(f).observe(el);})();
+
