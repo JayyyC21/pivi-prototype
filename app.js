@@ -587,7 +587,7 @@ function syncStep(id = S.scr) {
   $('#prev').disabled = S.i === 0; $('#next').disabled = S.i === f.steps.length - 1;
 }
 function step(d) { const f = FLOWS[S.flow]; const j = Math.max(0, Math.min(f.steps.length - 1, S.i + d)); S.i = j; const id = f.steps[j].s; if (id === 'T1-7') S.t1done = true; render(id, true, 'fade'); }
-function showCover() { $('#cover').hidden = false; $('#stage').hidden = true; tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.view === 'cover')); clearT(); S.flow = null; history.replaceState(null, '', location.pathname); }
+function showCover() { $('#cover').hidden = false; $('#stage').hidden = true; tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.view === 'cover')); clearT(); S.flow = null; history.replaceState(null, '', location.pathname); fit(); }
 
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-flow]'); if (f) return startFlow(f.dataset.flow);
@@ -606,14 +606,15 @@ addEventListener('keydown', e => { if (!S.flow || e.target.tagName === 'INPUT') 
 const mobile = () => matchMedia('(max-width:600px)').matches;
 function fit() {
   document.body.classList.toggle('m', mobile());
-  $('#mNav').hidden = !mobile() || !S.flow;
+  $('#mNav').hidden = !mobile();
+  $('#mNav').classList.toggle('float', !S.flow);
   const w = $('#phoneWrap'); if (!w || mobile()) return;
   const s = Math.min((w.clientHeight - 8) / 956, (w.clientWidth - 8) / 440, 1);
   $('#phone').style.setProperty('--s', s > 0 ? s : .7);
 }
 const ro = new ResizeObserver(fit); ro.observe(document.body);
-$('#mNav').innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>';
-$('#mNav').onclick = () => { const m = $('#mSheet'); m.hidden = false; m.classList.remove('ctr'); m.innerHTML = `<div class="in"><b style="font-size:18px;margin-bottom:4px">Chọn luồng</b><button data-reset="1" class="rs">↺ Bắt đầu lại luồng này</button>${ORDER.map(k => `<button data-flow="${k}" class="${S.flow === k ? 'cur' : ''}">${FLOWS[k].kicker}</button>`).join('')}<button data-view="cover">Tổng quan</button>${S.flow === 't2' ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${[['eb', 'EB'], ['aff', 'Affluent'], ['mass', 'MASS']].map(x => `<button style="flex:1;height:40px" data-seg="${x[0]}" class="${S.seg === x[0] ? 'cur' : ''}">${x[1]}</button>`).join('')}</div><div style="display:flex;gap:6px">${[[1, 'Thành công'], [0, 'Có trục trặc']].map(x => `<button style="flex:1;height:40px" data-ok="${x[0]}" class="${+S.ok === x[0] ? 'cur' : ''}">${x[1]}</button>`).join('')}</div>` : ''}${S.flow === 'c' ? `<div style="display:flex;gap:6px;margin-top:6px">${[['a', 'Mặc định'], ['b', 'Có đề xuất'], ['c', 'Nhắc việc']].map(x => `<button style="flex:1;height:40px;font-size:13px" data-c5="${x[0]}" class="${S.c5 === x[0] ? 'cur' : ''}">${x[1]}</button>`).join('')}</div>` : ''}${S.flow && S.flow !== 'free' ? `<div style="display:flex;gap:8px;margin-top:6px"><button style="flex:1" data-mstep="-1">‹ Bước trước</button><button style="flex:1;background:var(--grad)" data-mstep="1">Bước tiếp ›</button></div>` : ''}</div>`; };
+$('#mNav').innerHTML = '<span class="nv-t"><b>Chọn luồng hoặc bắt đầu lại</b><small>Trong mọi luồng, chạm vạch nhỏ ở cạnh phải màn hình</small></span><span class="nv-bar"></span>';
+$('#mNav').onclick = () => { const m = $('#mSheet'); m.hidden = false; m.classList.remove('ctr'); m.innerHTML = `<div class="in"><b style="font-size:18px;margin-bottom:4px">Chọn luồng</b>${S.flow ? '<button data-reset="1" class="rs">↺ Bắt đầu lại luồng này</button>' : ''}${ORDER.map(k => `<button data-flow="${k}" class="${S.flow === k ? 'cur' : ''}">${FLOWS[k].kicker}</button>`).join('')}<button data-view="cover">Tổng quan</button>${S.flow === 't2' ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">${[['eb', 'EB'], ['aff', 'Affluent'], ['mass', 'MASS']].map(x => `<button style="flex:1;height:40px" data-seg="${x[0]}" class="${S.seg === x[0] ? 'cur' : ''}">${x[1]}</button>`).join('')}</div><div style="display:flex;gap:6px">${[[1, 'Thành công'], [0, 'Có trục trặc']].map(x => `<button style="flex:1;height:40px" data-ok="${x[0]}" class="${+S.ok === x[0] ? 'cur' : ''}">${x[1]}</button>`).join('')}</div>` : ''}${S.flow === 'c' ? `<div style="display:flex;gap:6px;margin-top:6px">${[['a', 'Mặc định'], ['b', 'Có đề xuất'], ['c', 'Nhắc việc']].map(x => `<button style="flex:1;height:40px;font-size:13px" data-c5="${x[0]}" class="${S.c5 === x[0] ? 'cur' : ''}">${x[1]}</button>`).join('')}</div>` : ''}${S.flow && S.flow !== 'free' ? `<div style="display:flex;gap:8px;margin-top:6px"><button style="flex:1" data-mstep="-1">‹ Bước trước</button><button style="flex:1;background:var(--grad)" data-mstep="1">Bước tiếp ›</button></div>` : ''}</div>`; };
 $('#mSheet').addEventListener('click', e => { if (e.target.closest('[data-reset]')) resetDemo(); const ms = e.target.closest('[data-mstep]'); if (ms) step(+ms.dataset.mstep); $('#mSheet').hidden = true; });
 
 /* Bắt đầu lại: nút "↺ Bắt đầu lại luồng này" trong danh sách luồng và thẻ kết thúc (đã bỏ lắc để không phải xin quyền cảm biến) */

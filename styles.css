@@ -642,3 +642,19 @@ html{background:#F4F4F5}
 .fid-box.done .chk{stroke-dashoffset:0;transition:stroke-dashoffset .3s .42s ease-out}
 .fid-box.done .okk,.fid-box.done .fa{display:none}
 .fid-box.done .ring,.fid-box.done .chk{stroke:#34C759}
+
+/* 22/12 23h55 · tay cầm chọn luồng: ở Tổng quan là thẻ nổi có hướng dẫn, vào luồng thì thu về vạch sát cạnh phải */
+body.m #mNav{display:flex;align-items:center;justify-content:flex-end;gap:12px;overflow:hidden;padding:0;color:#fff;text-align:left;
+ transition:top .6s cubic-bezier(.2,.8,.2,1),right .6s cubic-bezier(.2,.8,.2,1),width .6s cubic-bezier(.2,.8,.2,1),height .6s cubic-bezier(.2,.8,.2,1),border-radius .6s,background-color .45s,box-shadow .45s,padding .6s}
+body.m #mNav[hidden]{display:none}
+#mNav::before{display:none}
+#mNav .nv-bar{flex:none;width:5px;height:44px;border-radius:3px;background:rgba(17,17,19,.28);box-shadow:0 0 0 1px rgba(255,255,255,.5);margin-right:8.5px;transition:background .45s,height .6s,margin .6s}
+#mNav .nv-t{display:grid;gap:3px;flex:1;min-width:0;opacity:0;transition:opacity .2s}
+#mNav .nv-t b{font-size:15px;font-weight:600;line-height:20px;white-space:nowrap}
+#mNav .nv-t small{font-size:13px;line-height:18px;color:rgba(255,255,255,.72)}
+body.m #mNav.float{right:16px;width:calc(100% - 32px);height:76px;top:calc(100% - env(safe-area-inset-bottom,0px) - 96px);border-radius:24px;padding:0 0 0 18px;
+ background-color:rgba(17,17,19,.86);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 12px 32px rgba(0,0,0,.22)}
+#mNav.float .nv-t{opacity:1;transition:opacity .35s .3s}
+#mNav.float .nv-bar{background:rgba(255,255,255,.9);box-shadow:none;margin-right:16px;animation:nvpeek 3.2s ease-in-out 1s infinite}
+@keyframes nvpeek{0%,70%,100%{transform:none}80%{transform:translateX(-5px)}90%{transform:translateX(2px)}}
+body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
