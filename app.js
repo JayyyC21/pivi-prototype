@@ -51,7 +51,7 @@ const lock = (time, title, text, btns, day = 'Thứ Hai, 25 tháng 11') => `<div
   <div class="ntf"><div class="h"><img src="assets/logo.png" alt="">PVConnect · ${title}<span>bây giờ</span></div><p>${text}</p><div class="act">${btns.map(b => `<button class="${b[4] ? 'y' : ''}" data-act="${b[1]}" ${b[2] ? `data-to="${b[2]}"` : ''} ${b[3] ? `data-msg="${b[3]}"` : ''}>${b[0]}</button>`).join('')}</div></div>${hi()}</div>`;
 SC.TB1 = () => lock('09:12', 'Pivi đã xong', 'Pivi đã so sánh xong 3 cách gửi tiết kiệm cho con. Anh xem rồi chọn nhé.', [['Xem kết quả', 'go', 'T1-3', '', 1]]);
 SC.TB2 = () => lock('09:15', 'Cần anh duyệt', 'Mở sổ gửi góp cho con: trích 2.000.000 đ vào ngày lương mỗi tháng, 12 tháng.', [['Để sau', 'toast', '', 'Pivi giữ nguyên thông tin đã điền và nhắc lại sau.'], ['Xem và duyệt', 'go', 'T1-4', '', 1]]);
-SC['T3-4'] = () => lock('09:05', 'Pivi báo trước', 'Lương tháng 1 về ít hơn mọi tháng 4 triệu. Trích đủ 2 triệu thì cuối tháng có thể thiếu tiền cho các khoản chi cố định. Pivi tạm giữ lại, chờ anh chọn.', [['Vẫn trích 2 triệu', 'toastgo', 'T3-2a', 'Pivi đã trích 2.000.000 đ vào quỹ học. Ghi vào "Pivi đã làm".'], ['Kỳ này trích 1 triệu', 'toastgo', 'T3-2a', 'Pivi đã trích 1.000.000 đ vào quỹ học. Kỳ sau trích lại 2 triệu như lịch.', 1]], 'Thứ Ba, 5 tháng 1');
+SC['T3-4'] = () => lock('09:05', 'Pivi báo trước', 'Lương tháng 1 về ít hơn mọi tháng 4 triệu. Trích đủ 2 triệu thì cuối tháng có thể thiếu tiền cho các khoản chi cố định. Pivi tạm giữ lại, chờ anh chọn.', [['Vẫn trích 2 triệu', 'toastgo', 'T3-gap2', 'Pivi đã trích 2.000.000 đ vào sổ của con. Ghi vào "Pivi đã làm".'], ['Kỳ này trích 1 triệu', 'toastgo', 'T3-gap2', 'Pivi đã trích 1.000.000 đ vào sổ của con. Kỳ sau trích lại 2 triệu như lịch.', 1]], 'Thứ Ba, 5 tháng 1');
 
 /* Trang chủ (Homepage concept / T1-7) */
 SC.HOME = () => `<div class="scr hm"><div class="sky"><img src="assets/hero.png" alt=""></div>${sb()}
@@ -69,7 +69,7 @@ SC['T1-7'] = () => { S.t1done = true; return SC.HOME(); };
 
 /* Vào chat bằng bàn phím (WA) và voice (WB) */
 const WA_TXT = 'Gửi tiết kiệm cho con thế nào cho lợi?';
-const TRYQ = [['Gửi tiết kiệm cho con', 'Gửi tiết kiệm cho con thế nào cho lợi?'], ['Chuyển cho mẹ 2 triệu', 'Chuyển cho mẹ 2 triệu'], ['Tháng này tiêu vào đâu?', 'Tháng này tiêu vào đâu?'], ['Trích 2 triệu mỗi kỳ lương', 'Mỗi kỳ lương trích 2 triệu vào quỹ học cho con']];
+const TRYQ = [['Gửi tiết kiệm cho con', 'Gửi tiết kiệm cho con thế nào cho lợi?'], ['Chuyển cho mẹ 2 triệu', 'Chuyển cho mẹ 2 triệu'], ['Tháng này tiêu vào đâu?', 'Tháng này tiêu vào đâu?'], ['Mỗi kỳ lương trích 2 triệu cho con', 'Mỗi kỳ lương trích 2 triệu vào sổ tiết kiệm của con']];
 const keyOf = c => c === ' ' ? ' ' : norm(c).replace(/[^a-z]/g, '');
 function pressKey(c) { const k = keyOf(c); if (!k) return; const b = scrEl.querySelector(`.scr:not(.leaving) .kb button[data-key="${k}"]`); if (!b) return; b.classList.add('kp'); setTimeout(() => b.classList.remove('kp'), 110); }
 /* Bàn phím demo: chạm một phím bất kỳ là câu mẫu tự gõ ra với nhịp vừa phải (phím sáng theo từng chữ); gõ xong nút Gửi sáng lên */
@@ -150,10 +150,13 @@ SC['T2-err'] = () => chat({ body: `${eb('Giao dịch đang tạm dừng')}${t36(
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px"><button class="gbtn" data-act="toast" data-msg="Pivi đã gửi RM tóm tắt cuộc trò chuyện, anh không phải kể lại.">Gặp RM</button><button class="ybtn" data-act="toast" data-msg="Đổi hạn mức cần anh xác nhận bằng Face ID.">Đổi hạn mức</button></div></div>` });
 
 /* T3 */
-const t31 = fid => chat({ body: `${eb('Anh nói: Mỗi kỳ lương trích 2 triệu vào quỹ học cho con')}${t36('Pivi tạo lịch như này cho anh nhé', !fid)}<div class="grow"></div>
-  <div class="cd a"><h4>Gửi góp quỹ học</h4>${rows([['Mỗi kỳ', '2.000.000 đ'], ['Trích khi', 'Lương về tài khoản'], ['Trong', '12 kỳ · đến 12/2027']])}
-  <div class="tl" style="margin-top:6px;margin-bottom:8px">${[['Kỳ 1', 'Lương tháng 1 về (thường ngày 5)', 1], ['Kỳ 2', 'Lương tháng 2 về'], ['…', 'Mỗi lần trích, Pivi báo anh']].map(x => `<div class="${x[2] ? 'on' : ''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
-  ${slider('Trượt để đặt lịch', 'fid', fid)}</div>${note('Anh dừng hoặc đổi lịch bất cứ lúc nào, chỉ cần nhắn Pivi.')}`, ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid() : '' });
+const t31 = fid => chat({ body: `${eb('Anh nói: Mỗi kỳ lương trích 2 triệu vào sổ tiết kiệm của con')}${t36('Pivi đặt lịch trích tự động như này nhé', !fid)}<div class="grow"></div>
+  <div class="cd a"><h4>Trích tự động mỗi kỳ lương</h4>${rows([['Số tiền', '2.000.000 đ / kỳ'], ['Từ', 'Tài khoản lương'], ['Vào', 'Sổ gửi góp của con']])}
+  <div class="tl" style="margin-top:6px;margin-bottom:8px">${[['Kỳ 1', 'Khi lương tháng 1 về (thường ngày 5)', 1], ['Kỳ 2', 'Khi lương tháng 2 về'], ['Kỳ 12', 'Tháng 12/2027 · xong lịch']].map(x => `<div class="${x[2] ? 'on' : ''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+  ${slider('Trượt để đặt lịch', 'fid', fid)}</div>${note('Mỗi lần trích, Pivi báo anh. Muốn dừng hay đổi, anh nhắn Pivi.')}`, ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid() : '' });
+const gap = (k, d, t) => `<div class="scr gap"><div class="gp"><small>${k}</small><b>${d}</b><p>${t}</p></div></div>`;
+SC['T3-gap'] = () => gap('Hai tuần sau', 'Thứ Ba, 5 tháng 1', 'Lương tháng 1 vừa về, ít hơn mọi tháng. Anh Minh không mở app.');
+SC['T3-gap2'] = () => gap('Cuối tháng 1', 'Anh Minh mở app', 'Thấy tiền hụt nhanh, anh hỏi Pivi xem mình tiêu vào đâu.');
 SC['T3-1'] = () => t31(false);
 SC['T3-1f'] = () => t31(true);
 const seqB = (k, t, type) => `<div class="${k === 'k' ? 'bk' : 'bp'} q" ${type ? 'data-type="1"' : ''}>${t}</div>`;
@@ -251,7 +254,7 @@ const hist = [];
 /* Cùng một luồng chat: chuyển liền mạch (giữ nền, header, ô nhập; chỉ nội dung mới hiện lên). Trang khác hẳn (lịch sử, tất cả hội thoại, trang Pivi, cài đặt) mới trượt. */
 const OTHER = /^C[4-8]/;
 const isChat = id => !!id && !WALL.has(id) && id !== 'HOME' && id !== 'T1-7' && !OTHER.test(id);
-const TRANSIENT = new Set(['T1-2', 'T1-2b', 'T1-5', 'T2-3', 'W6', 'T3-1f']);
+const TRANSIENT = new Set(['T1-2', 'T1-2b', 'T1-5', 'T2-3', 'W6', 'T3-1f', 'T3-gap', 'T3-gap2']);
 const WALL = new Set(['HS', 'W1', 'TB1', 'TB2', 'T3-4']);
 const SAME = [['T1-4', 'T1-5'], ['T2-2', 'T2-3'], ['W5', 'W6'], ['T3-1', 'T3-1f'], ['T1-2', 'T1-2b'], ['T2-1', 'T2-why'], ['C1', 'C3']];
 const buzz = (ms = 8) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { } };
@@ -370,7 +373,8 @@ function autoplay(id, prev) {
   if (['T1-5', 'T2-3', 'W6', 'T3-1f'].includes(id)) busy(1e7, 'Face ID đang quét, anh chờ chút nhé.');
   const nx = { 'T1-5': 'T1-6', W6: 'W7', 'T2-3': S.ok ? 'T2-4' : 'T2-err' }[id];
   if (nx) { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => go(nx), 1800); }
-  if (id === 'T3-1f') { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => { S.busyUntil = 0; S.scr === 'T3-1f' && toast('Đã đặt lịch. Lương tháng 1 về là Pivi trích kỳ đầu.', () => S.scr === 'T3-1f' && go('T3-4')); }, 1800); }
+  if (id === 'T3-gap' || id === 'T3-gap2') { busy(2800, 'Một lúc sau…'); later(() => S.scr === id && go(id === 'T3-gap' ? 'T3-4' : 'T3-2a'), 2800); }
+  if (id === 'T3-1f') { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => { S.busyUntil = 0; S.scr === 'T3-1f' && toast('Đã đặt lịch. Lương tháng 1 về là Pivi trích kỳ đầu.', () => S.scr === 'T3-1f' && go('T3-gap')); }, 1800); }
   if (id === 'T1-2') later(() => S.scr === 'T1-2' && go('T1-3'), prev === 'T1-2b' ? 1800 : 4200);
   if (id === 'WB') scrEl.querySelectorAll('.scr:not(.leaving) #vt span').forEach((w, i) => later(() => w.classList.add('on'), 500 + i * 420));
   if (id === 'WA') { S.waDone = false; S.typing = false; }
@@ -492,7 +496,7 @@ scrEl.addEventListener('click', e => {
     case 'drawerwork': closeDrawer(); return toast('Pivi đang làm 2 việc: so sánh 3 cách gửi cho con, soạn nhắc hoá đơn điện.');
     case 'toast': return toast(el.dataset.msg);
     case 'rtab': { const c = el.closest('.rq'); c.querySelectorAll('.rqt button').forEach(b => b.classList.toggle('on', b === el)); const l = c.querySelector('.rql'); l.innerHTML = rrows(RQ[el.dataset.k]); l.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }); return buzz(4); }
-    case 'toastgo': return toast(el.dataset.msg, () => (S.flow === 't3' || S.flow === 'free') && go(to));
+    case 'toastgo': return toast(el.dataset.msg, () => S.flow === 't3' ? go(to) : S.flow === 'free' && go(to === 'T3-gap2' ? 'C1' : to));
     case 'chipmsg': return chipMsg(el);
     case 'bal': { const b = el.querySelector('.bv'), show = b.textContent.startsWith('•'); b.textContent = show ? '128.450.000 ₫' : '••••••'; const i = el.querySelector('.eye'); if (i) i.innerHTML = show ? EYE_ON : EYE_OFF; buzz(4); return; }
     case 'tgl': el.classList.toggle('off'); buzz(5); return;
@@ -502,8 +506,8 @@ scrEl.addEventListener('click', e => {
 });
 
 /* ---------- Xem theo luồng: gợi ý chạm + thẻ kết thúc ---------- */
-const AUTO = new Set(['T1-2', 'T1-2b', 'T1-5', 'T2-3', 'W6']);
-const SLIDE = { 'T1-4': 1, 'T2-2': 1, W5: 1 };
+const AUTO = new Set(['T1-2', 'T1-2b', 'T1-5', 'T2-3', 'W6', 'T3-1f', 'T3-gap', 'T3-gap2']);
+const SLIDE = { 'T1-4': 1, 'T2-2': 1, W5: 1, 'T3-1': 1 };
 const guided = () => S.flow && S.flow !== 'free';
 function guideTarget() {
   const f = FLOWS[S.flow], cur = S.scr, nx = f.steps[S.i + 1]?.s;
@@ -514,7 +518,7 @@ function guideTarget() {
   if (cur === 'T1-6' && nx === 'T1-7') return host.querySelector('[data-to=C1]');
   if (cur === 'C1' && nx === 'T1-7') return host.querySelector('[data-act=BACK]');
   const scope = S.drawer ? host.querySelector('.drw') || host : host;
-  const t = scope.querySelector(`[data-to="${nx}"],[data-act="go:${nx}"]`);
+  const t = scope.querySelector(`.y[data-to="${nx}"]`) || scope.querySelector(`[data-to="${nx}"],[data-act="go:${nx}"]`);
   if (t) return t;
   if (!S.drawer && DRAWER().includes(`data-to="${nx}"`)) return host.querySelector('[data-act=menu]');
   return null;
@@ -533,7 +537,7 @@ function guideTip(t) {
   const W = Math.min(260, scrEl.offsetWidth - 32); tip.style.width = W + 'px';
   tip.style.left = Math.max(16, Math.min(scrEl.offsetWidth - W - 16, cx - W / 2)) + 'px';
   tip.style.setProperty('--ax', (cx - parseFloat(tip.style.left)) + 'px');
-  const above = top > 140; tip.classList.toggle('below', !above);
+  const above = top > 140 && !t.closest('.ntf'); tip.classList.toggle('below', !above);
   if (above) { tip.style.top = ''; tip.style.bottom = (scrEl.offsetHeight - top + 12) + 'px'; } else { tip.style.bottom = ''; tip.style.top = (bot + 12) + 'px'; }
 }
 function guide() {

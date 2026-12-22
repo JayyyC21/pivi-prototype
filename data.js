@@ -109,9 +109,11 @@ const FLOWS = {
     story: 'Là khách hàng, tôi muốn Pivi nhớ thói quen của mình, gợi ý có lý do và báo trước khi có rủi ro.',
     card: 'glass',
     steps: [
-      { s: 'T3-1', t: 'Đặt lịch qua chat', d: 'Nói một câu, Pivi tạo lịch trích theo kỳ lương: lương về là trích, không cố định ngày.', h: 'Kéo "Trượt để đặt lịch".' },
+      { s: 'T3-1', t: 'Đặt lịch qua chat', d: 'Anh Minh nói một câu. Pivi soạn lịch trích từ tài khoản lương vào sổ của con, mỗi lần lương về.', h: 'Kéo "Trượt để đặt lịch".' },
       { s: 'T3-1f', t: 'Face ID', d: 'Đặt lịch tự trích tiền cần Face ID một lần. Các kỳ sau Pivi tự trích theo lịch đã duyệt.', h: 'Face ID đang quét…' },
-      { s: 'T3-4', t: 'Báo trước khi trích', d: 'Ngày 5/1 lương về ít hơn mọi tháng. Pivi tạm giữ kỳ trích và hỏi anh trước, vì trích đủ có thể hụt tiền cuối tháng.', h: 'Chọn "Kỳ này trích 1 triệu" hoặc "Vẫn trích 2 triệu".' },
+      { s: 'T3-gap', t: 'Hai tuần sau', d: 'Lương tháng 1 về ít hơn mọi tháng, anh Minh không mở app.', h: '' },
+      { s: 'T3-4', t: 'Pivi báo trước khi trích', d: 'Anh Minh không ở trong app nên Pivi gửi thông báo ra màn hình khoá. Pivi tạm giữ kỳ trích, vì trích đủ có thể hụt tiền cuối tháng.', h: 'Chọn "Kỳ này trích 1 triệu" hoặc "Vẫn trích 2 triệu".' },
+      { s: 'T3-gap2', t: 'Cuối tháng 1', d: 'Anh Minh mở app, hỏi Pivi về chi tiêu.', h: '' },
       { s: 'T3-2a', t: 'Lần đầu cần dữ liệu chi tiêu', d: 'Anh Minh hỏi về chi tiêu. Pivi xin phép trước, nói rõ dùng dữ liệu gì, để làm gì và tắt ở đâu.', h: 'Bấm "Cho phép".' },
       { s: 'T3-2', t: 'Phân tích thói quen', d: 'Thấy rõ tiền đi đâu, khoản nào tăng bất thường.', h: 'Bấm vào thẻ để xem gợi ý của Pivi, hoặc bấm "Chưa đúng".' },
       { s: 'T3-2b', t: 'Khách bấm "Chưa đúng"', d: 'Pivi hỏi sai ở đâu, sửa lại con số và gợi ý bước tiếp theo.', h: '' },

@@ -658,3 +658,11 @@ body.m #mNav.float{right:16px;width:calc(100% - 32px);height:76px;top:calc(100% 
 #mNav.float .nv-bar{background:rgba(255,255,255,.9);box-shadow:none;margin-right:16px;animation:nvpeek 3.2s ease-in-out 1s infinite}
 @keyframes nvpeek{0%,70%,100%{transform:none}80%{transform:translateX(-5px)}90%{transform:translateX(2px)}}
 body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
+
+/* 23/12 · màn chuyển thời gian trong luồng (T3) */
+.scr.gap{display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 30%,#2A3A7A,#0E1430);color:#fff;text-align:center}
+.gap .gp{display:grid;gap:8px;padding:0 40px;animation:gapin .7s cubic-bezier(.2,.8,.2,1) both}
+.gap small{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#FFD54A}
+.gap b{font-size:30px;line-height:36px;font-weight:600}
+.gap p{font-size:15px;line-height:21px;color:rgba(255,255,255,.75);margin:0}
+@keyframes gapin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
