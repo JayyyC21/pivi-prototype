@@ -641,3 +641,4 @@ html{background:#F4F4F5}
 .fid-box.done .ring{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .4s .12s cubic-bezier(.4,0,.2,1),opacity .1s .12s}
 .fid-box.done .chk{stroke-dashoffset:0;transition:stroke-dashoffset .3s .42s ease-out}
 .fid-box.done .okk,.fid-box.done .fa{display:none}
+.fid-box.done .ring,.fid-box.done .chk{stroke:#34C759}
