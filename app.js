@@ -616,9 +616,9 @@ addEventListener('hashchange', () => { const h = location.hash.slice(1); const k
   set(); addEventListener('resize', set); addEventListener('orientationchange', () => setTimeout(set, 300)); })();
 /* 22/12 · Pivi gợi ý khi khách lưỡng lự (Trang chủ, C1; chỉ ở chế độ Tự trải nghiệm).
    Nấc 1: đứng yên → hành động chính sáng nhẹ. Nấc 2: đứng yên lâu hơn hoặc có dấu hiệu do dự (chạm chỗ không bấm được, cuộn lên xuống)
-   → Pivi hỏi + chip theo ngữ cảnh. Mỗi màn chỉ một lần trong phiên; bỏ qua thì không hiện lại. Ngưỡng demo rút ngắn (thật: ~30 giây). */
+   → Pivi hỏi + chip theo ngữ cảnh. Trang chủ chỉ có Nấc 1 (anh bỏ thẻ hỏi ở Trang chủ 22/12). Mỗi màn chỉ một lần trong phiên; bỏ qua thì không hiện lại. Ngưỡng demo rút ngắn (thật: ~30 giây). */
 const NUDGE = {
-  HOME: { t1: 6000, t2: 12000, q: 'Anh đang tìm gì ạ?', d: 'Chọn nhanh, Pivi dẫn anh đi.', tgt: '.hin .in',
+  HOME: { max: 1, t1: 6000, t2: 12000, q: 'Anh đang tìm gì ạ?', d: 'Chọn nhanh, Pivi dẫn anh đi.', tgt: '.hin .in',
     chips: [['Chuyển tiền', 'TR'], ['Xem chi tiêu', 'T3-2'], ['Gửi tiết kiệm', 'C5b']] },
   C1: { t1: 5000, t2: 10000, q: 'Anh chưa biết bắt đầu từ đâu?', d: 'Anh chọn một việc, hoặc cứ nhắn tự nhiên.', tgt: '.sg',
     chips: [['Chuyển tiền cho mẹ', 'TR'], ['Tiền tháng này đi đâu', 'T3-2'], ['Pivi làm được gì?', 'T1-2a']] }
@@ -635,7 +635,7 @@ function idleStop(seen) {
 function idleArm() {
   const n = S.idle; if (!n) return; clearTimeout(n.a); clearTimeout(n.b);
   if (n.lv < 1) n.a = setTimeout(() => idleLevel(1), n.cfg.t1);
-  if (n.lv < 2) n.b = setTimeout(() => idleLevel(2), n.cfg.t2);
+  if (n.lv < 2 && (n.cfg.max || 2) >= 2) n.b = setTimeout(() => idleLevel(2), n.cfg.t2);
 }
 function idleStart(id) {
   idleStop(false);
@@ -643,11 +643,11 @@ function idleStart(id) {
   S.idle = { id, cfg, lv: 0, hes: 0 }; idleArm();
 }
 function hesitate() {
-  const n = S.idle; if (!n || n.lv >= 2) return; n.hes++;
+  const n = S.idle; if (!n || n.lv >= 2 || (n.cfg.max || 2) < 2) return; n.hes++;
   clearTimeout(n.c); n.c = setTimeout(() => idleLevel(2), n.hes >= 2 ? 600 : 3000);
 }
 function idleLevel(lv) {
-  const n = S.idle; if (!n || n.lv >= lv || S.drawer || S.typing) return;
+  const n = S.idle; if (!n || n.lv >= lv || lv > (n.cfg.max || 2) || S.drawer || S.typing) return;
   const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host) return;
   n.lv = lv;
   if (lv === 1) { host.querySelector(n.cfg.tgt)?.classList.add('nudge'); return; }
