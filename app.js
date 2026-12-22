@@ -616,11 +616,11 @@ addEventListener('hashchange', () => { const h = location.hash.slice(1); const k
   set(); addEventListener('resize', set); addEventListener('orientationchange', () => setTimeout(set, 300)); })();
 /* 22/12 · Pivi gợi ý khi khách lưỡng lự (Trang chủ, C1; chỉ ở chế độ Tự trải nghiệm).
    Nấc 1: đứng yên → hành động chính sáng nhẹ. Nấc 2: đứng yên lâu hơn hoặc có dấu hiệu do dự (chạm chỗ không bấm được, cuộn lên xuống)
-   → Pivi hỏi + chip theo ngữ cảnh. Trang chủ chỉ có Nấc 1 (anh bỏ thẻ hỏi ở Trang chủ 22/12). Mỗi màn chỉ một lần trong phiên; bỏ qua thì không hiện lại. Ngưỡng demo rút ngắn (thật: ~30 giây). */
+   → Pivi hỏi + chip theo ngữ cảnh. Anh bỏ hẳn Nấc 2 (thẻ Pivi hỏi) ở cả Trang chủ và C1 (22/12): chỉ còn Nấc 1. Mỗi màn chỉ một lần trong phiên; bỏ qua thì không hiện lại. Ngưỡng demo rút ngắn (thật: ~30 giây). */
 const NUDGE = {
   HOME: { max: 1, t1: 6000, t2: 12000, q: 'Anh đang tìm gì ạ?', d: 'Chọn nhanh, Pivi dẫn anh đi.', tgt: '.hin .in',
     chips: [['Chuyển tiền', 'TR'], ['Xem chi tiêu', 'T3-2'], ['Gửi tiết kiệm', 'C5b']] },
-  C1: { t1: 5000, t2: 10000, q: 'Anh chưa biết bắt đầu từ đâu?', d: 'Anh chọn một việc, hoặc cứ nhắn tự nhiên.', tgt: '.sg',
+  C1: { max: 1, t1: 5000, t2: 10000, q: 'Anh chưa biết bắt đầu từ đâu?', d: 'Anh chọn một việc, hoặc cứ nhắn tự nhiên.', tgt: '.sg',
     chips: [['Chuyển tiền cho mẹ', 'TR'], ['Tiền tháng này đi đâu', 'T3-2'], ['Pivi làm được gì?', 'T1-2a']] }
 };
 S.nudged = new Set(); S.idle = null;
