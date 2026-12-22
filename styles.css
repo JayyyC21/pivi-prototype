@@ -595,3 +595,26 @@ html{background:#F4F4F5}
 @keyframes pask{0%{opacity:0;transform:translateY(10px) scale(.92)}100%{opacity:1;transform:none}}
 @keyframes paskout{to{opacity:0;transform:translateY(6px) scale(.96)}}
 .hh:has(.pask){z-index:6}
+/* 22/12 18h40 (comment anh): gợi ý bằng chuyển động của chính hành động, không nhấp nháy/viền sáng.
+   Slider: bỏ ››› , nút tròn tự trượt nhẹ sang phải rồi bật về (dạy cử chỉ trượt), mũi tên đẩy theo. */
+.sl .arr{display:none}
+.sl:not(.fid):not(.drag):not(.okd) .knob{animation:knobhint 3.2s var(--ease) .8s infinite}
+.sl:not(.fid):not(.drag):not(.okd) .knob svg{animation:arrhint 3.2s var(--ease) .8s infinite}
+.sl:not(.fid):not(.drag):not(.okd) .fill{opacity:.35;animation:fillhint 3.2s var(--ease) .8s infinite}
+@keyframes knobhint{0%,50%,100%{transform:translateX(0)}18%{transform:translateX(18px)}32%{transform:translateX(0)}}
+@keyframes arrhint{0%,50%,100%{transform:translateX(0)}14%{transform:translateX(3px)}26%{transform:translateX(0)}}
+@keyframes fillhint{0%,50%,100%{width:56px;opacity:0}18%{width:74px;opacity:.35}32%{width:56px;opacity:0}}
+/* Nút/dòng nên bấm (widget "Hỏi Pivi", người nhận Mẹ): vệt sáng lướt qua thay cho quầng sáng */
+.hot{position:relative;overflow:hidden;animation:none!important}
+.hot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.8) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:shine 3.4s ease-in-out 1s infinite}
+.rr.hot::after{background-image:linear-gradient(105deg,transparent 35%,rgba(255,214,74,.35) 50%,transparent 65%)}
+@keyframes shine{0%,55%{background-position:150% 0}100%{background-position:-60% 0}}
+/* Khách đứng yên (Nấc 1): ô nhập → mascot Pivi nhún nhẹ như vẫy gọi; thẻ gợi ý → vệt sáng vàng lướt qua */
+.nudge{animation:none!important}
+.in.nudge>img{animation:hop 2.6s var(--spring) infinite;transform-origin:50% 90%}
+@keyframes hop{0%,40%,100%{transform:none}12%{transform:translateY(-4px) rotate(-10deg)}24%{transform:translateY(0) rotate(6deg)}32%{transform:none}}
+.sg.nudge{position:relative;overflow:hidden}
+.sg.nudge::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,214,74,.35) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:shine 3s ease-in-out infinite}
+/* Phím Gửi khi câu đã sẵn: tự "nhấn" nhẹ một nhịp, thay viền sáng */
+.kb .go.hint{animation:press 2s ease-in-out infinite!important}
+@keyframes press{0%,30%,100%{transform:none}10%{transform:scale(.9)}20%{transform:scale(1.04)}}
