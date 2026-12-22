@@ -175,10 +175,19 @@ SC['T3-3'] = () => chat({ body: `${eb('Pivi gợi ý riêng cho anh')}${t36('Mua
 /* Thẻ người nhận theo concept Transfer (932:11104): logo ngân hàng, tên, ngân hàng | số tài khoản */
 const BANK = { vcb: 'Vietcombank', agribank: 'Agribank', tcb: 'Techcombank', bidv: 'BIDV', mb: 'MB Bank' };
 const rcpt = (label, list, cls = 'a') => `<div class="cd rc ${cls}"><p class="rcl">${label}</p>${list.map(r => `<button class="rr${r.hot ? ' hot' : ''}" data-act="${r.to ? 'go' : 'toast'}" data-to="${r.to || ''}" data-msg="${r.msg || 'Trong bản demo, anh chọn Mẹ để đi tiếp.'}"><img src="assets/bank-${r.b}.png" alt="${BANK[r.b]}"><span><b>${r.n}</b><small>${BANK[r.b]}<i></i>${r.s}</small></span></button>`).join('')}</div>`;
+/* 22/12 (comment anh): không làm nổi một người nhận; cho đủ lựa chọn nhanh: Thường chuyển / Đã lưu / Gần đây */
+const RQ = {
+  f: [{ n: 'Mẹ', b: 'vcb', s: 'Hằng tháng · lần trước 2.000.000 ₫', to: 'W5' }, { n: 'Bố', b: 'agribank', s: '2 lần/tháng · lần trước 1.000.000 ₫' }, { n: 'Chị Lan', b: 'bidv', s: 'Hằng tháng · lần trước 500.000 ₫' }],
+  s: [{ n: 'Mẹ', b: 'vcb', s: '1204 2222 1234', to: 'W5' }, { n: 'Bố', b: 'agribank', s: '1204 2222 1234' }, { n: 'Anh Minh', b: 'tcb', s: '1204 2222 1234' }, { n: 'Chị Lan', b: 'bidv', s: '1204 2222 1234' }, { n: 'Bạn Huy', b: 'mb', s: '1204 2222 1234' }],
+  r: [{ n: 'Bạn Huy', b: 'mb', s: 'Hôm qua · 350.000 ₫' }, { n: 'Mẹ', b: 'vcb', s: '05/12 · 2.000.000 ₫', to: 'W5' }, { n: 'Anh Minh', b: 'tcb', s: '02/12 · 1.200.000 ₫' }]
+};
+const RQT = [['f', 'Thường chuyển'], ['s', 'Đã lưu'], ['r', 'Gần đây']];
+const rrows = list => list.map(r => `<button class="rr" data-act="${r.to ? 'go' : 'toast'}" data-to="${r.to || ''}" data-msg="Trong bản demo, anh chọn Mẹ để đi tiếp."><img src="assets/bank-${r.b}.png" alt="${BANK[r.b]}"><span><b>${r.n}</b><small>${BANK[r.b]}<i></i>${r.s}</small></span></button>`).join('');
+const rpick = (k = 'f') => `<div class="cd rc a rq"><div class="rqt" role="tablist">${RQT.map(([id, l]) => `<button role="tab" class="${id === k ? 'on' : ''}" data-act="rtab" data-k="${id}">${l}</button>`).join('')}</div><div class="rql">${rrows(RQ[k])}</div></div>`;
 SC.TR = () => chat({ body: `${eb('Pivi mắc hỏi?')}${t36('Anh muốn chuyển tiền tới đâu?')}
-  ${rcpt('Người nhận đã lưu', [{ n: 'Mẹ', b: 'vcb', s: '1204 2222 1234', to: 'W5', hot: 1 }, { n: 'Bố', b: 'agribank', s: '1204 2222 1234' }, { n: 'Anh Minh', b: 'tcb', s: '1204 2222 1234' }, { n: 'Chị Lan', b: 'bidv', s: '1204 2222 1234' }, { n: 'Bạn Huy', b: 'mb', s: '1204 2222 1234' }])}<div class="grow"></div>`, ft: foot('Chuyển tới người khác?') });
+  ${rpick()}<div class="grow"></div>`, ft: foot('Chuyển tới người khác?') });
 SC.W4b = () => chat({ top: hdrPivi(), body: `<div class="msgs">${seqB('k', 'Chuyển cho mẹ 2 triệu')}${seqB('p', 'Anh có 2 người nhận tên "Mẹ". Anh muốn chuyển cho ai?', 1)}</div>
-  ${rcpt('Có 2 người nhận tên Mẹ', [{ n: 'Mẹ · Nguyễn Thị Hoa', b: 'vcb', s: '1204 2222 1234', to: 'W5', hot: 1 }, { n: 'Mẹ · Trần Thị Mai', b: 'agribank', s: '1204 2222 5678', msg: 'Trong bản demo, anh chọn Nguyễn Thị Hoa để đi tiếp.' }], 'q tight')}
+  ${rcpt('Có 2 người nhận tên Mẹ', [{ n: 'Mẹ · Nguyễn Thị Hoa', b: 'vcb', s: '1204 2222 1234', to: 'W5' }, { n: 'Mẹ · Trần Thị Mai', b: 'agribank', s: '1204 2222 5678', msg: 'Trong bản demo, anh chọn Nguyễn Thị Hoa để đi tiếp.' }], 'q tight')}
   <div class="q" style="font-size:12px;line-height:15.6px;color:#6B6B72;margin:10px 0 0 4px">Pivi chưa chuyển tiền cho tới khi anh chọn và xác nhận.</div><div class="grow"></div>`, ft: foot('Chuyển tới người khác?') });
 const confirmW = fid => chat({ body: `${eb('Anh nói: Chuyển cho mẹ 2 triệu')}${t36('Anh xem lại rồi xác nhận nhé', !fid)}<div class="grow"></div>
   ${confirmCard('Chuyển tiền cho Mẹ', [['Người nhận', 'Nguyễn Thị Hoa'], ['Tài khoản', 'Vietcombank ··· 1234'], ['Số tiền', '2.000.000 đ'], ['Phí', '0 đ']], fid)}`, ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid('Đăng nhập và xác nhận') : '' });
@@ -478,6 +487,7 @@ scrEl.addEventListener('click', e => {
     case 'closedrawer': closeDrawer(); if (S.flow === 'c' && S.scr === 'C1') syncStep('C1'); return;
     case 'drawerwork': closeDrawer(); return toast('Pivi đang làm 2 việc: so sánh 3 cách gửi cho con, soạn nhắc hoá đơn điện.');
     case 'toast': return toast(el.dataset.msg);
+    case 'rtab': { const c = el.closest('.rq'); c.querySelectorAll('.rqt button').forEach(b => b.classList.toggle('on', b === el)); const l = c.querySelector('.rql'); l.innerHTML = rrows(RQ[el.dataset.k]); l.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }); return buzz(4); }
     case 'toastgo': return toast(el.dataset.msg, () => (S.flow === 't3' || S.flow === 'free') && go(to));
     case 'chipmsg': return chipMsg(el);
     case 'bal': { const b = el.querySelector('.bv'), show = b.textContent.startsWith('•'); b.textContent = show ? '128.450.000 ₫' : '••••••'; const i = el.querySelector('.eye'); if (i) i.innerHTML = show ? EYE_ON : EYE_OFF; buzz(4); return; }

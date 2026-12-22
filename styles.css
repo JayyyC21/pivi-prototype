@@ -618,3 +618,9 @@ html{background:#F4F4F5}
 /* Phím Gửi khi câu đã sẵn: tự "nhấn" nhẹ một nhịp, thay viền sáng */
 .kb .go.hint{animation:press 2s ease-in-out infinite!important}
 @keyframes press{0%,30%,100%{transform:none}10%{transform:scale(.9)}20%{transform:scale(1.04)}}
+
+/* 22/12: chọn người nhận = 3 nhóm lựa chọn nhanh, không làm nổi ai */
+.rqt{display:flex;gap:4px;padding:3px;border-radius:999px;background:#F4F4F5;margin-bottom:4px}
+.rqt button{flex:1;height:30px;border-radius:999px;font-size:13px;font-weight:500;color:#6B6B72;transition:background .2s,color .2s}
+.rqt button.on{background:#fff;color:#111113;box-shadow:0 1px 3px rgba(17,17,19,.1)}
+.rq .rr:first-child{margin-top:12px}
