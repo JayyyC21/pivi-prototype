@@ -12,7 +12,8 @@ const EYE_OFF = '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="e
 const spk = (s = 14) => `<svg width="${s}" height="${s}" viewBox="0 0 14 14"><path d="M7 1.17L8.28 5.72L12.83 7L8.28 8.28L7 12.83L5.72 8.28L1.17 7L5.72 5.72Z" fill="currentColor"/></svg>`;
 const chev = (s = 16, c = '#6B6B72') => `<span class="chv" style="color:${c}">${IL('chev', s)}</span>`;
 const greet = () => { const h = new Date().getHours(); return `Chào buổi ${h >= 4 && h < 11 ? 'sáng' : h < 13 ? 'trưa' : h < 18 ? 'chiều' : 'tối'}, anh Minh`; };
-const hdr = (back = 'BACK', dot = false, nobal = false) => `<div class="hd"><button class="gl" data-act="${back}" aria-label="Quay lại">${ICON.back}</button>${nobal ? '' : `<button class="pill" data-act="bal"><img src="assets/logo.png" alt=""><span>Số dư</span><b class="bv">••••••</b><i class="eye">${EYE_OFF}</i></button>`}<span class="sp"></span><button class="gl" data-act="menu" aria-label="Menu hội thoại">${ICON.more}${dot ? '<i class="dot"></i>' : ''}</button></div>`;
+/* Số dư chỉ hiện khi cần (chuyển tiền, thanh toán): mặc định ẩn */
+const hdr = (back = 'BACK', dot = false, nobal = true) => `<div class="hd"><button class="gl" data-act="${back}" aria-label="Quay lại">${ICON.back}</button>${nobal ? '' : `<button class="pill" data-act="bal"><img src="assets/logo.png" alt=""><span>Số dư</span><b class="bv">••••••</b><i class="eye">${EYE_OFF}</i></button>`}<span class="sp"></span><button class="gl" data-act="menu" aria-label="Menu hội thoại">${ICON.more}${dot ? '<i class="dot"></i>' : ''}</button></div>`;
 const hdrT = (t, s, back = 'BACK') => `<div class="hd pv"><button class="gl" data-act="${back}" aria-label="Quay lại">${ICON.back}</button><div class="tt"><b>${t}</b><small>${s}</small></div></div>`;
 const hdrPivi = (back = 'BACK') => hdrT('Pivi', 'Trợ lý tài chính của anh', back);
 const eb = (t, small) => `<div class="eb ${small ? 's' : ''} a">${spk(small ? 12 : 14)}<span>${t}</span></div>`;
@@ -199,12 +200,12 @@ const RQ = {
 const RQT = [['f', 'Thường chuyển'], ['s', 'Đã lưu'], ['r', 'Gần đây']];
 const rrows = list => list.map(r => `<button class="rr" data-act="${r.to ? 'go' : 'toast'}" data-to="${r.to || ''}" data-msg="Trong bản demo, anh chọn Mẹ để đi tiếp."><img src="assets/bank-${r.b}.png" alt="${BANK[r.b]}"><span><b>${r.n}</b><small>${BANK[r.b]}<i></i>${r.a || r.s}</small>${r.a ? `<small class="rh">${r.s}</small>` : ''}</span></button>`).join('');
 const rpick = (k = 'f') => `<div class="cd rc a rq"><div class="rqt" role="tablist">${RQT.map(([id, l]) => `<button role="tab" class="${id === k ? 'on' : ''}" data-act="rtab" data-k="${id}">${l}</button>`).join('')}</div><div class="rql">${rrows(RQ[k])}</div></div>`;
-SC.TR = () => chat({ body: `${eb('Pivi mắc hỏi?')}${t36('Anh muốn chuyển tiền tới đâu?')}
+SC.TR = () => chat({ top: hdr('BACK', false, false), body: `${eb('Pivi mắc hỏi?')}${t36('Anh muốn chuyển tiền tới đâu?')}
   ${rpick()}<div class="grow"></div>`, ft: foot('Chuyển tới người khác?') });
 SC.W4b = () => chat({ top: hdrPivi(), body: `<div class="msgs">${seqB('k', 'Chuyển cho mẹ 2 triệu')}${seqB('p', 'Anh có 2 người nhận tên "Mẹ". Anh muốn chuyển cho ai?', 1)}</div>
   ${rcpt('Có 2 người nhận tên Mẹ', [{ n: 'Mẹ · Nguyễn Thị Hoa', b: 'vcb', s: '1204 2222 1234', to: 'W5' }, { n: 'Mẹ · Trần Thị Mai', b: 'agribank', s: '1204 2222 5678', msg: 'Trong bản demo, anh chọn Nguyễn Thị Hoa để đi tiếp.' }], 'q tight')}
   <div class="q" style="font-size:12px;line-height:15.6px;color:#6B6B72;margin:10px 0 0 4px">Pivi chưa chuyển tiền cho tới khi anh chọn và xác nhận.</div><div class="grow"></div>`, ft: foot('Chuyển tới người khác?') });
-const confirmW = fid => chat({ body: `${eb('Anh nói: Chuyển cho mẹ 2 triệu')}${t36('Anh xem lại rồi xác nhận nhé', !fid)}<div class="grow"></div>
+const confirmW = fid => chat({ top: hdr('BACK', false, false), body: `${eb('Anh nói: Chuyển cho mẹ 2 triệu')}${t36('Anh xem lại rồi xác nhận nhé', !fid)}<div class="grow"></div>
   ${confirmCard('Chuyển tiền cho Mẹ', [['Người nhận', 'Nguyễn Thị Hoa'], ['Tài khoản', 'Vietcombank ··· 1234'], ['Số tiền', '2.000.000 ₫'], ['Phí', '0 ₫']], fid)}`, ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid('Đăng nhập và xác nhận') : '' });
 SC.W5 = () => confirmW(false);
 SC.W6 = () => confirmW(true);
