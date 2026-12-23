@@ -21,7 +21,8 @@ const t36 = (t, st = true) => `<div class="t36 ${st ? 'st' : 'a'}">${t}</div>`;
 const srcp = t => `<div class="srcp a">${IL('info', 14, '#6B6B72')}${t}</div>`;
 const inp = (ph = 'Hỏi hoặc ra lệnh cho Pivi', to = 'WA') => `<button class="in" data-act="input" data-to="${to}"><img src="assets/pivi-mascot.png" alt=""><span class="t">${ph}</span><span class="mic" data-act="mic" role="button" aria-label="Nói">${ICON.wave}</span></button>`;
 const chips = (a, cls = '') => a.length ? `<div class="chips">${a.map(c => `<button class="chip ${cls}" data-act="${c[1] || 'noop'}" ${c[2] ? `data-to="${c[2]}"` : ''}>${c[0]}</button>`).join('')}</div>` : '';
-const foot = (ph, ch = [], chcls) => `<div class="ft">${chips(ch, chcls)}${inp(ph)}</div>`;
+const vdock = () => `<div class="vdock"><button class="gl vk" data-act="vkb" aria-label="Chuyển sang gõ">${ICON.keyboard}</button><button class="vpill" data-act="vsend" aria-label="Chạm để gửi"><span class="vw">${[8, 14, 20, 14, 8].map((h, i) => `<i style="height:${h}px;animation-delay:${i * .13}s"></i>`).join('')}</span><span class="vl">Pivi đang nghe</span></button><button class="gl vk" data-act="vend" aria-label="Dừng nghe"><svg viewBox="0 0 22 22" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8.25"/><path d="M8.4 8.4l5.2 5.2M13.6 8.4l-5.2 5.2"/></svg></button></div>`;
+const foot = (ph, ch = [], chcls) => `<div class="ft">${chips(ch, chcls)}${S.voice ? vdock() : inp(ph)}</div>`;
 const note = t => `<div class="nt a">${IL('info', 16, '#6B6B73')}${t}</div>`;
 const arrowR = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111113" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10h13M11.5 5l5 5-5 5"/></svg>';
 const slider = (label, act, fid) => fid
@@ -92,9 +93,7 @@ const kb = () => `<div class="kb">${['qwertyuiop', 'asdfghjkl'].map(r => `<div c
   <div class="r r4"><button class="fn n123">123</button><button class="sp" data-key=" ">dấu cách</button><button class="go" data-act="send">Gửi</button></div></div>`;
 SC.WA = () => `<div class="scr chat"><div class="chatwrap chat">${sb()}${hdr()}<div class="bd">${eb(greet(), 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div></div>
   <div class="ft" style="padding-bottom:12px">${S.flow === 'free' ? `<div class="chips tryq">${TRYQ.map(([l, q]) => `<button class="chip" data-act="qtry" data-q="${q}">${l}</button>`).join('')}</div>` : ''}<div class="in focus"><img src="assets/pivi-mascot.png" alt=""><input id="q" autocomplete="off" inputmode="none" enterkeyhint="send" placeholder="Anh cần Pivi giúp gì?" aria-label="Nhập câu hỏi"><button class="mic" data-act="mic" aria-label="Nói">${ICON.wave}</button></div></div>${kb()}</div>${hi()}</div>`;
-SC.WB = () => `<div class="scr chat"><div class="chatwrap chat">${sb()}${hdr()}<div class="bd">${eb('Pivi đang nghe…', 1)}<div class="vt" id="vt">${'Chuyển cho mẹ 2 triệu'.split(' ').map(w => `<span>${w} </span>`).join('')}</div><p class="vsub">Cứ nói tự nhiên, Pivi sẽ hỏi lại nếu chưa rõ.</p></div>
-  <div class="vo"><div class="glow"></div><div class="ring"></div><button class="orb" data-act="go" data-to="W4b" aria-label="Chạm để gửi">${[10, 18, 28, 18, 10].map((h, i) => `<i style="height:${h}px;animation-delay:${i * .13}s"></i>`).join('')}</button>
-  <button class="gl side" style="left:38px" data-act="go" data-to="WA" aria-label="Chuyển sang gõ">${ICON.keyboard}</button><button class="gl side" style="right:38px" data-act="BACK" aria-label="Dừng nghe"><svg viewBox="0 0 22 22" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8.25"/><path d="M8.4 8.4l5.2 5.2M13.6 8.4l-5.2 5.2"/></svg></button><span class="cap2">Chạm để gửi</span></div></div>${hi()}</div>`;
+SC.WB = () => { S.voice = true; return chat({ body: `<div class="msgs"><div class="bk live" id="vt">${'Chuyển cho mẹ 2 triệu'.split(' ').map(w => `<span>${w} </span>`).join('')}</div></div>` }); };
 
 /* C1 · vào từ lối chung */
 const SUG = [['send', 'Gửi góp 2 triệu cho quỹ học', 'Lương tháng 12 đã về', 'C5b'], ['paper', 'Hoá đơn điện tháng 12', '1.240.000 đ · hạn 20/12', 'C5c'], ['chart', 'Chi tiêu tuần này', 'Ăn uống tăng 18% so với tuần trước', 'T3-2']];
@@ -653,7 +652,10 @@ scrEl.addEventListener('click', e => {
   if (guided() && S.gt && !el.contains(S.gt) && !S.gt.contains(el) && !['BACK', 'bal', 'tgl', 'lvl', 'chipmsg'].includes(el.dataset.act)) { S.gt.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 360, easing: 'ease-out' }); return toast('Trong luồng này, anh chạm vào chỗ đang sáng nhé.'); }
   const a = el.dataset.act, to = el.dataset.to;
   if (a.startsWith('go:')) { e.stopPropagation(); return go(a.slice(3)); }
-  if (a === 'mic') { e.stopPropagation(); return go('WB'); }
+  if (a === 'mic') { e.stopPropagation(); const h = scrEl.querySelector('.scr:not(.leaving)'); const f = h && h.querySelector('.chatwrap.chat>.ft'); if (S.scr !== 'WA' && f && h.querySelector('.bd .msgs') && f.querySelector('.in')) { S.voice = true; f.querySelector('.in').outerHTML = vdock(); buzz(6); return; } return go('WB'); }
+  if (a === 'vkb') { S.voice = false; return go('WA'); }
+  if (a === 'vend') { S.voice = false; const d = el.closest('.vdock'); if (d) d.outerHTML = inp(); return; }
+  if (a === 'vsend') { if (S.scr === 'WB') return go('W4b'); return toast('Pivi đang nghe. Anh cứ nói tiếp, hoặc chạm các thẻ để chọn.'); }
   switch (a) {
     case 'go': if (S.drawer) closeDrawer(); if (S.scr === 'T1-6') S.t1done = true; return go(to);
     case 'input': return go(to || 'WA');
@@ -756,7 +758,7 @@ const TOUR = ORDER.filter(k => k !== 'free');
 $('#cards').innerHTML = `<button class="act1" data-flow="free"><span class="n">1</span><b>Tự trải nghiệm</b><span>Bấm, gõ hoặc nói với Pivi như khách hàng thật. Đây là bản demo nên chỉ một số tính năng và câu hỏi được dựng sẵn.</span><i>Bắt đầu ›</i></button>
 <button class="act2" data-flow="${TOUR[0]}"><span class="n">2</span><b>Xem theo luồng</b><span>Pivi dẫn anh/chị đi lần lượt qua ${TOUR.length} luồng demo, từng bước một.</span><i>Bắt đầu ›</i></button>`;
 
-function startFlow(k, i = 0) {
+function startFlow(k, i = 0) { S.voice = false;
   S.flow = k; S.i = i; hist.length = 0; S.t1done = k === 'c' || k === 'free' ? S.t1done : false;
   $('#cover').hidden = true; $('#stage').hidden = false;
   tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.flow === k));

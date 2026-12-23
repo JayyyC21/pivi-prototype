@@ -130,7 +130,7 @@ const FLOWS = {
     steps: [
       { s: 'W1', t: 'Widget mặc định', d: 'Bên trái là thẻ Pivi cuộn được (tối đa 3 thẻ), bên phải Chuyển tiền và Quét QR. Thẻ đầu chỉ có một nút "Hỏi Pivi".', h: 'Vuốt lên trong thẻ để xem thẻ Gợi ý và Nhắc việc, rồi bấm "Hỏi Pivi".' },
       { s: 'WA', t: 'Vào chat, bàn phím bật sẵn', d: 'Muốn nói thì bấm mic ngay trong chat.', h: 'Bấm nút mic ở ô nhập.' },
-      { s: 'WB', t: 'Trong chat bấm mic: voice', d: 'Pivi bắt đầu nghe ngay, chữ hiện theo lời nói.', h: 'Chạm quả cầu vàng để gửi.' },
+      { s: 'WB', t: 'Trong chat bấm mic: voice', d: 'Pivi nghe ngay trong màn chat, lời anh hiện thành bong bóng. Pivi trả lời bên trên trong khi vẫn nghe tiếp.', h: 'Chạm thanh "Pivi đang nghe" để gửi.' },
       { s: 'W4b', t: 'Pivi hỏi lại khi chưa rõ người nhận', d: 'Có 2 người tên "Mẹ". Pivi chưa chuyển tiền cho tới khi anh chọn và xác nhận.', h: 'Chọn Nguyễn Thị Hoa.' },
       { s: 'W5', t: 'Xác nhận', d: 'Pivi soạn sẵn giao dịch. Chỉ một thao tác: trượt để xác nhận. Muốn sửa thì nhắn cho Pivi.', h: 'Kéo nút vàng sang phải.' },
       { s: 'W6', t: 'Face ID', d: 'Trượt xong thì Face ID hiện một lần, vừa đăng nhập vừa xác nhận.', h: 'Face ID đang quét…' },
