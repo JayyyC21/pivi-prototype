@@ -826,3 +826,11 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .acc .achg .chv{transform:rotate(90deg)}
 .acc em.bad{grid-column:1/-1;font-size:12px;font-style:normal}
 .cd .acc{margin-top:16px}
+
+/* Khối tài khoản: nhãn trái, giá trị phải (23/12) */
+.acc .av{display:flex;flex-direction:column;gap:0;padding:4px 16px 12px}
+.acc .ar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;font-size:14px;line-height:18px}
+.acc .ar+.ar{border-top:1px solid #FFE7A3}
+.acc .ar span{color:#6B6B72}.acc .ar b{font-weight:600;font-size:15px}
+.acc .achg{margin-top:4px}
+.acc .av{align-items:stretch}.acc .ar,.acc .achg{align-self:stretch;width:100%}
