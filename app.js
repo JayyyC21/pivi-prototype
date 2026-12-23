@@ -96,9 +96,11 @@ SC.WB = () => `<div class="scr chat"><div class="chatwrap chat">${sb()}${hdr()}<
 
 /* C1 · vào từ lối chung */
 const SUG = [['send', 'Gửi góp 2 triệu cho quỹ học', 'Lương tháng 12 đã về', 'C5b'], ['paper', 'Hoá đơn điện tháng 12', '1.240.000 đ · hạn 20/12', 'C5c'], ['chart', 'Chi tiêu tuần này', 'Ăn uống tăng 18% so với tuần trước', 'T3-2']];
-SC.C1 = () => chat({ top: hdr('BACK', true), body: `${eb(greet(), 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div>
-  <div class="lbl a">Pivi gợi ý từ bản tin sáng</div>${SUG.map(x => `<button class="sg a" data-act="go" data-to="${x[3]}"><span class="ic32">${IL(x[0], 20)}</span><span class="tx"><b>${x[1]}</b><small>${x[2]}</small></span>${chev(16)}</button>`).join('')}<button class="lnk a" style="margin:8px auto 4px;display:block" data-act="go" data-to="C6">Xem toàn bộ hội thoại</button>` });
+SC.C1 = () => chat({ top: hdr('BACK', true), extra: `<button class="newest c1n" data-act="c1new">Mới nhất ↓</button>`, body: `${C1H()}<div class="c1m"><div class="c1hint">↑ Hội thoại trước</div>${eb(greet(), 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div>
+  <div class="lbl a">Pivi gợi ý từ bản tin sáng</div>${SUG.map(x => `<button class="sg a" data-act="go" data-to="${x[3]}"><span class="ic32">${IL(x[0], 20)}</span><span class="tx"><b>${x[1]}</b><small>${x[2]}</small></span>${chev(16)}</button>`).join('')}</div>` });
 SC.C3 = SC.C1;
+/* Lịch sử hội thoại nằm phía trên big title: cuộn lên để xem, nút "Mới nhất" đưa về big title */
+const C1H = () => `<div class="c1h"><div class="dtl">Hôm qua 20:05</div>${qK('Chuyển cho mẹ 2 triệu')}${qP('Đã chuyển 2.000.000 ₫ cho Mẹ (Nguyễn Thị Hoa).')}<div class="dtl">Hôm nay 14:20</div>${qK('Gửi tiết kiệm cho con thế nào cho lợi?')}${qP('Mục tiêu dài thì Cố Định lợi hơn. Pivi gợi ý kỳ hạn 24 tháng.')}${qK('Mở sổ 50 triệu')}${qP('Đã mở sổ Cố Định 24 tháng cho con, 50.000.000 ₫.')}</div>`;
 
 /* T1 */
 SC['T1-2a'] = () => chat({ top: hdrPivi(), body: `<div class="a" style="margin-top:20px">${mascot(96)}</div><div class="a" style="text-align:center;font-size:20px;line-height:24px;font-weight:700;margin-top:25px">Chào anh Minh, em là Pivi</div><p class="a" style="text-align:center;color:#6B6B72;margin:8px auto 0;font-size:14px;line-height:18px;max-width:310px">Trước khi bắt đầu, đây là cách em làm việc với anh:</p>
@@ -412,6 +414,14 @@ function sendQ() {
   toast('Bản demo trả lời theo kịch bản. Thử: "gửi tiết kiệm cho con", "chuyển cho mẹ 2 triệu", "tháng này tiêu vào đâu".');
 }
 
+function c1Bind(root) {
+  const bd = root.querySelector('.bd'), h = root.querySelector('.c1h'), m = root.querySelector('.c1m'), nb = root.querySelector('.c1n');
+  if (!h || !bd) return;
+  const fit = () => { m.style.minHeight = bd.clientHeight + 'px'; bd.scrollTop = h.offsetHeight; };
+  fit(); requestAnimationFrame(fit);
+  bd.addEventListener('scroll', () => { const up = bd.scrollTop < h.offsetHeight - 60; nb.classList.toggle('on', up); m.classList.toggle('up', up); }, { passive: true });
+  nb.onclick = e => { e.stopPropagation(); bd.scrollTo({ top: h.offsetHeight, behavior: 'smooth' }); };
+}
 function bindScreen(root) {
   root.querySelectorAll('.sl[data-slide]').forEach(sl => {
     const k = sl.querySelector('.knob'), f = sl.querySelector('.fill'); let x0 = null, max = 0, dx = 0;
@@ -426,6 +436,7 @@ function bindScreen(root) {
     };
     k.addEventListener('pointerup', end); k.addEventListener('pointercancel', end);
   });
+  c1Bind(root);
   const q = root.querySelector('#q');
   if (q) { q.addEventListener('keydown', e => { if (e.key === 'Enter') sendQ(); }); later(() => q.focus({ preventScroll: true }), 300); }
   const pages = root.querySelector('#wpages');
