@@ -896,3 +896,7 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .blocks i{background:var(--info)}.blocks i.f{background:var(--infoc)}.blocks i.h{background:#6E95D4}
 .tl div.on::before{background:var(--infoc);box-shadow:none}
 .bar4 i{background:#DCE6F7}.bar4 i.f{background:var(--infoc)}
+
+/* 23/12 tối: Tổng quan chỉ còn 2 khối, Xem theo luồng là nút dẫn lần lượt */
+.act2 i{font-style:normal;font-weight:600;font-size:15px;margin-top:10px;color:#0346B0}
+button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
