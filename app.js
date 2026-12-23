@@ -638,7 +638,7 @@ function syncStep(id = S.scr) {
   const f = FLOWS[S.flow]; if (!f) return;
   const j = f.steps.findIndex(s => s.s === id || (s.s === 'T1-2' && id === 'T1-2b') || (s.s === 'C5' && id.startsWith('C5')) || (s.s === 'HS' && id === 'W1'));
   if (j >= 0) S.i = j;
-  const s = f.steps[S.i];
+  const s = f.steps[S.i]; if (!s) return;
   $('#stepList').querySelectorAll('button').forEach((b, k) => { b.classList.toggle('on', k === S.i); b.classList.toggle('done', k < S.i); });
   $('#noteTitle').textContent = s.t; $('#noteText').textContent = s.d; $('#noteHint').textContent = s.h;
   $('#prog').textContent = `Bước ${S.i + 1}/${f.steps.length}`;
