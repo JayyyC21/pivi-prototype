@@ -859,3 +859,14 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .acc .an b{overflow:hidden;text-overflow:ellipsis}
 .acsh .amc{width:44px;height:30px;border-radius:7px;background:var(--radc);display:grid;place-items:center;flex:none}.acsh .amc.l{background:linear-gradient(135deg,#0346B0,#2F6BD8)}.acsh .amc img{width:16px;height:16px}
 .acsh .acp button>span:nth-child(2){flex:1;display:grid;gap:2px}.acsh .acp button>span:first-child{flex:none}
+
+/* 23/12 v5: logo trong vòng tròn trắng; nhãn trái, giá trị phải (Số tài khoản, Số dư) */
+.acc .av{grid-template-columns:40px auto 1fr 28px;grid-auto-rows:auto;row-gap:8px;column-gap:12px;padding:12px 12px 12px 14px}
+.acc .alg{grid-row:1 / span 2;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(17,17,19,.08)}
+.acc .alg img{width:22px;height:22px;object-fit:contain}
+.acc .ak{font-size:13px;line-height:18px;color:#5C5C63;white-space:nowrap}
+.acc .avl{justify-self:end;font-size:15px;line-height:20px;font-weight:600;white-space:nowrap}
+.acc .asw{grid-row:1 / span 2;align-self:center}
+.acc .av>.ak:nth-of-type(2),.acc .av>b.avl:nth-of-type(2){grid-column:auto}
+.acc em.bad{grid-column:2 / -1}
+.acc .alg{grid-column:1;grid-row:1/span 2}.acc .ak{grid-column:2}.acc .avl{grid-column:3}.acc .asw{grid-column:4;grid-row:1/span 2}

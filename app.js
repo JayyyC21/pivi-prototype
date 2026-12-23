@@ -136,7 +136,7 @@ const SWAPI = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" strok
 const ACCS = [['Thanh toán', '1204 2222 6688', 82450000], ['Tài khoản lương', '1204 2222 2468', 31200000]];
 const vnd = n => n.toLocaleString('vi-VN').replace(/,/g, '.') + ' ₫';
 /* Hiển thị tài khoản nguồn theo pattern phổ biến (Apple Pay/Wallet, Revolut, Wise): thẻ thu nhỏ nhận diện + tên/số + số dư, cả hàng là vùng chạm 64px, icon hoán đổi ở cuối */
-const accRow = (i, amt) => { const a = ACCS[i]; return `<span class="amc ${i ? 'l' : ''}"><img src="assets/logo.png" alt=""></span><span class="an"><b>${i ? 'Lương' : 'Thanh toán'}</b><small>${a[1]}</small></span><span class="ab"><b>${vnd(a[2])}</b><small>Số dư</small></span><i class="asw">${SWAPI}</i>${amt && a[2] < amt ? `<em class="bad">Không đủ số dư, anh chọn tài khoản khác nhé</em>` : ''}`; };
+const accRow = (i, amt) => { const a = ACCS[i]; return `<span class="alg"><img src="assets/logo.png" alt=""></span><span class="ak">Số tài khoản</span><b class="avl">${a[1]}</b><i class="asw">${SWAPI}</i><span class="ak">Số dư</span><b class="avl">${vnd(a[2])}</b>${amt && a[2] < amt ? `<em class="bad">Không đủ số dư, anh chọn tài khoản khác nhé</em>` : ''}`; };
 /* Số dư và số tài khoản luôn hiện. Bấm Đổi: bottom sheet glass trượt lên để chọn tài khoản */
 const acc = ({ label = 'Tài khoản nguồn', amt = 0, sel = 0 } = {}) => `<div class="acc" data-amt="${amt}" data-sel="${sel}"><div class="ah"><small>${label}</small></div><button class="av" data-act="accchg" aria-label="Đổi tài khoản">${accRow(sel, amt)}</button></div>`;
 function accSheet(b) { const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); host.querySelector('.acsh')?.remove(); const sel = +b.dataset.sel, amt = +b.dataset.amt;
