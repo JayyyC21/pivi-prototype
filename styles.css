@@ -924,3 +924,7 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 
 /* 23/12 23h30 (comment anh): viền highlight của chip bị cắt vì hàng chip cuộn ngang (overflow) → thêm khoảng đệm bằng padding + margin âm, bố cục giữ nguyên */
 .chips{padding:12px 16px;margin:-12px -16px 0}
+
+/* 23/12 23h45 (comment anh): hội thoại neo đáy, tin mới đẩy từ dưới lên (không rơi từ trên xuống) */
+.chatwrap.chat>.bd:not(.c1p):has(>.msgs)>:first-child{margin-top:auto}
+.chatwrap.chat>.bd:not(.c1p):has(>.msgs)>.grow{flex:0 0 0}

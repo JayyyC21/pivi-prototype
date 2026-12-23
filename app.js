@@ -377,8 +377,13 @@ function swap(html, how) {
     nw.style.zIndex = 2;
     const oh = old.querySelector('.hd'), nh = nw.querySelector('.hd');
     if (oh && nh && oh.outerHTML !== nh.outerHTML) nh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' });
-    const bd = nw.querySelector('.bd'); if (bd && !carried) bd.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: E });
     const of = old.querySelector('.ft'), nf = nw.querySelector('.ft');
+    /* 23/12 23h45 (comment anh): tin nhắn đầu tiên trồi lên từ ô nhập, hội thoại neo đáy và đẩy dần lên */
+    const bd = nw.querySelector('.bd'), fb = !carried && bd && bd.querySelector(':scope > .msgs > .bk');
+    if (fb && nf) { const dy = nf.getBoundingClientRect().top - fb.getBoundingClientRect().top; const k = scrEl.getBoundingClientRect().height / scrEl.offsetHeight || 1;
+      fb.animate([{ transform: `translateY(${Math.max(0, dy / k)}px) scale(.96)`, opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: E });
+      [...bd.children].forEach(c => { if (!c.contains(fb)) c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease' }); }); }
+    else if (bd && !carried) bd.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: E });
     if (of && nf && of.innerHTML !== nf.innerHTML) nf.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' });
     setTimeout(kill, 320);
   } else if (how === 'zoom') {
