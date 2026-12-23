@@ -776,3 +776,17 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .dock{flex:none;padding:0 16px 12px;position:relative;z-index:3}
 .dock .cd{margin:0}
 .dock .nt{margin-top:8px}
+
+/* Tài khoản nguồn trong khối xác nhận, đổi được */
+.acc .ah{display:flex;align-items:center;justify-content:space-between}
+.acc .ah button{font-size:13px;line-height:16px;font-weight:600;color:#111113;padding:2px 0 2px 12px}
+.acc .an{display:flex;align-items:baseline;gap:6px;font-size:14px;line-height:18px}.acc .an span{font-size:13px;color:#6B6B72}
+.acc .ab{display:flex;justify-content:space-between;font-size:13px;line-height:17px}.acc .ab span{color:#6B6B72}
+.acc .al{display:none;flex-direction:column;gap:4px;margin-top:6px}
+.acc.open .al{display:flex}.acc.open .av{display:none}
+.acc .al button{display:flex;align-items:center;gap:10px;text-align:left;padding:8px 10px;border-radius:12px;background:#fff}
+.acc .al button i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #C9C9CF;flex:none}
+.acc .al button.on i{box-shadow:inset 0 0 0 5px #FFC709}
+.acc .al b{display:block;font-size:14px;line-height:18px}.acc .al small{font-size:12px;color:#6B6B72}
+.acc .av{display:grid;gap:4px}
+.acc em.bad{color:#C2410C}
