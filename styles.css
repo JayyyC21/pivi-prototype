@@ -882,3 +882,17 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .acc .alg svg path,.acc .alg svg rect{stroke:#0346B0}
 .acc .asw{background:#fff;box-shadow:0 1px 3px rgba(3,70,176,.12)}
 .acc .asw svg{stroke:#0346B0}
+
+/* 23/12 QUY TẮC MÀU (anh chốt): vàng CHỈ cho CTA (nút, thanh trượt, tin của khách). Thông tin cần nhấn nhưng ưu tiên thấp: nền xanh brand nhạt #EDF3FD, điểm nhấn #0346B0 */
+#screen{--info:#EDF3FD;--infoc:#0346B0}
+.srcp{background:var(--info);color:#2B3A55}
+.ic36,.ic32{background:var(--info)}
+.tg{background:var(--info);color:var(--infoc)}
+.ssd .lct span{background:var(--info);color:var(--infoc)}
+.src2{background:var(--info);box-shadow:none}
+.kho span.on{background:var(--info);box-shadow:inset 0 0 0 1.5px var(--infoc)}.kho span.on small{color:var(--infoc);font-weight:600}
+.seg3{background:var(--info)}
+.wl i.run{background:var(--info);box-shadow:inset 0 0 0 1px var(--infoc)}
+.blocks i{background:var(--info)}.blocks i.f{background:var(--infoc)}
+.tl div.on::before{background:var(--infoc);box-shadow:none}
+.bar4 i{background:#DCE6F7}.bar4 i.f{background:var(--infoc)}
