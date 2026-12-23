@@ -696,7 +696,8 @@ function guideTarget() {
   return null;
 }
 function guideTip(t) {
-  let tip = $('#gtip'); if (!t) { if (tip) tip.remove(); return; }
+  /* 23/12 anh: bỏ tooltip chữ, chỉ highlight chỗ chạm */
+  let tip = $('#gtip'); if (tip) tip.remove(); return;
   const f = FLOWS[S.flow], nx = f.steps[S.i + 1];
   let h = f.steps[S.i].h || 'Chạm vào chỗ đang sáng';
   if (S.scr === 'C1' && nx && nx.s === 'T1-7') h = 'Bấm back để về Trang chủ';
