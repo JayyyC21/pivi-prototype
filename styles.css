@@ -874,3 +874,11 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .acsh .acp button>span:nth-child(2){flex:1;display:grid;gap:2px}
 .acsh .acp button b{white-space:nowrap}.acsh .acp button{gap:12px}
 .acsh .acp small b.sm{font-size:13px;line-height:16px;color:#111113;font-weight:600}.acsh .acp .bad{color:#C2410C}
+
+/* 23/12 v6: khối tài khoản tách khỏi thanh trượt vàng: nền xanh rất nhạt của brand (#0346B0 ~8%), không viền, icon trên nền trắng */
+.acc .av{background:#EDF3FD;box-shadow:none}
+.acc .ak{color:#4A5670}
+.acc .alg{background:#fff;box-shadow:0 1px 3px rgba(3,70,176,.12)}
+.acc .alg svg path,.acc .alg svg rect{stroke:#0346B0}
+.acc .asw{background:#fff;box-shadow:0 1px 3px rgba(3,70,176,.12)}
+.acc .asw svg{stroke:#0346B0}
