@@ -862,14 +862,28 @@ function appBack() {
   if (S.drawer) { const c = host.querySelector('[data-act=closedrawer]'); if (c) return c.click(); }
   const b = host.querySelector('[data-act=BACK],[data-act=HOMEBACK]'); if (b) b.click();
 }
-function pvGuard() { if (!(history.state && history.state.pvg)) history.pushState({ pvg: 1 }, '', location.href); }
-addEventListener('popstate', e => { if (!S.flow || (e.state && e.state.pvg)) return; appBack(); pvGuard(); });
-{ const _sf = startFlow; startFlow = function (...a) { const r = _sf.apply(this, a); setTimeout(pvGuard, 0); return r; }; }
+/* 23/12 23h (anh): mỗi màn trong luồng là một mục lịch sử, để khi vuốt back của iOS thì màn hiện bên dưới (ảnh chụp Safari giữ) đúng là màn trước.
+   pushState chạy TRƯỚC khi vẽ màn mới, lúc màn cũ còn trên màn hình. Màn tự chạy (TRANSIENT) không giữ mục riêng. */
+let pvPop = false;
+{ const _r = render; render = function (id, push = true, how) {
+    const prev = S.scr;
+    if (!pvPop && S.flow && prev && prev !== id && SC[id]) {
+      const st = { pvs: id, pvf: S.flow };
+      if (push && how !== 'back' && !TRANSIENT.has(prev)) history.pushState(st, '', location.href); else history.replaceState(st, '', location.href);
+    }
+    return _r.call(this, id, push, how); }; }
+addEventListener('popstate', e => {
+  const st = e.state; if (!S.flow || !st || !st.pvs || st.pvf !== S.flow) return;
+  if ($('#mSheet') && !$('#mSheet').hidden) $('#mSheet').hidden = true;
+  if (S.drawer) closeDrawer();
+  pvPop = true; hist.pop(); render(st.pvs, false, 'none'); pvPop = false;
+});
+{ const _sf = startFlow; startFlow = function (...a) { const r = _sf.apply(this, a); history.replaceState({ pvs: S.scr, pvf: S.flow }, '', location.href); return r; }; }
 /* App ngoài màn hình chính (standalone) không có vuốt back của trình duyệt → tự bắt vuốt từ mép trái */
 if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
   let sx = null, sy = 0;
   addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX < 24 && S.flow ? t.clientX : null; sy = t.clientY; }, { passive: true });
-  addEventListener('touchend', e => { if (sx === null) return; const t = e.changedTouches[0]; if (t.clientX - sx > 70 && Math.abs(t.clientY - sy) < 80) appBack(); sx = null; }, { passive: true });
+  addEventListener('touchend', e => { if (sx === null) return; const t = e.changedTouches[0]; if (t.clientX - sx > 70 && Math.abs(t.clientY - sy) < 80) { if (history.state && history.state.pvs) history.back(); else appBack(); } sx = null; }, { passive: true });
 }
 window.PV = { go: id => render(id, false), S, ids: () => Object.keys(SC) };
 fromHash(); fit();
