@@ -730,14 +730,14 @@ function endCard() {
   if (!guided()) return;
   const n = TOUR.indexOf(S.flow), nx = TOUR[n + 1];
   const m = $('#mSheet'); m.hidden = false; m.classList.add('ctr'); buzz([20, 30, 20]);
-  m.innerHTML = `<div class="in shake end"><p style="margin:0;color:#0346B0;font-size:13px;font-weight:600">Luồng ${n + 1}/${TOUR.length}</p><b style="font-size:18px">Xong ${FLOWS[S.flow].kicker}</b><p style="margin:0 0 6px;color:#6B6B72;font-size:14px;line-height:20px">${nx ? `Tiếp theo: ${FLOWS[nx].kicker}` : 'Anh đã xem hết các luồng demo.'}</p>${nx ? `<button data-flow="${nx}" class="cur" style="text-align:center">Sang luồng ${n + 2}/${TOUR.length} ›</button>` : `<button data-flow="free" class="cur" style="text-align:center">Tự trải nghiệm</button>`}<button data-reset="1" style="text-align:center">Xem lại luồng này</button><button data-view="cover" style="text-align:center">Về Tổng quan</button></div>`;
+  m.innerHTML = `<div class="in shake end"><p style="margin:0;color:#0346B0;font-size:13px;font-weight:600">Luồng ${n + 1}/${TOUR.length}</p><b style="font-size:18px">Xong ${FLOWS[S.flow].kicker}</b><p style="margin:0 0 6px;color:#6B6B72;font-size:14px;line-height:20px">${nx ? `Tiếp theo: ${FLOWS[nx].kicker}` : 'Anh/chị đã xem hết các luồng demo.'}</p>${nx ? `<button data-flow="${nx}" class="cur" style="text-align:center">Sang luồng ${n + 2}/${TOUR.length} ›</button>` : `<button data-flow="free" class="cur" style="text-align:center">Tự trải nghiệm</button>`}<button data-reset="1" style="text-align:center">Xem lại luồng này</button><button data-view="cover" style="text-align:center">Về Tổng quan</button></div>`;
 }
 /* ---------- shell ---------- */
 const tabs = $('#tabs');
 tabs.innerHTML = `<button data-view="cover">Tổng quan</button>` + ORDER.map(k => `<button data-flow="${k}">${FLOWS[k].tab}</button>`).join('');
 const TOUR = ORDER.filter(k => k !== 'free');
 $('#cards').innerHTML = `<button class="act1" data-flow="free"><span class="n">1</span><b>Tự trải nghiệm</b><span>Bắt đầu từ màn hình chính có widget. Bấm thử, gõ hoặc nói với Pivi như một khách hàng thật.</span><i>Bắt đầu ›</i></button>
-<button class="act2" data-flow="${TOUR[0]}"><span class="n">2</span><b>Xem theo luồng</b><span>Pivi dẫn anh đi lần lượt qua ${TOUR.length} luồng demo, từng bước một.</span><i>Bắt đầu ›</i></button>`;
+<button class="act2" data-flow="${TOUR[0]}"><span class="n">2</span><b>Xem theo luồng</b><span>Pivi dẫn anh/chị đi lần lượt qua ${TOUR.length} luồng demo, từng bước một.</span><i>Bắt đầu ›</i></button>`;
 
 function startFlow(k, i = 0) {
   S.flow = k; S.i = i; hist.length = 0; S.t1done = k === 'c' || k === 'free' ? S.t1done : false;
