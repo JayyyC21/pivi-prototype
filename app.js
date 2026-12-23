@@ -132,15 +132,19 @@ SC['T1-4'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Để dà
   <div class="dg"><span>Gửi 50 triệu, sau 24 tháng</span><b>≈ 56,5 triệu</b></div><div class="dg"><span>Đáo hạn</span><b>Gửi tiếp gốc và lãi</b></div><div class="khn">Lãi 6,5%/năm, nhận cuối kỳ · ước tính, chưa gồm ưu đãi</div></div><div class="grow"></div>`, ft: foot('Hỏi hoặc ra lệnh cho Pivi', [['Mở sổ 50 triệu', 'go', 'T1-5'], ['Đổi số tiền', 'toast']]) });
 SC['T1-5'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Để chọn tài khoản nguồn, Pivi cần anh xác thực Face ID.')}</div><div class="grow"></div>`, extra: faceid() });
 /* Tài khoản nguồn nằm TRONG khối xác nhận: chọn sẵn, bấm Đổi để chọn tài khoản khác (anh chốt 23/12, thay viên số dư trên header) */
-const ACCS = [['Thanh toán', '•••• 6688', 82450000], ['Tài khoản lương', '•••• 2468', 31200000]];
+const ACCS = [['Thanh toán', '1204 2222 6688', 82450000], ['Tài khoản lương', '1204 2222 2468', 31200000]];
 const vnd = n => n.toLocaleString('vi-VN').replace(/,/g, '.') + ' ₫';
-const accRow = (i, amt, verb) => { const a = ACCS[i]; return `<div class="an"><b>${a[0]}</b><span>${a[1]}</span></div><button class="ab" data-act="accbal" data-v="${vnd(a[2])}"><span>Số dư</span><b>••••••</b><i class="eye">${EYE_OFF}</i></button>${amt && a[2] < amt ? `<em class="bad">Không đủ số dư, anh chọn tài khoản khác nhé</em>` : ''}`; };
-const acc = ({ label = 'Tài khoản nguồn', amt = 0, verb = '', sel = 0 } = {}) => `<div class="src2 acc" data-amt="${amt}" data-verb="${verb}"><div class="ah"><small>${label}</small><button data-act="accchg">Đổi</button></div><div class="av">${accRow(sel, amt, verb)}</div>
-  <div class="al">${ACCS.map((a, i) => `<button data-act="accpick" data-i="${i}" class="${i === sel ? 'on' : ''}"><i></i><span><b>${a[0]} · ${a[1]}</b><small>${a[0] === 'Thanh toán' ? 'Tài khoản mặc định' : 'Nhận lương hằng tháng'}</small></span></button>`).join('')}</div></div>`;
+const accRow = (i, amt) => { const a = ACCS[i]; return `<div class="an"><b>${a[0]}</b><span>${a[1]}</span></div><div class="ab"><span>Số dư</span><b>${vnd(a[2])}</b></div>${amt && a[2] < amt ? `<em class="bad">Không đủ số dư, anh chọn tài khoản khác nhé</em>` : ''}`; };
+/* Số dư và số tài khoản luôn hiện. Bấm Đổi: bottom sheet glass trượt lên để chọn tài khoản */
+const acc = ({ label = 'Tài khoản nguồn', amt = 0, sel = 0 } = {}) => `<div class="src2 acc" data-amt="${amt}" data-sel="${sel}"><div class="ah"><small>${label}</small><button data-act="accchg">Đổi</button></div><div class="av">${accRow(sel, amt)}</div></div>`;
+function accSheet(b) { const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); host.querySelector('.acsh')?.remove(); const sel = +b.dataset.sel, amt = +b.dataset.amt;
+  const sh = document.createElement('div'); sh.className = 'acsh'; sh.innerHTML = `<div class="acd" data-act="acclose"></div><div class="acp"><i class="grab"></i><b class="act">Chọn tài khoản nguồn</b>${ACCS.map((a, i) => `<button data-act="accpick" data-i="${i}" class="${i === sel ? 'on' : ''}"><span><b>${a[0]}</b><small>${a[1]}</small></span><span class="r"><b>${vnd(a[2])}</b>${amt && a[2] < amt ? '<small class="bad">Không đủ số dư</small>' : ''}</span><i></i></button>`).join('')}</div>`;
+  host.appendChild(sh); S.accB = b; requestAnimationFrame(() => sh.classList.add('on')); buzz(6); }
+function accClose() { const sh = scrEl.querySelector('.acsh'); if (!sh) return; sh.classList.remove('on'); setTimeout(() => sh.remove(), 320); }
 /* Thẻ xác nhận mở sổ theo Figma the/xac-nhan */
 const saveCard = (done) => `<div class="cd a kh sv2"><h4>Tiết kiệm Cố Định · 24 tháng</h4><div class="svn">50.000.000 ₫</div><i class="ke"></i>
   <div class="dg"><span>Lãi</span><b>6,5%/năm · cuối kỳ</b></div><div class="dg"><span>Đáo hạn</span><b>Gửi tiếp gốc và lãi</b></div>
-  ${acc({ amt: 50000000, verb: 'mở sổ' })}
+  ${acc({ amt: 50000000 })}
   ${done ? `<div class="sl fid done"><span class="lab">Đang mở sổ…</span><div class="knob">${arrowR}</div></div>` : slider('Trượt để xác nhận', 'go5c')}<div class="khn">Pivi có thể nhầm, anh kiểm tra trước khi trượt.</div></div>`;
 SC['T1-5b'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Anh xem lại rồi trượt để mở sổ nhé.')}</div>`, dock: saveCard(false) });
 SC['T1-5c'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Anh xem lại rồi trượt để mở sổ nhé.')}</div>`, dock: saveCard(true) });
@@ -224,7 +228,7 @@ SC.W4b = () => chat({ top: hdrNB(), body: `<div class="msgs">${seqB('k', 'Chuy�
 /* Luồng chuyển tiền liền mạch trong một đoạn chat: chọn người nhận → Pivi trả lời bằng bong bóng + thẻ xác nhận (slider trong thẻ), như T1-5b */
 const trCard = fid => `<div class="cd a kh sv2"><h4>Chuyển tiền cho Mẹ</h4><div class="svn">2.000.000 ₫</div><i class="ke"></i>
   <div class="dg"><span>Người nhận</span><b>Nguyễn Thị Hoa</b></div><div class="dg"><span>Tài khoản</span><b>Vietcombank ··· 1234</b></div><div class="dg"><span>Phí</span><b>0 ₫</b></div>
-  ${acc({ amt: 2000000, verb: 'chuyển' })}
+  ${acc({ amt: 2000000 })}
   ${slider('Trượt để xác nhận', 'fid', fid)}<div class="khn">Pivi có thể nhầm, anh kiểm tra trước khi trượt.</div></div>`;
 const confirmW = fid => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mẹ · Nguyễn Thị Hoa')}${qP('Pivi soạn sẵn rồi, anh xem lại rồi trượt để chuyển nhé.')}</div>`, dock: trCard(fid), extra: fid ? faceid('Đăng nhập và xác nhận') : '' });
 SC.W5 = () => confirmW(false);
@@ -653,9 +657,9 @@ scrEl.addEventListener('click', e => {
     case 'drawerwork': el.closest('.wkg').classList.toggle('open'); buzz(4); return;
     case 'wkgo': closeDrawer(); return later(() => go(to), 380);
     case 'toast': return toast(el.dataset.msg);
-    case 'accbal': { const b = el.querySelector('b'), show = b.textContent.startsWith('•'); b.textContent = show ? el.dataset.v : '••••••'; el.querySelector('.eye').innerHTML = show ? EYE_ON : EYE_OFF; buzz(4); return; }
-    case 'accchg': { const b = el.closest('.acc'); b.classList.toggle('open'); el.textContent = b.classList.contains('open') ? 'Xong' : 'Đổi'; return; }
-    case 'accpick': { const b = el.closest('.acc'), i = +el.dataset.i; b.querySelectorAll('.al button').forEach(x => x.classList.toggle('on', x === el)); b.querySelector('.av').innerHTML = accRow(i, +b.dataset.amt, b.dataset.verb); b.classList.remove('open'); b.querySelector('[data-act=accchg]').textContent = 'Đổi'; buzz(6); return; }
+    case 'accchg': return accSheet(el.closest('.acc'));
+    case 'acclose': return accClose();
+    case 'accpick': { const b = S.accB, i = +el.dataset.i; if (b) { b.dataset.sel = i; b.querySelector('.av').innerHTML = accRow(i, +b.dataset.amt); b.querySelector('.av').animate([{ opacity: .3 }, { opacity: 1 }], { duration: 260 }); } el.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === el)); buzz(6); setTimeout(accClose, 180); return; }
     case 'stoprep': e.stopPropagation(); return stopReply();
     case 'contrep': return contReply();
     case 'dln': el.classList.toggle('open'); return;
