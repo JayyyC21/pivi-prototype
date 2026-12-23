@@ -101,7 +101,12 @@ SC.C1 = () => chat({ top: hdr('BACK', true), extra: `<button class="c1n" data-ac
   <div class="lbl a">Pivi gợi ý từ bản tin sáng</div>${SUG.map(x => `<button class="sg a" data-act="go" data-to="${x[3]}"><span class="ic32">${IL(x[0], 20)}</span><span class="tx"><b>${x[1]}</b><small>${x[2]}</small></span>${chev(16)}</button>`).join('')}</div></div>` });
 SC.C3 = SC.C1;
 /* Lịch sử hội thoại nằm phía trên big title: cuộn lên để xem, nút "Mới nhất" đưa về big title */
-const C1H = () => `<div class="c1h"><div class="dtl">Hôm qua 20:05</div>${qK('Chuyển cho mẹ 2 triệu')}${qP('Đã chuyển 2.000.000 ₫ cho Mẹ (Nguyễn Thị Hoa).')}<div class="dtl">Hôm nay 14:20</div>${qK('Gửi tiết kiệm cho con thế nào cho lợi?')}${qP('Mục tiêu dài thì Cố Định lợi hơn. Pivi gợi ý kỳ hạn 24 tháng.')}${qK('Mở sổ 50 triệu')}${qP('Đã mở sổ Cố Định 24 tháng cho con, 50.000.000 ₫.')}</div>`;
+const C1H = () => `<div class="c1h"><div class="c1hs">${[
+  ['dtl', 'Thứ Bảy 20/12 · 08:10'], ['k', 'Tháng này tôi tiêu ăn uống bao nhiêu rồi?'], ['p', 'Đến hôm nay anh chi 3.240.000 ₫ cho ăn uống, cao hơn tháng trước 18%. Nhiều nhất là cà phê và đặt đồ ăn tối.'], ['k', 'Nhắc tôi nếu vượt 4 triệu nhé'], ['p', 'Pivi sẽ nhắc khi ăn uống chạm 4.000.000 ₫ trong tháng.'],
+  ['dtl', 'Chủ Nhật 21/12 · 19:30'], ['k', 'Hoá đơn điện tháng này bao nhiêu?'], ['p', '1.240.000 ₫, hạn 20/12. Anh đã thanh toán lúc 19:32.'],
+  ['dtl', 'Hôm qua · 20:05'], ['k', 'Chuyển cho mẹ 2 triệu'], ['p', 'Đã chuyển 2.000.000 ₫ cho Mẹ (Nguyễn Thị Hoa).'],
+  ['dtl', 'Hôm nay · 14:20'], ['k', 'Gửi tiết kiệm cho con thế nào cho lợi?'], ['p', 'Có 2 cách hợp với tiền để dành cho con: Tích Lũy góp dần từ 10.000 ₫, hoặc Cố Định lãi đến 6,5%/năm.'], ['k', 'Để dành học phí, con tôi 5 tuổi'], ['p', 'Mục tiêu dài thì Cố Định lợi hơn. Pivi gợi ý kỳ hạn 24 tháng.'], ['k', 'Mở sổ 50 triệu'], ['p', 'Đã mở sổ Cố Định 24 tháng cho con, 50.000.000 ₫.']
+].map(([k, t]) => k === 'dtl' ? `<div class="dtl">${t}</div>` : k === 'k' ? qK(t) : qP(t)).join('')}<div class="c1end">Tin mới nhất · cuộn tiếp để về màn chính</div></div></div>`;
 
 /* T1 */
 SC['T1-2a'] = () => chat({ top: hdrPivi(), body: `<div class="a" style="margin-top:20px">${mascot(96)}</div><div class="a" style="text-align:center;font-size:20px;line-height:24px;font-weight:700;margin-top:25px">Chào anh Minh, em là Pivi</div><p class="a" style="text-align:center;color:#6B6B72;margin:8px auto 0;font-size:14px;line-height:18px;max-width:310px">Trước khi bắt đầu, đây là cách em làm việc với anh:</p>
@@ -416,18 +421,29 @@ function sendQ() {
 }
 
 function c1Bind(root) {
-  /* Hai trang cố định: hội thoại đầy đủ (trên) và màn mặc định (dưới). Cuộn lên là trượt hẳn lên, không cuộn tự do. */
-  const bd = root.querySelector('.bd'), t = root.querySelector('.c1t'), nb = root.querySelector('.c1n');
+  /* Màn mặc định: cuộn lên là trượt hẳn sang hội thoại đầy đủ (vào đúng tin mới nhất).
+     Trong hội thoại: cuộn tự do; tới tin mới nhất mà cuộn tiếp thì trượt về màn mặc định. Nút mũi tên xuống cũng về. */
+  const bd = root.querySelector('.bd'), t = root.querySelector('.c1t'), h = root.querySelector('.c1h'), nb = root.querySelector('.c1n');
   if (!t || !bd) return;
   bd.classList.add('c1p');
-  let up = false, lock = 0, y0 = null;
+  let up = false, lock = 0, y0 = null, botAt = 0;
   const H = () => bd.clientHeight;
+  const atBot = () => h.scrollTop + h.clientHeight >= h.scrollHeight - 2;
   const fit = () => { t.style.setProperty('--ph', H() + 'px'); t.style.transform = `translateY(${up ? 0 : -H()}px)`; };
-  const set = v => { if (v === up || Date.now() < lock) return; up = v; lock = Date.now() + 650; t.classList.add('mv'); fit(); nb.classList.toggle('on', up); };
-  t.style.transition = 'none'; fit(); requestAnimationFrame(() => { fit(); requestAnimationFrame(() => t.style.transition = ''); });
-  bd.addEventListener('wheel', e => { e.preventDefault(); if (Math.abs(e.deltaY) < 8) return; set(e.deltaY < 0); }, { passive: false });
+  const set = v => { if (v === up || Date.now() < lock) return; up = v; lock = Date.now() + 700; if (v) { h.scrollTop = h.scrollHeight; botAt = Date.now() + 700; } fit(); nb.classList.toggle('on', up); };
+  t.style.transition = 'none'; fit(); requestAnimationFrame(() => { fit(); h.scrollTop = h.scrollHeight; requestAnimationFrame(() => t.style.transition = ''); });
+  h.addEventListener('scroll', () => { if (atBot()) { if (!botAt) botAt = Date.now(); } else botAt = 0; }, { passive: true });
+  const leaveOk = () => atBot() && botAt && Date.now() - botAt > 350;
+  bd.addEventListener('wheel', e => {
+    if (!up) { e.preventDefault(); if (e.deltaY < -8) set(true); return; }
+    if (e.deltaY > 8 && leaveOk()) { e.preventDefault(); set(false); }
+  }, { passive: false });
   bd.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
-  bd.addEventListener('touchmove', e => { if (y0 == null) return; const d = e.touches[0].clientY - y0; if (Math.abs(d) > 6) e.preventDefault(); if (d > 40) { set(true); y0 = null; } else if (d < -40) { set(false); y0 = null; } }, { passive: false });
+  bd.addEventListener('touchmove', e => {
+    if (y0 == null) return; const d = e.touches[0].clientY - y0;
+    if (!up) { e.preventDefault(); if (d > 40) { set(true); y0 = null; } return; }
+    if (d < -40 && leaveOk()) { e.preventDefault(); set(false); y0 = null; }
+  }, { passive: false });
   bd.addEventListener('touchend', () => { y0 = null; });
   nb.onclick = e => { e.stopPropagation(); set(false); };
 }
