@@ -718,6 +718,7 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .chatwrap.chat>.bd{margin-top:calc(-1 * var(--hh));padding-top:var(--hh)}
 .chatwrap.chat>.sb,.chatwrap.chat>.hd{pointer-events:none}.chatwrap.chat>.hd>*{pointer-events:auto}
 .chatwrap.chat>.sb{position:relative}
-.bd.c1p{padding-top:0}
+.chatwrap.chat>.bd.c1p{padding-top:0;padding-bottom:0}
 .c1hs{padding-top:calc(var(--hh) + 12px)}
-.c1m{padding-top:var(--hh)}
+.c1m{padding-top:var(--hh);position:relative}
+.c1m>.c1hint{position:absolute;left:0;right:0;top:calc(var(--hh) + 2px);margin:0;text-align:center;align-self:auto}
