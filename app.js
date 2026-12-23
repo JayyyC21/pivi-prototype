@@ -854,6 +854,23 @@ function idleLevel(lv) {
 scrEl.addEventListener('pointerdown', e => { if (!S.idle || e.target.closest('.pask')) return; if (e.target.closest('[data-act],[data-key],input')) idleStop(false); else idleArm(); }, true);
 let lastY = 0, lastDir = 0;
 scrEl.addEventListener('scroll', e => { const n = S.idle; if (!n) return; const y = e.target.scrollTop || 0, d = Math.sign(y - lastY); if (d && lastDir && d !== lastDir) hesitate(); if (d) lastDir = d; lastY = y; if (n.lv < 2) idleArm(); }, true);
+/* 23/12 22h30 (anh): vuốt từ mép trái = Back trong app (như nút back), không thoát ra Tổng quan.
+   Giữ một mục lịch sử "chặn" sau màn hiện tại: back của trình duyệt/hệ thống (vuốt iOS Safari, nút back Android) → popstate → back trong app. */
+function appBack() {
+  if ($('#mSheet') && !$('#mSheet').hidden) { $('#mSheet').hidden = true; return; }
+  const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host) return;
+  if (S.drawer) { const c = host.querySelector('[data-act=closedrawer]'); if (c) return c.click(); }
+  const b = host.querySelector('[data-act=BACK],[data-act=HOMEBACK]'); if (b) b.click();
+}
+function pvGuard() { if (!(history.state && history.state.pvg)) history.pushState({ pvg: 1 }, '', location.href); }
+addEventListener('popstate', e => { if (!S.flow || (e.state && e.state.pvg)) return; appBack(); pvGuard(); });
+{ const _sf = startFlow; startFlow = function (...a) { const r = _sf.apply(this, a); setTimeout(pvGuard, 0); return r; }; }
+/* App ngoài màn hình chính (standalone) không có vuốt back của trình duyệt → tự bắt vuốt từ mép trái */
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+  let sx = null, sy = 0;
+  addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX < 24 && S.flow ? t.clientX : null; sy = t.clientY; }, { passive: true });
+  addEventListener('touchend', e => { if (sx === null) return; const t = e.changedTouches[0]; if (t.clientX - sx > 70 && Math.abs(t.clientY - sy) < 80) appBack(); sx = null; }, { passive: true });
+}
 window.PV = { go: id => render(id, false), S, ids: () => Object.keys(SC) };
 fromHash(); fit();
 }
@@ -866,3 +883,4 @@ fromHash(); fit();
 (() => { const scr = document.getElementById('screen'); if (!scr) return; let q = 0;
   const upd = () => { q = 0; scr.querySelectorAll('.chatwrap.chat').forEach(w => { const ft = w.querySelector(':scope>.ft'); if (ft) w.style.setProperty('--fth', ft.offsetHeight + 'px'); }); };
   new MutationObserver(() => { if (!q) q = requestAnimationFrame(upd); }).observe(scr, { childList: true, subtree: true }); upd(); })();
+
