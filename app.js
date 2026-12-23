@@ -355,7 +355,9 @@ function swap(html, how) {
   /* 23/12 23h20 (comment anh): cặp màn cùng chỗ (W5→W6, T1-5b→5c…) đổi 'none' cũng phải giữ lịch sử chat đã mang theo */
   let keepTop = null;
   if (!carried && how === 'none' && old) { const oh = old.querySelector('.bd > .hist'), ob = old.querySelector('.bd'), nb = nw.querySelector('.bd');
-    if (oh && nb && !nb.querySelector(':scope > .hist')) { nb.insertBefore(oh.cloneNode(true), nb.firstChild); keepTop = ob.scrollTop; } }
+    if (oh && nb && !nb.querySelector(':scope > .hist')) { const hc = oh.cloneNode(true); nb.insertBefore(hc, nb.firstChild); keepTop = 1e6;
+      const tail = [...hc.querySelectorAll('.bk,.bp')].slice(-4).map(x => x.textContent.trim()), nm = nb.querySelector(':scope > .msgs');
+      if (nm) for (const b of [...nm.children]) { if (b.matches('.bk,.bp') && tail.includes(b.textContent.trim())) b.remove(); else break; } } }
   scrEl.appendChild(nw);
   prep(nw, how !== 'none');
   if (keepTop !== null) nw.querySelector('.bd').scrollTop = keepTop;
@@ -441,7 +443,7 @@ const busy = (ms, msg, sel = '[data-act],[data-key],.n123,.knob') => { const u =
 const isBusy = () => performance.now() < S.busyUntil;
 function busyToast() { if (!scrEl.querySelector(':scope > .scr:not(.leaving) .toast.bz')) { toast(S.busyMsg, null, 'neutral'); scrEl.querySelector(':scope > .scr:not(.leaving) .toast')?.classList.add('bz'); } }
 function autoplay(id, prev) {
-  if (['T1-5', 'T1-5c', 'T2-3', 'W6', 'T3-1f'].includes(id)) busy(1e7, 'Face ID đang quét, anh chờ chút nhé.');
+  if (['T1-5', 'T1-5c', 'T2-3', 'W6', 'T3-1f'].includes(id)) busy(1e7, id === 'T1-5c' ? 'Pivi đang mở sổ, anh chờ chút nhé.' : 'Face ID đang quét, anh chờ chút nhé.');
   const nx = { 'T1-5': 'T1-5b', W6: 'W7', 'T2-3': S.ok ? 'T2-4' : 'T2-err' }[id];
   if (nx) { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => go(nx), 1800); }
   if (id === 'T3-gap' || id === 'T3-gap2') { busy(2800, 'Một lúc sau…'); later(() => S.scr === id && go(id === 'T3-gap' ? 'T3-4' : 'T3-2a'), 2800); }
@@ -482,6 +484,7 @@ function reply(id, opt = {}) {
   S.rep = null;
   const dk = scrEl.querySelector(':scope > .scr:not(.leaving) .bd.dk'); if (dk && S.how !== 'chat') dk.scrollTop = 1e5;
   if (reduce || ['T1-5', 'W6', 'T2-3', 'C1', 'C3'].includes(id)) return;
+  if (opt.prev && SAME.some(p => p.includes(opt.prev) && p.includes(id))) return; /* màn đổi tại chỗ: không gõ lại tin nhắn, giữ nguyên khối xác nhận */
   const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host) return;
   if (id === 'T1-2' || id === 'T1-2b') { setStop(host, true);
     if (id === 'T1-2' && opt.prev !== 'T1-2b') { const st = host.querySelector('.status'); if (st) { st.style.display = 'none'; later(() => S.scr === id && st.insertAdjacentHTML('beforebegin', thk()), 300); later(() => { if (S.scr !== id) return; host.querySelector('.thk')?.remove(); st.style.display = ''; st.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.9,.25,1)' }); }, 1500); } }
