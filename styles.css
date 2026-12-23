@@ -722,3 +722,10 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .c1hs{padding-top:calc(var(--hh) + 12px)}
 .c1m{padding-top:var(--hh);position:relative}
 .c1m>.c1hint{position:absolute;left:0;right:0;top:calc(var(--hh) + 2px);margin:0;text-align:center;align-self:auto}
+/* Menu: Việc Pivi đang làm mở tại chỗ */
+.wkg .wkc{display:flex;transition:transform .3s var(--ease)}.wkg.open .wkc{transform:rotate(90deg)}
+.wkl{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s var(--ease)}.wkg.open .wkl{grid-template-rows:1fr}
+.wkl>div{overflow:hidden;display:grid;gap:8px;padding:0 12px}.wkg.open .wkl>div{padding:0 12px 12px}
+.wk{display:grid;gap:3px;text-align:left;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #EFE9DA inset}
+.wk small{font-size:12px;line-height:16px;color:#6B6B73}.wk b{font-size:14px;line-height:18px;font-weight:600}.wk .bar4{margin-top:4px}
+.newest.rnd{width:44px;height:44px;padding:0;border-radius:22px;display:flex;align-items:center;justify-content:center}
