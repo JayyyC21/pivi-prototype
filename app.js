@@ -774,7 +774,9 @@ function startFlow(k, i = 0) {
 function syncStep(id = S.scr) {
   const f = FLOWS[S.flow]; if (!f) return;
   const j = f.steps.findIndex(s => s.s === id || (s.s === 'T1-2' && id === 'T1-2b') || (s.s === 'C5' && id.startsWith('C5')) || (s.s === 'HS' && id === 'W1'));
-  if (j >= 0) S.i = j;
+  /* 23/12 23h55 (anh kẹt vòng lặp): đang ở bước nhánh mà chạm thông báo mở màn cũ (TB1 → T1-3) thì không lùi bước, xem xong tự sang nhánh kế */
+  const br = guided() && j >= 0 && j < S.i && /^Nhánh/.test(f.steps[S.i].t);
+  if (j >= 0 && !br) S.i = j;
   const s = f.steps[S.i]; if (!s) return;
   $('#stepList').querySelectorAll('button').forEach((b, k) => { b.classList.toggle('on', k === S.i); b.classList.toggle('done', k < S.i); });
   $('#noteTitle').textContent = s.t; $('#noteText').textContent = s.d; $('#noteHint').textContent = s.h;
