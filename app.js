@@ -31,8 +31,8 @@ const rows = r => r.map(x => `<div class="rw"><span>${x[0]}</span><b>${x[1]}</b>
 const mascot = (size, mood = 'Mặc định', blink = true) => `<span class="masc" style="width:${size}px;height:${size * 153 / 176}px"><img src="assets/pivi-body.png" alt="Pivi"><svg viewBox="0 0 176 153"><g class="${blink && mood === 'Mặc định' ? 'blink' : ''}">${EYES[mood]}</g></svg></span>`;
 const ck = (c = '#111113', s = 16) => `<span style="width:${s}px;height:${s}px;display:inline-grid;color:${c}">${ICON.ok.replace('width="18" height="18"', `width="${s}" height="${s}"`)}</span>`;
 /* màn chat: nền trường màu vàng, header, thân cuộn, chân (chip + ô nhập) */
-/* dock: khối nội dung xác nhận ghim ở đáy (trên ô nhập); đoạn chat dồn xuống sát khối này và chỉ phần chat cuộn */
-const chat = ({ top = hdr(), body = '', ft = foot(), extra = '', dock = '' }) => `<div class="scr chat"><div class="chatwrap chat">${sb()}${top}<div class="bd${dock ? ' bdk' : ''}">${body}</div>${dock ? `<div class="dock">${dock}</div>` : ''}${ft}<div class="dim" data-act="closedrawer"></div></div>${extra}${hi()}</div>`;
+/* dock: khối xác nhận. 23/12 23h anh bỏ ghim đáy: khối nằm trong nội dung chat, cuộn cùng tin nhắn */
+const chat = ({ top = hdr(), body = '', ft = foot(), extra = '', dock = '' }) => `<div class="scr chat"><div class="chatwrap chat">${sb()}${top}<div class="bd${dock ? ' bdk' : ''}">${body}${dock ? `<div class="dock">${dock}</div>` : ''}</div>${ft}<div class="dim" data-act="closedrawer"></div></div>${extra}${hi()}</div>`;
 /* 22/12 (comment anh): Face ID giống hệt iOS: ô vật liệu sáng giữa màn, không phủ tối, glyph Face ID tự vẽ, quét → khung co thành vòng tròn + dấu check, nhãn chỉ "Face ID" */
 const FIDG = '<svg class="fidg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g class="brk"><path d="M4 20V13a9 9 0 0 1 9-9h7"/><path d="M44 4h7a9 9 0 0 1 9 9v7"/><path d="M60 44v7a9 9 0 0 1-9 9h-7"/><path d="M20 60h-7a9 9 0 0 1-9-9v-7"/></g><g class="fc"><path d="M22 23v5M42 23v5"/><path d="M33 23v12h-3"/><path d="M23 44c5 4 13 4 18 0"/></g><circle class="ring" cx="32" cy="32" r="28"/><path class="chk" d="M20 33l8 8 16-18"/></svg>';
 const faceid = () => `<div class="fid-ov"><div class="fid-box"><div class="ic">${FIDG}</div><span>Face ID</span></div></div>`;
@@ -483,7 +483,7 @@ function reply(id, opt = {}) {
     return; }
   const bd = host.querySelector('.bd'), ms = bd && bd.querySelector(':scope > .msgs'); if (!ms) return;
   const x = ms.lastElementChild; if (!x || !x.matches('.bp') || x.matches('.q') || x.children.length) return;
-  const after = []; for (let n = ms.nextElementSibling; n; n = n.nextElementSibling) if (!n.matches('.grow,.hist')) after.push(n);
+  const after = []; for (let n = ms.nextElementSibling; n; n = n.nextElementSibling) if (!n.matches('.grow,.hist,.dock')) after.push(n);
   host.querySelectorAll('.dock > *').forEach(n => after.push(n));
   const chipsEl = host.querySelector('.ft .chips');
   const words = x.textContent.trim().split(/\s+/);
