@@ -921,3 +921,6 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .guide::after{border-width:1px;border-color:rgba(3,70,176,.35);animation:guideWave 2.8s cubic-bezier(.25,.6,.3,1) infinite}
 @keyframes guideSoft{0%,100%{box-shadow:0 0 0 1px rgba(3,70,176,.22),0 6px 18px rgba(3,70,176,.06)}50%{box-shadow:0 0 0 1.5px rgba(3,70,176,.5),0 8px 26px rgba(3,70,176,.2)}}
 @keyframes guideWave{0%{transform:scale(1);opacity:.45}70%,100%{transform:scale(1.08);opacity:0}}
+
+/* 23/12 23h30 (comment anh): viền highlight của chip bị cắt vì hàng chip cuộn ngang (overflow) → thêm khoảng đệm bằng padding + margin âm, bố cục giữ nguyên */
+.chips{padding:12px 16px;margin:-12px -16px 0}
