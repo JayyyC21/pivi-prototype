@@ -803,7 +803,7 @@ addEventListener('hashchange', () => { const h = location.hash.slice(1); const k
 /* Màn hình chính iOS (standalone): lấy đúng chiều cao màn hình máy */
 (() => { const sa = navigator.standalone || matchMedia('(display-mode: standalone)').matches; if (!sa) return;
   const r = document.documentElement; r.classList.add('standalone');
-  const set = () => { const h = Math.max(innerHeight, (matchMedia('(orientation: portrait)').matches ? screen.height : screen.width)); r.style.setProperty('--fullh', h + 'px'); };
+  const set = () => { const h = navigator.standalone ? Math.max(innerHeight, (matchMedia('(orientation: portrait)').matches ? screen.height : screen.width)) : innerHeight; /* Android: innerHeight đã đúng vùng hiển thị */ r.style.setProperty('--fullh', h + 'px'); };
   set(); addEventListener('resize', set); addEventListener('orientationchange', () => setTimeout(set, 300)); })();
 /* 22/12 · Pivi gợi ý khi khách lưỡng lự (Trang chủ, C1; chỉ ở chế độ Tự trải nghiệm).
    Nấc 1: đứng yên → hành động chính sáng nhẹ. Nấc 2: đứng yên lâu hơn hoặc có dấu hiệu do dự (chạm chỗ không bấm được, cuộn lên xuống)
