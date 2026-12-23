@@ -769,3 +769,10 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .bp.err{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .bp .rty{height:32px;padding:0 16px;border-radius:16px;background:#111113;color:#fff;font-size:13px;font-weight:600}
 @media (prefers-reduced-motion:reduce){.thk .typing i,.crt,.cd.skel::after{animation:none}}
+
+/* Khối xác nhận ghim đáy: chat dồn xuống sát khối, chỉ phần chat cuộn (anh chốt 23/12, áp mọi luồng) */
+.bd.bdk>:first-child{margin-top:auto}
+.bd.bdk{padding-bottom:16px}
+.dock{flex:none;padding:0 16px 12px;position:relative;z-index:3}
+.dock .cd{margin:0}
+.dock .nt{margin-top:8px}

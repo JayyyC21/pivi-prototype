@@ -31,7 +31,8 @@ const rows = r => r.map(x => `<div class="rw"><span>${x[0]}</span><b>${x[1]}</b>
 const mascot = (size, mood = 'Mặc định', blink = true) => `<span class="masc" style="width:${size}px;height:${size * 153 / 176}px"><img src="assets/pivi-body.png" alt="Pivi"><svg viewBox="0 0 176 153"><g class="${blink && mood === 'Mặc định' ? 'blink' : ''}">${EYES[mood]}</g></svg></span>`;
 const ck = (c = '#111113', s = 16) => `<span style="width:${s}px;height:${s}px;display:inline-grid;color:${c}">${ICON.ok.replace('width="18" height="18"', `width="${s}" height="${s}"`)}</span>`;
 /* màn chat: nền trường màu vàng, header, thân cuộn, chân (chip + ô nhập) */
-const chat = ({ top = hdr(), body = '', ft = foot(), extra = '' }) => `<div class="scr chat"><div class="chatwrap chat">${sb()}${top}<div class="bd">${body}</div>${ft}<div class="dim" data-act="closedrawer"></div></div>${extra}${hi()}</div>`;
+/* dock: khối nội dung xác nhận ghim ở đáy (trên ô nhập); đoạn chat dồn xuống sát khối này và chỉ phần chat cuộn */
+const chat = ({ top = hdr(), body = '', ft = foot(), extra = '', dock = '' }) => `<div class="scr chat"><div class="chatwrap chat">${sb()}${top}<div class="bd${dock ? ' bdk' : ''}">${body}</div>${dock ? `<div class="dock">${dock}</div>` : ''}${ft}<div class="dim" data-act="closedrawer"></div></div>${extra}${hi()}</div>`;
 /* 22/12 (comment anh): Face ID giống hệt iOS: ô vật liệu sáng giữa màn, không phủ tối, glyph Face ID tự vẽ, quét → khung co thành vòng tròn + dấu check, nhãn chỉ "Face ID" */
 const FIDG = '<svg class="fidg" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><g class="brk"><path d="M4 20V13a9 9 0 0 1 9-9h7"/><path d="M44 4h7a9 9 0 0 1 9 9v7"/><path d="M60 44v7a9 9 0 0 1-9 9h-7"/><path d="M20 60h-7a9 9 0 0 1-9-9v-7"/></g><g class="fc"><path d="M22 23v5M42 23v5"/><path d="M33 23v12h-3"/><path d="M23 44c5 4 13 4 18 0"/></g><circle class="ring" cx="32" cy="32" r="28"/><path class="chk" d="M20 33l8 8 16-18"/></svg>';
 const faceid = () => `<div class="fid-ov"><div class="fid-box"><div class="ic">${FIDG}</div><span>Face ID</span></div></div>`;
@@ -135,12 +136,12 @@ const saveCard = (done) => `<div class="cd a kh sv2"><h4>Tiết kiệm Cố Đ�
   <div class="dg"><span>Lãi</span><b>6,5%/năm · cuối kỳ</b></div><div class="dg"><span>Đáo hạn</span><b>Gửi tiếp gốc và lãi</b></div>
   <div class="src2"><small>Tài khoản nguồn · •••• 6688</small><div><span>Số dư khả dụng</span><b>82.450.000 ₫</b></div><em>Sau khi mở sổ còn 32.450.000 ₫</em></div>
   ${done ? `<div class="sl fid done"><span class="lab">Đang mở sổ…</span><div class="knob">${arrowR}</div></div>` : slider('Trượt để xác nhận', 'go5c')}<div class="khn">Pivi có thể nhầm, anh kiểm tra trước khi trượt.</div></div>`;
-SC['T1-5b'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Anh xem lại rồi trượt để mở sổ nhé.')}</div>${saveCard(false)}<div class="grow"></div>` });
-SC['T1-5c'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Anh xem lại rồi trượt để mở sổ nhé.')}</div>${saveCard(true)}<div class="grow"></div>` });
+SC['T1-5b'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Anh xem lại rồi trượt để mở sổ nhé.')}</div>`, dock: saveCard(false) });
+SC['T1-5c'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Anh xem lại rồi trượt để mở sổ nhé.')}</div>`, dock: saveCard(true) });
 
 const confirmCard = (title, r, fid) => `<div class="cd a"><h4>${title}</h4>${rows(r)}${slider('Trượt để xác nhận', 'fid', fid)}</div>${note('Pivi có thể nhầm, anh kiểm tra trước khi trượt.')}`;
-const confirmT1 = fid => chat({ body: `${eb('Pivi đã điền sẵn từ những gì anh vừa nói')}${t36('Anh xem lại rồi xác nhận nhé', !fid)}<div class="grow"></div>
-  ${confirmCard('Gửi góp cho con', [['Số tiền', '2.000.000 ₫ / kỳ'], ['Ngày trích', 'Ngày lương về'], ['Kỳ hạn', '12 tháng'], ['Mục tiêu', 'Học phí cho con']], fid)}`, ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid() : '' });
+const confirmT1 = fid => chat({ body: `<div class="msgs">${qK('Chọn phương án này')}${qP('Pivi đã điền sẵn từ những gì anh vừa nói. Anh xem lại rồi trượt nhé.')}</div>`,
+  dock: confirmCard('Gửi góp cho con', [['Số tiền', '2.000.000 ₫ / kỳ'], ['Ngày trích', 'Ngày lương về'], ['Kỳ hạn', '12 tháng'], ['Mục tiêu', 'Học phí cho con']], fid), extra: fid ? faceid() : '' });
 SC['T2-2'] = () => confirmT1(false);
 SC['T2-3'] = () => confirmT1(true);
 const progressCard = () => `<div class="cd p20 sh a" style="margin-top:16px"><div class="ph"><b>Sổ của con</b><span class="okb">Đang gửi</span></div>
@@ -168,10 +169,10 @@ SC['T2-err'] = () => chat({ body: `${eb('Giao dịch đang tạm dừng')}${t36(
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px"><button class="gbtn" data-act="toast" data-msg="Pivi đã gửi RM tóm tắt cuộc trò chuyện, anh không phải kể lại.">Gặp RM</button><button class="ybtn" data-act="toast" data-msg="Đổi hạn mức cần anh xác nhận bằng Face ID.">Đổi hạn mức</button></div></div>` });
 
 /* T3 */
-const t31 = fid => chat({ body: `${eb(greet(), 1)}${t36('Pivi đặt lịch trích tự động như này nhé', !fid)}
-  <div class="cd a" style="margin-top:16px"><h4>Trích tự động mỗi kỳ lương</h4><div class="sub13">2.000.000 đ / kỳ · Tài khoản lương → Sổ của con</div>
+const t31 = fid => chat({ body: `${eb(greet(), 1)}${t36('Pivi đặt lịch trích tự động như này nhé', !fid)}`, dock: `
+  <div class="cd a"><h4>Trích tự động mỗi kỳ lương</h4><div class="sub13">2.000.000 đ / kỳ · Tài khoản lương → Sổ của con</div>
   <div class="tl" style="margin-top:6px;margin-bottom:8px">${[['Kỳ 1', 'Khi lương tháng 1 về (thường ngày 5)', 1], ['Kỳ 2', 'Khi lương tháng 2 về'], ['Kỳ 12', 'Tháng 12/2027 · xong lịch']].map(x => `<div class="${x[2] ? 'on' : ''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
-  ${slider('Trượt để đặt lịch', 'fid', fid)}<div class="khn" style="margin-top:12px;font-size:12px;line-height:15px;color:#8A8A92">Mỗi lần trích, Pivi báo anh. Muốn dừng hay đổi, anh nhắn Pivi.</div></div><div class="grow"></div>`, ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid() : '' });
+  ${slider('Trượt để đặt lịch', 'fid', fid)}<div class="khn" style="margin-top:12px;font-size:12px;line-height:15px;color:#8A8A92">Mỗi lần trích, Pivi báo anh. Muốn dừng hay đổi, anh nhắn Pivi.</div></div>`, extra: fid ? faceid() : '' });
 const gap = (k, d, t) => `<div class="scr gap"><div class="gp"><small>${k}</small><b>${d}</b><p>${t}</p></div></div>`;
 SC['T3-gap'] = () => gap('Hai tuần sau', 'Thứ Ba, 5 tháng 1', 'Lương tháng 1 vừa về, ít hơn mọi tháng. Anh Minh không mở app.');
 SC['T3-gap2'] = () => gap('Cuối tháng 1', 'Anh Minh mở app', 'Thấy tiền hụt nhanh, anh hỏi Pivi xem mình tiêu vào đâu.');
@@ -211,11 +212,15 @@ const rrows = list => list.map(r => `<button class="rr" data-act="${r.to ? 'go' 
 const rpick = (k = 'f') => `<div class="cd rc a rq"><div class="rqt" role="tablist">${RQT.map(([id, l]) => `<button role="tab" class="${id === k ? 'on' : ''}" data-act="rtab" data-k="${id}">${l}</button>`).join('')}</div><div class="rql">${rrows(RQ[k])}</div></div>`;
 SC.TR = () => chat({ top: hdr('BACK', false, false), body: `${eb('Pivi mắc hỏi?')}${t36('Anh muốn chuyển tiền tới đâu?')}
   ${rpick()}<div class="grow"></div>`, ft: foot('Chuyển tới người khác?') });
-SC.W4b = () => chat({ top: hdrPivi(), body: `<div class="msgs">${seqB('k', 'Chuyển cho mẹ 2 triệu')}${seqB('p', 'Anh có 2 người nhận tên "Mẹ". Anh muốn chuyển cho ai?', 1)}</div>
+SC.W4b = () => chat({ top: hdr('BACK', false, false), body: `<div class="msgs">${seqB('k', 'Chuyển cho mẹ 2 triệu')}${seqB('p', 'Anh có 2 người nhận tên "Mẹ". Anh muốn chuyển cho ai?', 1)}</div>
   ${rcpt('Có 2 người nhận tên Mẹ', [{ n: 'Mẹ · Nguyễn Thị Hoa', b: 'vcb', s: '1204 2222 1234', to: 'W5' }, { n: 'Mẹ · Trần Thị Mai', b: 'agribank', s: '1204 2222 5678', msg: 'Trong bản demo, anh chọn Nguyễn Thị Hoa để đi tiếp.' }], 'q tight')}
   <div class="q" style="font-size:12px;line-height:15.6px;color:#6B6B72;margin:10px 0 0 4px">Pivi chưa chuyển tiền cho tới khi anh chọn và xác nhận.</div><div class="grow"></div>`, ft: foot('Chuyển tới người khác?') });
-const confirmW = fid => chat({ top: hdr('BACK', false, false), body: `${eb('Anh nói: Chuyển cho mẹ 2 triệu')}${t36('Anh xem lại rồi xác nhận nhé', !fid)}<div class="grow"></div>
-  ${confirmCard('Chuyển tiền cho Mẹ', [['Người nhận', 'Nguyễn Thị Hoa'], ['Tài khoản', 'Vietcombank ··· 1234'], ['Số tiền', '2.000.000 ₫'], ['Phí', '0 ₫']], fid)}`, ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid('Đăng nhập và xác nhận') : '' });
+/* Luồng chuyển tiền liền mạch trong một đoạn chat: chọn người nhận → Pivi trả lời bằng bong bóng + thẻ xác nhận (slider trong thẻ), như T1-5b */
+const trCard = fid => `<div class="cd a kh sv2"><h4>Chuyển tiền cho Mẹ</h4><div class="svn">2.000.000 ₫</div><i class="ke"></i>
+  <div class="dg"><span>Người nhận</span><b>Nguyễn Thị Hoa</b></div><div class="dg"><span>Tài khoản</span><b>Vietcombank ··· 1234</b></div><div class="dg"><span>Phí</span><b>0 ₫</b></div>
+  <div class="src2"><small>Tài khoản nguồn · •••• 6688</small><div><span>Số dư khả dụng</span><b>82.450.000 ₫</b></div><em>Sau khi chuyển còn 80.450.000 ₫</em></div>
+  ${slider('Trượt để xác nhận', 'fid', fid)}<div class="khn">Pivi có thể nhầm, anh kiểm tra trước khi trượt.</div></div>`;
+const confirmW = fid => chat({ top: hdr('BACK', false, false), body: `<div class="msgs">${qK('Mẹ · Nguyễn Thị Hoa')}${qP('Pivi soạn sẵn rồi, anh xem lại rồi trượt để chuyển nhé.')}</div>`, dock: trCard(fid), extra: fid ? faceid('Đăng nhập và xác nhận') : '' });
 SC.W5 = () => confirmW(false);
 SC.W6 = () => confirmW(true);
 const RB = [[287, 95, '#0345B0', 10, 10, 40], [113, 113, '#FFC70A', 4, 7, -60], [97, 35, '#0345B0', 10, 6, 80], [209, 13, '#FFE080', 14, 10, -30], [308, 56, '#FFC70A', 7, 7, 120]];
@@ -318,6 +323,8 @@ function carryChat(old, nw) {
   const h = document.createElement('div'); h.className = 'hist'; h.inert = true;
   keep.forEach(c => { const k = c.classList.contains('hist') ? [...c.children] : [c]; k.forEach(x => h.appendChild(x.cloneNode(true))); });
   h.querySelectorAll('.a').forEach(x => x.classList.remove('a'));
+  h.querySelectorAll('.q').forEach(x => { x.classList.remove('q'); x.removeAttribute('data-type'); x.style.opacity = ''; x.style.display = ''; });
+  h.querySelectorAll('.thk,.stp,.crt').forEach(x => x.remove()); h.querySelectorAll('[style*="display: none"]').forEach(x => x.style.display = '');
   h.querySelectorAll('.slider,.sl,.chips').forEach(x => x.remove());
   const tail = [...h.querySelectorAll('.bk,.bp')].slice(-4).map(x => x.textContent.trim());
   const nm = nb.querySelector(':scope > .msgs');
@@ -454,7 +461,8 @@ function streamText(x, words, from, done) {
 }
 function reply(id, opt = {}) {
   S.rep = null;
-  if (reduce || ['T1-5', 'C1', 'C3'].includes(id)) return;
+  const dk = scrEl.querySelector(':scope > .scr:not(.leaving) .bd.dk'); if (dk && S.how !== 'chat') dk.scrollTop = 1e5;
+  if (reduce || ['T1-5', 'W6', 'T2-3', 'C1', 'C3'].includes(id)) return;
   const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host) return;
   if (id === 'T1-2' || id === 'T1-2b') { setStop(host, true);
     if (id === 'T1-2' && opt.prev !== 'T1-2b') { const st = host.querySelector('.status'); if (st) { st.style.display = 'none'; later(() => S.scr === id && st.insertAdjacentHTML('beforebegin', thk()), 300); later(() => { if (S.scr !== id) return; host.querySelector('.thk')?.remove(); st.style.display = ''; st.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.9,.25,1)' }); }, 1500); } }
@@ -462,6 +470,7 @@ function reply(id, opt = {}) {
   const bd = host.querySelector('.bd'), ms = bd && bd.querySelector(':scope > .msgs'); if (!ms) return;
   const x = ms.lastElementChild; if (!x || !x.matches('.bp') || x.matches('.q') || x.children.length) return;
   const after = []; for (let n = ms.nextElementSibling; n; n = n.nextElementSibling) if (!n.matches('.grow,.hist')) after.push(n);
+  host.querySelectorAll('.dock > *').forEach(n => after.push(n));
   const chipsEl = host.querySelector('.ft .chips');
   const words = x.textContent.trim().split(/\s+/);
   const R = S.rep = { id, x, words, after, chipsEl, k: 0, stopped: false, t0: performance.now() };
