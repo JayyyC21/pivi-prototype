@@ -51,7 +51,7 @@ SC.HS = () => `<div class="scr wall">${sb(1)}${widget()}<div class="wgl">PVConne
 SC.W1 = SC.HS;
 
 const lock = (time, title, text, btns, day = 'Thứ Hai, 25 tháng 11') => `<div class="scr wall">${sb(1)}<div class="lock"><p>${day}</p><h2>${time}</h2></div>
-  <div class="ntf"><div class="h"><img src="assets/logo.png" alt="">PVConnect · ${title}<span>bây giờ</span></div><p>${text}</p><div class="act">${btns.map(b => `<button class="${b[4] ? 'y' : ''}" data-act="${b[1]}" ${b[2] ? `data-to="${b[2]}"` : ''} ${b[3] ? `data-msg="${b[3]}"` : ''}>${b[0]}</button>`).join('')}</div></div>${hi()}</div>`;
+  <div class="ntf col" data-act="ntfopen" ${btns.length === 1 && btns[0][2] ? `data-to="${btns[0][2]}"` : ''}><div class="h"><img src="assets/logo.png" alt="">PVConnect · ${title}<span>bây giờ</span></div><p>${text}</p><div class="act">${btns.map(b => `<button class="${b[4] ? 'y' : ''}" data-act="${b[1]}" ${b[2] ? `data-to="${b[2]}"` : ''} ${b[3] ? `data-msg="${b[3]}"` : ''}>${b[0]}</button>`).join('')}</div></div>${hi()}</div>`;
 SC.TB1 = () => lock('09:12', 'Pivi đã xong', 'Pivi đã so sánh xong các cách gửi tiết kiệm cho con. Anh xem rồi chọn nhé.', [['Xem kết quả', 'go', 'T1-3', '', 1]]);
 SC.TB2 = () => lock('09:15', 'Cần anh duyệt', 'Mở sổ Cố Định 24 tháng cho con, 50.000.000 ₫. Anh duyệt là Pivi mở ngay.', [['Để sau', 'toast', '', 'Pivi giữ nguyên thông tin đã điền và nhắc lại sau.'], ['Xem và duyệt', 'go', 'T1-5', '', 1]]);
 SC['T3-4'] = () => lock('09:05', 'Pivi báo trước', 'Lương tháng 1 về ít hơn mọi tháng 4 triệu. Trích đủ 2 triệu thì cuối tháng có thể thiếu tiền cho các khoản chi cố định. Pivi tạm giữ lại, chờ anh chọn.', [['Vẫn trích 2 triệu', 'toastgo', 'T3-gap2', 'Pivi đã trích 2.000.000 đ vào sổ của con. Ghi vào "Pivi đã làm".'], ['Kỳ này trích 1 triệu', 'toastgo', 'T3-gap2', 'Pivi đã trích 1.000.000 đ vào sổ của con. Kỳ sau trích lại 2 triệu như lịch.', 1]], 'Thứ Ba, 5 tháng 1');
@@ -681,6 +681,8 @@ scrEl.addEventListener('click', e => {
     case 'contrep': return contReply();
     case 'dln': el.classList.toggle('open'); return;
     case 'rtab': { const c = el.closest('.rq'); c.querySelectorAll('.rqt button').forEach(b => b.classList.toggle('on', b === el)); const l = c.querySelector('.rql'); l.innerHTML = rrows(RQ[el.dataset.k]); l.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }); return buzz(4); }
+    case 'ntfopen': /* 23/12 23h50 (anh): thông báo là push gọn, khách tự chạm mới mở. Một hành động → vào thẳng; nhiều lựa chọn → mở rộng ra nút */
+      if (to) return go(to); el.classList.remove('col'); el.removeAttribute('data-act'); buzz(6); return later(guide, 120);
     case 'toastgo': return toast(el.dataset.msg, () => S.flow === 't3' ? go(to) : S.flow === 'free' && go(to === 'T3-gap2' ? 'C1' : to));
     case 'chipmsg': return chipMsg(el);
     case 'bal': { const b = el.querySelector('.bv'), show = b.textContent.startsWith('•'); b.textContent = show ? '128.450.000 ₫' : '••••••'; const i = el.querySelector('.eye'); if (i) i.innerHTML = show ? EYE_ON : EYE_OFF; buzz(4); return; }
@@ -697,6 +699,7 @@ const guided = () => S.flow && S.flow !== 'free';
 function guideTarget() {
   const f = FLOWS[S.flow], cur = S.scr, nx = f.steps[S.i + 1]?.s;
   const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host || !nx || AUTO.has(cur)) return null;
+  const nc = host.querySelector('.ntf.col'); if (nc) return nc;
   if (SLIDE[cur]) return host.querySelector('.sl');
   if (cur === 'WA') return host.querySelector(nx === 'WB' ? '[data-act=mic]' : S.waDone ? '[data-act=send]' : '.kb');
   if (cur === 'C1' && nx === 'C3') return host.querySelector('[data-act=menu]');

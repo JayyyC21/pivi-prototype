@@ -928,3 +928,9 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 /* 23/12 23h45 (comment anh): hội thoại neo đáy, tin mới đẩy từ dưới lên (không rơi từ trên xuống) */
 .chatwrap.chat>.bd:not(.c1p):has(>.msgs)>:first-child{margin-top:auto}
 .chatwrap.chat>.bd:not(.c1p):has(>.msgs)>.grow{flex:0 0 0}
+
+/* 23/12 23h50: thông báo đẩy dạng gọn, chạm để mở */
+.ntf.col{cursor:pointer}
+.ntf.col .act{display:none}
+.ntf.col p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ntf .act{animation:fadein .3s ease both}
