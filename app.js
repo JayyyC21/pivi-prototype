@@ -225,7 +225,7 @@ SC.W7 = () => chat({ top: hdr('BACK', false, true), body: success({ l1: 'Chuyể
 
 /* Điều hướng */
 /* Việc Pivi đang làm: mở ngay trong menu, chạm một việc để làm tiếp đúng chỗ đang dở (giống thẻ việc dở B1) */
-const WORKS = [['Mở sổ Cố Định 24 tháng · 3/4', 'Chờ anh xác nhận', 3, 'B2'], ['Nhắc hoá đơn điện · 2/4', 'Pivi đang soạn, báo anh trước 20/12', 2, 'C5c']];
+const WORKS = [['Mở sổ Cố Định 24 tháng · 3/4', 'Chờ anh xác nhận', 3, 'T1-5b'], ['Nhắc hoá đơn điện · 2/4', 'Pivi đang soạn, báo anh trước 20/12', 2, 'C5c']];
 const DRAWER = () => `<div class="drw">
   <button class="pvc" data-act="go" data-to="C5">${mascot(56)}<span class="tx"><b>Pivi</b><small><i></i>1 việc cần duyệt</small></span>${chev(16, '#111113')}</button>
   <div class="srch gls2">${IL('search', 18, '#6B6B73')}Tìm hội thoại</div>
