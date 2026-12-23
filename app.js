@@ -134,9 +134,9 @@ SC['T1-5'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ
 /* Tài khoản nguồn nằm TRONG khối xác nhận: chọn sẵn, bấm Đổi để chọn tài khoản khác (anh chốt 23/12, thay viên số dư trên header) */
 const ACCS = [['Thanh toán', '•••• 6688', 82450000], ['Tài khoản lương', '•••• 2468', 31200000]];
 const vnd = n => n.toLocaleString('vi-VN').replace(/,/g, '.') + ' ₫';
-const accRow = (i, amt, verb) => { const a = ACCS[i]; return `<div class="an"><b>${a[0]}</b><span>${a[1]}</span></div><div class="ab"><span>Số dư khả dụng</span><b>${vnd(a[2])}</b></div>${amt ? (a[2] < amt ? `<em class="bad">Không đủ số dư, anh chọn tài khoản khác nhé</em>` : `<em>Sau khi ${verb} còn ${vnd(a[2] - amt)}</em>`) : ''}`; };
+const accRow = (i, amt, verb) => { const a = ACCS[i]; return `<div class="an"><b>${a[0]}</b><span>${a[1]}</span></div><button class="ab" data-act="accbal" data-v="${vnd(a[2])}"><span>Số dư</span><b>••••••</b><i class="eye">${EYE_OFF}</i></button>${amt && a[2] < amt ? `<em class="bad">Không đủ số dư, anh chọn tài khoản khác nhé</em>` : ''}`; };
 const acc = ({ label = 'Tài khoản nguồn', amt = 0, verb = '', sel = 0 } = {}) => `<div class="src2 acc" data-amt="${amt}" data-verb="${verb}"><div class="ah"><small>${label}</small><button data-act="accchg">Đổi</button></div><div class="av">${accRow(sel, amt, verb)}</div>
-  <div class="al">${ACCS.map((a, i) => `<button data-act="accpick" data-i="${i}" class="${i === sel ? 'on' : ''}"><i></i><span><b>${a[0]} · ${a[1]}</b><small>Số dư ${vnd(a[2])}</small></span></button>`).join('')}</div></div>`;
+  <div class="al">${ACCS.map((a, i) => `<button data-act="accpick" data-i="${i}" class="${i === sel ? 'on' : ''}"><i></i><span><b>${a[0]} · ${a[1]}</b><small>${a[0] === 'Thanh toán' ? 'Tài khoản mặc định' : 'Nhận lương hằng tháng'}</small></span></button>`).join('')}</div></div>`;
 /* Thẻ xác nhận mở sổ theo Figma the/xac-nhan */
 const saveCard = (done) => `<div class="cd a kh sv2"><h4>Tiết kiệm Cố Định · 24 tháng</h4><div class="svn">50.000.000 ₫</div><i class="ke"></i>
   <div class="dg"><span>Lãi</span><b>6,5%/năm · cuối kỳ</b></div><div class="dg"><span>Đáo hạn</span><b>Gửi tiếp gốc và lãi</b></div>
@@ -653,6 +653,7 @@ scrEl.addEventListener('click', e => {
     case 'drawerwork': el.closest('.wkg').classList.toggle('open'); buzz(4); return;
     case 'wkgo': closeDrawer(); return later(() => go(to), 380);
     case 'toast': return toast(el.dataset.msg);
+    case 'accbal': { const b = el.querySelector('b'), show = b.textContent.startsWith('•'); b.textContent = show ? el.dataset.v : '••••••'; el.querySelector('.eye').innerHTML = show ? EYE_ON : EYE_OFF; buzz(4); return; }
     case 'accchg': { const b = el.closest('.acc'); b.classList.toggle('open'); el.textContent = b.classList.contains('open') ? 'Xong' : 'Đổi'; return; }
     case 'accpick': { const b = el.closest('.acc'), i = +el.dataset.i; b.querySelectorAll('.al button').forEach(x => x.classList.toggle('on', x === el)); b.querySelector('.av').innerHTML = accRow(i, +b.dataset.amt, b.dataset.verb); b.classList.remove('open'); b.querySelector('[data-act=accchg]').textContent = 'Đổi'; buzz(6); return; }
     case 'stoprep': e.stopPropagation(); return stopReply();

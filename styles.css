@@ -790,3 +790,10 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .acc .al b{display:block;font-size:14px;line-height:18px}.acc .al small{font-size:12px;color:#6B6B72}
 .acc .av{display:grid;gap:4px}
 .acc em.bad{color:#C2410C}
+
+/* Khối tài khoản: glass theo concept, số dư ẩn mặc định (bấm mắt để hiện) */
+.src2.acc{background:rgba(255,255,255,.45);box-shadow:var(--gls),0 0 4px rgba(115,115,115,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.acc .ab{display:flex;align-items:center;gap:6px;justify-content:flex-start;width:100%;text-align:left}
+.acc .ab span{flex:1}.acc .ab b{font-size:14px;letter-spacing:.5px}
+.acc .ab .eye{width:18px;height:18px;display:grid;color:#6B6B72}.acc .ab .eye svg{width:18px;height:18px}
+.acc .al button{background:rgba(255,255,255,.55);box-shadow:var(--gls)}
