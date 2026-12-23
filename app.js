@@ -861,3 +861,8 @@ fromHash(); fit();
 /* widget theo đúng cỡ widget vừa của iOS (376×176 trên màn 440pt), co theo bề ngang màn */
 (function(){const f=()=>{const el=document.getElementById('screen');if(el&&el.clientWidth)document.documentElement.style.setProperty('--wz',(el.clientWidth/440).toFixed(4));};f();addEventListener('resize',f);addEventListener('load',f);const el=document.getElementById('screen');if(el&&window.ResizeObserver)new ResizeObserver(f).observe(el);})();
 
+
+/* Chiều cao footer chat → --fth để nội dung cuộn xuống dưới lớp blur của ô nhập */
+(() => { const scr = document.getElementById('screen'); if (!scr) return; let q = 0;
+  const upd = () => { q = 0; scr.querySelectorAll('.chatwrap.chat').forEach(w => { const ft = w.querySelector(':scope>.ft'); if (ft) w.style.setProperty('--fth', ft.offsetHeight + 'px'); }); };
+  new MutationObserver(() => { if (!q) q = requestAnimationFrame(upd); }).observe(scr, { childList: true, subtree: true }); upd(); })();
