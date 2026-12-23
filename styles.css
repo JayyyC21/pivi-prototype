@@ -699,13 +699,14 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .rr small.rh{color:#6B6B73}
 .sub13{font-size:13px;line-height:16px;color:#6B6B73;margin-top:4px}
 
-/* C1: lịch sử phía trên big title */
-.c1h{display:flex;flex-direction:column;gap:10px;padding:16px 0 8px}
+/* C1: hai trang hội thoại đầy đủ / mặc định, trượt hẳn khi cuộn */
+.bd.c1p{overflow:hidden;touch-action:none;padding-bottom:0}
+.c1t{display:flex;flex-direction:column;flex-shrink:0;transition:transform .6s var(--ease)}
+.c1h{height:var(--ph,600px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:0 0 72px;overflow:hidden;flex-shrink:0;box-sizing:border-box}
 .c1h .bk,.c1h .bp{animation:none!important;opacity:1!important;transform:none!important}
 .c1h .dtl{margin-top:6px}
-.c1m{display:flex;flex-direction:column;flex-shrink:0}
+.c1m{height:var(--ph,600px);display:flex;flex-direction:column;flex-shrink:0;padding-bottom:12px;box-sizing:border-box}
 .c1hint{align-self:center;font-size:12px;line-height:16px;color:#8E8E93;margin:2px 0 6px;animation:c1bob 2.4s ease-in-out infinite}
 @keyframes c1bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-.newest.c1n{position:absolute;left:50%;bottom:calc(var(--sbot,34px) + 76px);transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s var(--ease);z-index:20;margin:0}
-.newest.c1n.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-.c1m .c1hint{transition:opacity .3s}.c1m.up .c1hint{opacity:0}
+.c1n{position:absolute;left:50%;bottom:calc(var(--sbot,34px) + 76px);width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px rgba(255,255,255,.9) inset,0 4px 12px rgba(0,0,0,.08);transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .3s .25s,transform .3s .25s var(--ease);z-index:20}
+.c1n.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}

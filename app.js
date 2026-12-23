@@ -97,8 +97,8 @@ SC.WB = () => `<div class="scr chat"><div class="chatwrap chat">${sb()}${hdr()}<
 
 /* C1 · vào từ lối chung */
 const SUG = [['send', 'Gửi góp 2 triệu cho quỹ học', 'Lương tháng 12 đã về', 'C5b'], ['paper', 'Hoá đơn điện tháng 12', '1.240.000 đ · hạn 20/12', 'C5c'], ['chart', 'Chi tiêu tuần này', 'Ăn uống tăng 18% so với tuần trước', 'T3-2']];
-SC.C1 = () => chat({ top: hdr('BACK', true), extra: `<button class="newest c1n" data-act="c1new">Mới nhất ↓</button>`, body: `${C1H()}<div class="c1m"><div class="c1hint">↑ Hội thoại trước</div>${eb(greet(), 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div>
-  <div class="lbl a">Pivi gợi ý từ bản tin sáng</div>${SUG.map(x => `<button class="sg a" data-act="go" data-to="${x[3]}"><span class="ic32">${IL(x[0], 20)}</span><span class="tx"><b>${x[1]}</b><small>${x[2]}</small></span>${chev(16)}</button>`).join('')}</div>` });
+SC.C1 = () => chat({ top: hdr('BACK', true), extra: `<button class="c1n" data-act="c1new" aria-label="Về tin mới nhất"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>`, body: `<div class="c1t">${C1H()}<div class="c1m"><div class="c1hint">↑ Hội thoại trước</div>${eb(greet(), 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div>
+  <div class="lbl a">Pivi gợi ý từ bản tin sáng</div>${SUG.map(x => `<button class="sg a" data-act="go" data-to="${x[3]}"><span class="ic32">${IL(x[0], 20)}</span><span class="tx"><b>${x[1]}</b><small>${x[2]}</small></span>${chev(16)}</button>`).join('')}</div></div>` });
 SC.C3 = SC.C1;
 /* Lịch sử hội thoại nằm phía trên big title: cuộn lên để xem, nút "Mới nhất" đưa về big title */
 const C1H = () => `<div class="c1h"><div class="dtl">Hôm qua 20:05</div>${qK('Chuyển cho mẹ 2 triệu')}${qP('Đã chuyển 2.000.000 ₫ cho Mẹ (Nguyễn Thị Hoa).')}<div class="dtl">Hôm nay 14:20</div>${qK('Gửi tiết kiệm cho con thế nào cho lợi?')}${qP('Mục tiêu dài thì Cố Định lợi hơn. Pivi gợi ý kỳ hạn 24 tháng.')}${qK('Mở sổ 50 triệu')}${qP('Đã mở sổ Cố Định 24 tháng cho con, 50.000.000 ₫.')}</div>`;
@@ -416,12 +416,20 @@ function sendQ() {
 }
 
 function c1Bind(root) {
-  const bd = root.querySelector('.bd'), h = root.querySelector('.c1h'), m = root.querySelector('.c1m'), nb = root.querySelector('.c1n');
-  if (!h || !bd) return;
-  const fit = () => { m.style.minHeight = bd.clientHeight + 'px'; bd.scrollTop = h.offsetHeight; };
-  fit(); requestAnimationFrame(fit);
-  bd.addEventListener('scroll', () => { const up = bd.scrollTop < h.offsetHeight - 60; nb.classList.toggle('on', up); m.classList.toggle('up', up); }, { passive: true });
-  nb.onclick = e => { e.stopPropagation(); bd.scrollTo({ top: h.offsetHeight, behavior: 'smooth' }); };
+  /* Hai trang cố định: hội thoại đầy đủ (trên) và màn mặc định (dưới). Cuộn lên là trượt hẳn lên, không cuộn tự do. */
+  const bd = root.querySelector('.bd'), t = root.querySelector('.c1t'), nb = root.querySelector('.c1n');
+  if (!t || !bd) return;
+  bd.classList.add('c1p');
+  let up = false, lock = 0, y0 = null;
+  const H = () => bd.clientHeight;
+  const fit = () => { t.style.setProperty('--ph', H() + 'px'); t.style.transform = `translateY(${up ? 0 : -H()}px)`; };
+  const set = v => { if (v === up || Date.now() < lock) return; up = v; lock = Date.now() + 650; t.classList.add('mv'); fit(); nb.classList.toggle('on', up); };
+  t.style.transition = 'none'; fit(); requestAnimationFrame(() => { fit(); requestAnimationFrame(() => t.style.transition = ''); });
+  bd.addEventListener('wheel', e => { e.preventDefault(); if (Math.abs(e.deltaY) < 8) return; set(e.deltaY < 0); }, { passive: false });
+  bd.addEventListener('touchstart', e => { y0 = e.touches[0].clientY; }, { passive: true });
+  bd.addEventListener('touchmove', e => { if (y0 == null) return; const d = e.touches[0].clientY - y0; if (Math.abs(d) > 6) e.preventDefault(); if (d > 40) { set(true); y0 = null; } else if (d < -40) { set(false); y0 = null; } }, { passive: false });
+  bd.addEventListener('touchend', () => { y0 = null; });
+  nb.onclick = e => { e.stopPropagation(); set(false); };
 }
 function bindScreen(root) {
   root.querySelectorAll('.sl[data-slide]').forEach(sl => {
