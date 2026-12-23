@@ -834,3 +834,4 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .acc .ar span{color:#6B6B72}.acc .ar b{font-weight:600;font-size:15px}
 .acc .achg{margin-top:4px}
 .acc .av{align-items:stretch}.acc .ar,.acc .achg{align-self:stretch;width:100%}
+.acc .achg{gap:6px}.acc .achg svg{flex:none}
