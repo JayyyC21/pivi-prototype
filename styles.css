@@ -835,3 +835,12 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .acc .achg{margin-top:4px}
 .acc .av{align-items:stretch}.acc .ar,.acc .achg{align-self:stretch;width:100%}
 .acc .achg{gap:6px}.acc .achg svg{flex:none}
+
+/* 23/12: bỏ nút Đổi riêng; icon hoán đổi cạnh số tài khoản, cả khối bấm được. Không dùng divider, phân cấp bằng khoảng cách */
+.acc .av{padding:14px 16px;row-gap:10px;gap:10px}
+.acc .ar{padding:0}.acc .ar+.ar{border-top:0}
+.acc .ar b{display:flex;align-items:center;gap:8px}
+.acc .ar+.ar b{padding-right:36px}
+.acc .asw{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.75);box-shadow:var(--gls),0 0 0 1px #FFE7A3 inset;font-style:normal}
+.acc .asw svg{width:14px;height:14px}
+.acc .ar b{white-space:nowrap}.acc .ar>span{white-space:nowrap}

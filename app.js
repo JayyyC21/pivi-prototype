@@ -135,9 +135,9 @@ SC['T1-5'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ
 const SWAPI = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7h12.5M12.5 3.5 16 7l-3.5 3.5M16.5 13H4M7.5 9.5 4 13l3.5 3.5"/></svg>';
 const ACCS = [['Thanh toán', '1204 2222 6688', 82450000], ['Tài khoản lương', '1204 2222 2468', 31200000]];
 const vnd = n => n.toLocaleString('vi-VN').replace(/,/g, '.') + ' ₫';
-const accRow = (i, amt) => { const a = ACCS[i]; return `<span class="ar"><span>${a[0] === 'Thanh toán' ? 'Tài khoản thanh toán' : a[0]}</span><b>${a[1]}</b></span><span class="ar"><span>Số dư</span><b>${vnd(a[2])}</b></span>${amt && a[2] < amt ? `<em class="bad">Không đủ số dư, anh chọn tài khoản khác nhé</em>` : ''}`; };
+const accRow = (i, amt) => { const a = ACCS[i]; return `<span class="ar"><span>${a[0] === 'Thanh toán' ? 'TK thanh toán' : 'TK lương'}</span><b>${a[1]}<i class="asw">${SWAPI}</i></b></span><span class="ar"><span>Số dư</span><b>${vnd(a[2])}</b></span>${amt && a[2] < amt ? `<em class="bad">Không đủ số dư, anh chọn tài khoản khác nhé</em>` : ''}`; };
 /* Số dư và số tài khoản luôn hiện. Bấm Đổi: bottom sheet glass trượt lên để chọn tài khoản */
-const acc = ({ label = 'Tài khoản nguồn', amt = 0, sel = 0 } = {}) => `<div class="acc" data-amt="${amt}" data-sel="${sel}"><div class="ah"><small>${label}</small></div><button class="av" data-act="accchg" aria-label="Đổi tài khoản">${accRow(sel, amt)}<span class="achg">${SWAPI}Đổi tài khoản</span></button></div>`;
+const acc = ({ label = 'Tài khoản nguồn', amt = 0, sel = 0 } = {}) => `<div class="acc" data-amt="${amt}" data-sel="${sel}"><div class="ah"><small>${label}</small></div><button class="av" data-act="accchg" aria-label="Đổi tài khoản">${accRow(sel, amt)}</button></div>`;
 function accSheet(b) { const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); host.querySelector('.acsh')?.remove(); const sel = +b.dataset.sel, amt = +b.dataset.amt;
   const sh = document.createElement('div'); sh.className = 'acsh'; sh.innerHTML = `<div class="acd" data-act="acclose"></div><div class="acp"><i class="grab"></i><b class="act">Chọn tài khoản nguồn</b>${ACCS.map((a, i) => `<button data-act="accpick" data-i="${i}" class="${i === sel ? 'on' : ''}"><span><b>${a[0]}</b><small>${a[1]}</small></span><span class="r"><b>${vnd(a[2])}</b>${amt && a[2] < amt ? '<small class="bad">Không đủ số dư</small>' : ''}</span><i></i></button>`).join('')}</div>`;
   host.appendChild(sh); S.accB = b; requestAnimationFrame(() => sh.classList.add('on')); buzz(6); }
@@ -660,7 +660,7 @@ scrEl.addEventListener('click', e => {
     case 'toast': return toast(el.dataset.msg);
     case 'accchg': return accSheet(el.closest('.acc'));
     case 'acclose': return accClose();
-    case 'accpick': { const b = S.accB, i = +el.dataset.i; if (b) { b.dataset.sel = i; b.querySelector('.av').innerHTML = accRow(i, +b.dataset.amt) + `<span class="achg">${SWAPI}Đổi tài khoản</span>`; b.querySelector('.av').animate([{ opacity: .3 }, { opacity: 1 }], { duration: 260 }); } el.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === el)); buzz(6); setTimeout(accClose, 180); return; }
+    case 'accpick': { const b = S.accB, i = +el.dataset.i; if (b) { b.dataset.sel = i; b.querySelector('.av').innerHTML = accRow(i, +b.dataset.amt) + ``; b.querySelector('.av').animate([{ opacity: .3 }, { opacity: 1 }], { duration: 260 }); } el.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === el)); buzz(6); setTimeout(accClose, 180); return; }
     case 'stoprep': e.stopPropagation(); return stopReply();
     case 'contrep': return contReply();
     case 'dln': el.classList.toggle('open'); return;
