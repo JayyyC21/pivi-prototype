@@ -729,3 +729,4 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .wk{display:grid;gap:3px;text-align:left;padding:12px 14px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #EFE9DA inset}
 .wk small{font-size:12px;line-height:16px;color:#6B6B73}.wk b{font-size:14px;line-height:18px;font-weight:600}.wk .bar4{margin-top:4px}
 .newest.rnd{width:44px;height:44px;padding:0;border-radius:22px;display:flex;align-items:center;justify-content:center}
+.bd>.hist{display:flex;flex-direction:column;gap:10px;flex-shrink:0}.bd>.hist>.msgs{margin:12px 0 0}.bd>.hist *{animation:none!important}.bd>.hist+.msgs{margin-top:10px}

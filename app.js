@@ -304,13 +304,31 @@ function render(id, push = true, how) {
   guide();
   idleStart(id);
 }
+/* Một đoạn chat là một luồng liền mạch: sang bước kế trong cùng hội thoại thì giữ lại tin nhắn và thẻ cũ phía trên, chỉ thêm phần mới ở dưới */
+function carryChat(old, nw) {
+  const ob = old.querySelector('.bd'), nb = nw.querySelector('.bd');
+  if (!ob || !nb || !nb.querySelector(':scope > .msgs') || !(ob.querySelector(':scope > .msgs') || ob.querySelector(':scope > .hist'))) return 0;
+  const keep = [...ob.children].filter(c => !c.matches('.grow,.status,.eb,.t36') && !c.querySelector('.whd') && !c.matches('.cd.xpand'));
+  if (!keep.length) return 0;
+  const h = document.createElement('div'); h.className = 'hist'; h.inert = true;
+  keep.forEach(c => { const k = c.classList.contains('hist') ? [...c.children] : [c]; k.forEach(x => h.appendChild(x.cloneNode(true))); });
+  h.querySelectorAll('.a').forEach(x => x.classList.remove('a'));
+  h.querySelectorAll('.slider,.sl,.chips').forEach(x => x.remove());
+  const tail = [...h.querySelectorAll('.bk,.bp')].slice(-4).map(x => x.textContent.trim());
+  const nm = nb.querySelector(':scope > .msgs');
+  for (const b of [...nm.children]) { if (b.matches('.bk,.bp') && tail.includes(b.textContent.trim())) b.remove(); else break; }
+  nb.insertBefore(h, nb.firstChild);
+  return Math.max(0, (ob.scrollHeight - ob.clientHeight) || 1);
+}
 function swap(html, how) {
   const old = scrEl.querySelector(':scope > .scr:not(.leaving)');
   const t = document.createElement('div'); t.innerHTML = html.trim();
   const nw = t.firstElementChild;
   if (how !== 'none') nw.classList.add('enter');
+  const carried = how === 'chat' && old && carryChat(old, nw);
   scrEl.appendChild(nw);
   prep(nw, how !== 'none');
+  if (carried) { const b = nw.querySelector('.bd'); b.scrollTop = carried; requestAnimationFrame(() => b.scrollTo({ top: b.scrollHeight, behavior: 'smooth' })); }
   bindScreen(nw);
   if (!old) return;
   old.classList.add('leaving'); old.style.pointerEvents = 'none';
@@ -326,7 +344,7 @@ function swap(html, how) {
     nw.style.zIndex = 2;
     const oh = old.querySelector('.hd'), nh = nw.querySelector('.hd');
     if (oh && nh && oh.outerHTML !== nh.outerHTML) nh.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' });
-    const bd = nw.querySelector('.bd'); if (bd) bd.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: E });
+    const bd = nw.querySelector('.bd'); if (bd && !carried) bd.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: E });
     const of = old.querySelector('.ft'), nf = nw.querySelector('.ft');
     if (of && nf && of.innerHTML !== nf.innerHTML) nf.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease' });
     setTimeout(kill, 320);
