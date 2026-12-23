@@ -893,6 +893,6 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .kho span.on{background:var(--info);box-shadow:inset 0 0 0 1.5px var(--infoc)}.kho span.on small{color:var(--infoc);font-weight:600}
 .seg3{background:var(--info)}
 .wl i.run{background:var(--info);box-shadow:inset 0 0 0 1px var(--infoc)}
-.blocks i{background:var(--info)}.blocks i.f{background:var(--infoc)}
+.blocks i{background:var(--info)}.blocks i.f{background:var(--infoc)}.blocks i.h{background:#6E95D4}
 .tl div.on::before{background:var(--infoc);box-shadow:none}
 .bar4 i{background:#DCE6F7}.bar4 i.f{background:var(--infoc)}
