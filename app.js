@@ -352,8 +352,13 @@ function swap(html, how) {
   const nw = t.firstElementChild;
   if (how !== 'none') nw.classList.add('enter');
   const carried = how === 'chat' && old && carryChat(old, nw);
+  /* 23/12 23h20 (comment anh): cặp màn cùng chỗ (W5→W6, T1-5b→5c…) đổi 'none' cũng phải giữ lịch sử chat đã mang theo */
+  let keepTop = null;
+  if (!carried && how === 'none' && old) { const oh = old.querySelector('.bd > .hist'), ob = old.querySelector('.bd'), nb = nw.querySelector('.bd');
+    if (oh && nb && !nb.querySelector(':scope > .hist')) { nb.insertBefore(oh.cloneNode(true), nb.firstChild); keepTop = ob.scrollTop; } }
   scrEl.appendChild(nw);
   prep(nw, how !== 'none');
+  if (keepTop !== null) nw.querySelector('.bd').scrollTop = keepTop;
   if (carried) { const b = nw.querySelector('.bd'); b.scrollTop = carried; requestAnimationFrame(() => b.scrollTo({ top: b.scrollHeight, behavior: 'smooth' })); }
   bindScreen(nw);
   if (!old) return;
