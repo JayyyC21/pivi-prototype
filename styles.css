@@ -712,11 +712,11 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 @keyframes c1bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .c1n{position:absolute;left:50%;bottom:calc(var(--sbot,34px) + 76px);width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.85);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 0 0 1px rgba(255,255,255,.9) inset,0 4px 12px rgba(0,0,0,.08);transform:translate(-50%,12px);opacity:0;pointer-events:none;transition:opacity .3s .25s,transform .3s .25s var(--ease);z-index:20}
 .c1n.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
-/* Header chat liền mạch: nội dung cuộn xuống dưới header, nền mờ dần đè lên chat (không cắt cứng) */
+/* Header chat liền mạch: 3 lớp. Dưới cùng là nền màn chat, giữa là nội dung (cuộn tới tận đỉnh màn), trên cùng là các nút header. Không có dải nền header. */
 .chatwrap.chat{--hh:calc(var(--stop) + 58px)}
 .chatwrap.chat:has(>.hd.pv){--hh:calc(var(--stop) + 54px)}
 .chatwrap.chat>.bd{margin-top:calc(-1 * var(--hh));padding-top:var(--hh)}
-.chatwrap.chat>.sb::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--hh) + 28px);z-index:-1;pointer-events:none;background:linear-gradient(180deg,#FFECB2 0%,rgba(255,237,180,.94) 50%,rgba(255,238,186,0) 100%);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}
+.chatwrap.chat>.sb,.chatwrap.chat>.hd{pointer-events:none}.chatwrap.chat>.hd>*{pointer-events:auto}
 .chatwrap.chat>.sb{position:relative}
 .bd.c1p{padding-top:0}
 .c1hs{padding-top:calc(var(--hh) + 12px)}
