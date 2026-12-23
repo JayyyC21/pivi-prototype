@@ -133,14 +133,16 @@ SC['T1-4'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Để dà
 SC['T1-5'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Để chọn tài khoản nguồn, Pivi cần anh xác thực Face ID.')}</div><div class="grow"></div>`, extra: faceid() });
 /* Tài khoản nguồn nằm TRONG khối xác nhận: chọn sẵn, bấm Đổi để chọn tài khoản khác (anh chốt 23/12, thay viên số dư trên header) */
 const SWAPI = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7h12.5M12.5 3.5 16 7l-3.5 3.5M16.5 13H4M7.5 9.5 4 13l3.5 3.5"/></svg>';
-const ACCS = [['Thanh toán', '1204 2222 6688', 82450000], ['Tài khoản lương', '1204 2222 2468', 31200000]];
+const ACCS = [['Tài khoản thanh toán', '1204 2222 6688', 82450000, 'Số dư', 'w'], ['Tài khoản thấu chi', '1204 2222 9031', 30000000, 'Hạn mức còn', 'o']];
+/* Icon theo loại tài khoản (không dùng logo bank), nét 1.5 như bộ Iconly */
+const ACCI = { w: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.4h-3.9a2.4 2.4 0 0 1 0-4.8h3.9"/><path d="M17 12h-.3"/><path d="M7.5 3.8h8.8a4.2 4.2 0 0 1 4.2 4.2v8a4.2 4.2 0 0 1-4.2 4.2H7.7A4.2 4.2 0 0 1 3.5 16V8a4.2 4.2 0 0 1 4-4.2Z"/><path d="M7.6 8.4h5.4"/></svg>', o: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M3 9.5h18"/><path d="M7 15h3"/><path d="M16.5 13v4M14.5 15h4"/></svg>' };
 const vnd = n => n.toLocaleString('vi-VN').replace(/,/g, '.') + ' ₫';
 /* Hiển thị tài khoản nguồn theo pattern phổ biến (Apple Pay/Wallet, Revolut, Wise): thẻ thu nhỏ nhận diện + tên/số + số dư, cả hàng là vùng chạm 64px, icon hoán đổi ở cuối */
-const accRow = (i, amt) => { const a = ACCS[i]; return `<span class="alg"><img src="assets/logo.png" alt=""></span><span class="ak">Số tài khoản</span><b class="avl">${a[1]}</b><i class="asw">${SWAPI}</i><span class="ak">Số dư</span><b class="avl">${vnd(a[2])}</b>${amt && a[2] < amt ? `<em class="bad">Không đủ số dư, anh chọn tài khoản khác nhé</em>` : ''}`; };
+const accRow = (i, amt) => { const a = ACCS[i]; return `<span class="alg">${ACCI[a[4]]}</span><span class="ak">Số tài khoản</span><b class="avl">${a[1]}</b><i class="asw">${SWAPI}</i><span class="ak">${a[3]}</span><b class="avl">${vnd(a[2])}</b>${amt && a[2] < amt ? `<em class="bad">Không đủ ${a[4] === 'o' ? 'hạn mức' : 'số dư'}, anh chọn tài khoản khác nhé</em>` : ''}`; };
 /* Số dư và số tài khoản luôn hiện. Bấm Đổi: bottom sheet glass trượt lên để chọn tài khoản */
 const acc = ({ label = 'Tài khoản nguồn', amt = 0, sel = 0 } = {}) => `<div class="acc" data-amt="${amt}" data-sel="${sel}"><div class="ah"><small>${label}</small></div><button class="av" data-act="accchg" aria-label="Đổi tài khoản">${accRow(sel, amt)}</button></div>`;
 function accSheet(b) { const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); host.querySelector('.acsh')?.remove(); const sel = +b.dataset.sel, amt = +b.dataset.amt;
-  const sh = document.createElement('div'); sh.className = 'acsh'; sh.innerHTML = `<div class="acd" data-act="acclose"></div><div class="acp"><i class="grab"></i><b class="act">Chọn tài khoản nguồn</b>${ACCS.map((a, i) => `<button data-act="accpick" data-i="${i}" class="${i === sel ? 'on' : ''}"><span class="amc ${i ? 'l' : ''}"><img src="assets/logo.png" alt=""></span><span><b>${a[0]}</b><small>${a[1]}</small></span><span class="r"><b>${vnd(a[2])}</b>${amt && a[2] < amt ? '<small class="bad">Không đủ số dư</small>' : ''}</span><i></i></button>`).join('')}</div>`;
+  const sh = document.createElement('div'); sh.className = 'acsh'; sh.innerHTML = `<div class="acd" data-act="acclose"></div><div class="acp"><i class="grab"></i><b class="act">Chọn tài khoản nguồn</b>${ACCS.map((a, i) => `<button data-act="accpick" data-i="${i}" class="${i === sel ? 'on' : ''}"><span class="alg">${ACCI[a[4]]}</span><span><b>${a[0]}</b><small>${a[1]}</small><small>${a[3]} <b class="sm">${vnd(a[2])}</b>${amt && a[2] < amt ? `</small><small class="bad">Không đủ ${a[4] === 'o' ? 'hạn mức' : 'số dư'} cho giao dịch này` : ''}</small></span><i></i></button>`).join('')}</div>`;
   host.appendChild(sh); S.accB = b; requestAnimationFrame(() => sh.classList.add('on')); buzz(6); }
 function accClose() { const sh = scrEl.querySelector('.acsh'); if (!sh) return; sh.classList.remove('on'); setTimeout(() => sh.remove(), 320); }
 /* Thẻ xác nhận mở sổ theo Figma the/xac-nhan */
@@ -153,7 +155,7 @@ SC['T1-5c'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở s�
 
 const confirmCard = (title, r, fid, src = '') => `<div class="cd a"><h4>${title}</h4>${rows(r)}${src}${slider('Trượt để xác nhận', 'fid', fid)}</div>${note('Pivi có thể nhầm, anh kiểm tra trước khi trượt.')}`;
 const confirmT1 = fid => chat({ body: `<div class="msgs">${qK('Chọn phương án này')}${qP('Pivi đã điền sẵn từ những gì anh vừa nói. Anh xem lại rồi trượt nhé.')}</div>`,
-  dock: confirmCard('Gửi góp cho con', [['Số tiền', '2.000.000 ₫ / kỳ'], ['Ngày trích', 'Ngày lương về'], ['Kỳ hạn', '12 tháng']], fid, acc({ label: 'Trích từ tài khoản', sel: 1 })), extra: fid ? faceid() : '' });
+  dock: confirmCard('Gửi góp cho con', [['Số tiền', '2.000.000 ₫ / kỳ'], ['Ngày trích', 'Ngày lương về'], ['Kỳ hạn', '12 tháng']], fid, acc({ label: 'Trích từ tài khoản' })), extra: fid ? faceid() : '' });
 SC['T2-2'] = () => confirmT1(false);
 SC['T2-3'] = () => confirmT1(true);
 const progressCard = () => `<div class="cd p20 sh a" style="margin-top:16px"><div class="ph"><b>Sổ của con</b><span class="okb">Đang gửi</span></div>
@@ -184,7 +186,7 @@ SC['T2-err'] = () => chat({ body: `${eb('Giao dịch đang tạm dừng')}${t36(
 const t31 = fid => chat({ body: `${eb(greet(), 1)}${t36('Pivi đặt lịch trích tự động như này nhé', !fid)}`, dock: `
   <div class="cd a"><h4>Trích tự động mỗi kỳ lương</h4><div class="sub13">2.000.000 đ / kỳ → Sổ của con</div>
   <div class="tl" style="margin-top:6px;margin-bottom:8px">${[['Kỳ 1', 'Khi lương tháng 1 về (thường ngày 5)', 1], ['Kỳ 2', 'Khi lương tháng 2 về'], ['Kỳ 12', 'Tháng 12/2027 · xong lịch']].map(x => `<div class="${x[2] ? 'on' : ''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
-  ${acc({ label: 'Trích từ tài khoản', sel: 1 })}<div style="height:12px"></div>${slider('Trượt để đặt lịch', 'fid', fid)}<div class="khn" style="margin-top:12px;font-size:12px;line-height:15px;color:#8A8A92">Mỗi lần trích, Pivi báo anh. Muốn dừng hay đổi, anh nhắn Pivi.</div></div>`, extra: fid ? faceid() : '' });
+  ${acc({ label: 'Trích từ tài khoản' })}<div style="height:12px"></div>${slider('Trượt để đặt lịch', 'fid', fid)}<div class="khn" style="margin-top:12px;font-size:12px;line-height:15px;color:#8A8A92">Mỗi lần trích, Pivi báo anh. Muốn dừng hay đổi, anh nhắn Pivi.</div></div>`, extra: fid ? faceid() : '' });
 const gap = (k, d, t) => `<div class="scr gap"><div class="gp"><small>${k}</small><b>${d}</b><p>${t}</p></div></div>`;
 SC['T3-gap'] = () => gap('Hai tuần sau', 'Thứ Ba, 5 tháng 1', 'Lương tháng 1 vừa về, ít hơn mọi tháng. Anh Minh không mở app.');
 SC['T3-gap2'] = () => gap('Cuối tháng 1', 'Anh Minh mở app', 'Thấy tiền hụt nhanh, anh hỏi Pivi xem mình tiêu vào đâu.');

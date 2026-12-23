@@ -870,3 +870,7 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .acc .av>.ak:nth-of-type(2),.acc .av>b.avl:nth-of-type(2){grid-column:auto}
 .acc em.bad{grid-column:2 / -1}
 .acc .alg{grid-column:1;grid-row:1/span 2}.acc .ak{grid-column:2}.acc .avl{grid-column:3}.acc .asw{grid-column:4;grid-row:1/span 2}
+.acsh .alg{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgba(17,17,19,.08);flex:none}
+.acsh .acp button>span:nth-child(2){flex:1;display:grid;gap:2px}
+.acsh .acp button b{white-space:nowrap}.acsh .acp button{gap:12px}
+.acsh .acp small b.sm{font-size:13px;line-height:16px;color:#111113;font-weight:600}.acsh .acp .bad{color:#C2410C}
