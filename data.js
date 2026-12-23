@@ -90,7 +90,8 @@ const FLOWS = {
       { s: 'T1-6', t: 'Hoàn thành', d: 'Mở sổ thành công. Thẻ cho thấy sổ của con sẽ thành bao nhiêu khi đáo hạn.', h: 'Bấm Xong để về màn chat mặc định.' },
       { s: 'T1-7', t: 'Back về Trang chủ', d: 'Xong việc, anh bấm back mới về Trang chủ. Pivi nhắc việc vừa xong ngay trên Trang chủ.', h: 'Bấm "Xem lại" để mở lại việc vừa xong.' },
       { s: 'TB1', t: 'Nhánh: thoát app khi Pivi đang làm', d: 'Pivi làm tiếp phía sau. Xong thì báo một lần, bấm vào là về đúng chỗ trong chat.', h: 'Bấm "Xem kết quả".' },
-      { s: 'TB2', t: 'Nhánh: khách chưa duyệt ngay', d: 'Pivi giữ nguyên thông tin đã điền và nhắc lại. Duyệt vẫn cần Face ID trong app.', h: 'Bấm "Xem và duyệt".' }
+      { s: 'TB2', t: 'Nhánh: khách chưa duyệt ngay', d: 'Pivi giữ nguyên thông tin đã điền và nhắc lại. Duyệt vẫn cần Face ID trong app.', h: 'Bấm "Xem và duyệt".' },
+      { s: 'T1-2e', t: 'Nhánh: mất mạng khi Pivi đang trả lời', d: 'Pivi nói ngắn chuyện gì xảy ra và chắc chắn chưa có giao dịch nào. Tin nhắn của anh giữ nguyên, không phải gõ lại.', h: 'Bấm "Thử lại".' }
     ]
   },
   t2: {

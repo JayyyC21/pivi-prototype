@@ -747,3 +747,25 @@ body.m #cover{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 128px)}
 .src2{margin-top:12px;border-radius:16px;background:#FFF6D6;box-shadow:0 0 0 1px #FFE28C inset;padding:13px 15px;display:grid;gap:4px}.src2 small{font-size:13px;line-height:16px;color:#6B6B72}.src2 div{font-size:14px;line-height:17px;display:flex;gap:6px}.src2 div b{font-weight:600}.src2 em{font-style:normal;font-size:12px;line-height:15px;color:#8A6A00}
 .sv2 .sl{margin-top:12px}.sv2 .khn{margin-top:12px}
 .rr{height:auto;min-height:40px;align-items:flex-start}.rr img{margin-top:2px}.rr b{line-height:18px}.rr small{line-height:15px}
+
+/* Trạng thái Pivi khi đang xử lý (Figma 1100:13478) */
+.thk{display:flex;align-items:center;gap:8px;height:28px;align-self:flex-start}
+.thk img{width:24px;height:24px;object-fit:contain}
+.thk .typing i{background:#111113;opacity:.25;animation:thk 1.2s infinite}
+.thk .typing i:nth-child(2){animation-delay:.2s}.thk .typing i:nth-child(3){animation-delay:.4s}
+@keyframes thk{0%,60%,100%{opacity:.25}30%{opacity:.9}}
+.crt{display:inline-block;width:7px;height:7px;border-radius:50%;background:#FFC709;margin-left:4px;vertical-align:1px;animation:sdot 1s ease-in-out infinite}
+.dln{align-self:flex-start;display:flex;align-items:center;gap:4px;font-size:12px;line-height:16px;color:#8A8A92;padding:2px 0;margin-bottom:-8px}
+.dln .chv{display:grid;transition:transform .25s}.dln.open .chv{transform:rotate(90deg)}
+.dll{display:none;flex-direction:column;gap:2px;align-self:stretch;background:#fff;border-radius:18px;padding:8px 14px;margin-top:-4px}
+.dln.open+.dll{display:flex}
+.dll .wl{font-size:13px}
+.stp{align-self:flex-start;font-size:12px;line-height:16px;color:#8A8A92;margin-top:-8px}
+.mic.stop{background:rgba(255,255,255,.6);box-shadow:var(--gls),0 2px 8px rgba(17,17,19,.08)}
+.cd.skel{position:relative}
+.cd.skel>*{visibility:hidden}
+.cd.skel::after{content:"";position:absolute;inset:20px;border-radius:10px;background:repeating-linear-gradient(#F4F4F6 0 14px,transparent 14px 28px);background-size:100% 28px;animation:skl 1.2s ease-in-out infinite}
+@keyframes skl{50%{opacity:.5}}
+.bp.err{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.bp .rty{height:32px;padding:0 16px;border-radius:16px;background:#111113;color:#fff;font-size:13px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.thk .typing i,.crt,.cd.skel::after{animation:none}}
