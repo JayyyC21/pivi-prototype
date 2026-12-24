@@ -1029,9 +1029,16 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .dl-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px 0 11px;margin-top:12px;border-radius:16px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(3,70,176,.14);color:#0346B0;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .dl-btn svg{flex:none}
 .dl-btn:active{transform:scale(.97)}
-/* 24/12 23h45 (comment anh): viền ô chat gradient vàng → xanh, nổi hơn xám, hợp concept */
-.ft .in{position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 16px rgba(3,70,176,.08)}
-.ft .in::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
-  background:linear-gradient(110deg,#FFC709 0%,#FFD95C 35%,#8DB0EC 68%,#2F68D0 100%);
+/* 25/12 0h10 (comment anh): ô chat + chip gợi ý kiểu glass tinh tế, sang trọng.
+   Nền trắng trong mờ dần, blur mạnh, viền sáng như mép kính (vàng nhạt ở đầu, xanh nhạt ở cuối), bóng xanh mềm */
+.ft .in{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.80),rgba(255,255,255,.58));
+  backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.45),0 10px 28px -8px rgba(3,70,176,.16),0 1px 2px rgba(17,17,19,.04)}
+.ft .in::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,199,9,.85) 0%,rgba(255,236,170,.9) 22%,rgba(255,255,255,.95) 45%,rgba(255,255,255,.7) 62%,rgba(141,176,236,.8) 82%,rgba(47,104,208,.75) 100%);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.ft .in.focus{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 20px rgba(3,70,176,.12)}
+.ft .in.focus{box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.45),0 12px 32px -8px rgba(3,70,176,.22),0 1px 2px rgba(17,17,19,.04)}
+.ft .in .mic{background:linear-gradient(180deg,#fff,rgba(255,255,255,.72));box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 0 0 1px rgba(3,70,176,.08),0 3px 10px rgba(3,70,176,.10)}
+.ft .chip,.bd .chips .chip{background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.6));
+  backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);
+  box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(3,70,176,.10),0 4px 12px -4px rgba(3,70,176,.12)}
