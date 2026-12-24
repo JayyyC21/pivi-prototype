@@ -1046,14 +1046,19 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 @property --pvRim{syntax:'<angle>';inherits:false;initial-value:200deg}
 @keyframes pvRim{to{--pvRim:560deg}}
 @media (prefers-reduced-motion:reduce){.ft .in::before{animation:none}}
-/* 25/12 0h40 (comment anh): thanh đang nghe đồng bộ với ô chat: cùng viên glass + viền vàng chạy, trong có bàn phím, sóng + "Pivi đang nghe…", nút đóng, nút gửi vàng tròn */
-.ft .in.vdock{height:52px;padding:0 6px;gap:2px;cursor:default;flex-wrap:nowrap;align-items:center}
-.in.vdock>button{margin:0;align-self:center}
-.in.vdock .vk{width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:none;box-shadow:none;padding:0}
+/* 25/12 0h45 (anh, theo app Claude): ô nhập khi voice mở rộng, cùng viên glass + viền chạy của ô chat */
+.ft .in.vdock{height:auto;flex-direction:column;align-items:stretch;flex-wrap:nowrap;border-radius:26px;padding:14px 8px 8px;gap:12px;cursor:default}
+.in.vdock .vrow>button{margin:0}
+.in.vdock .vtx{margin:0;padding:0 8px;font-size:16px;line-height:22px;color:#111113;text-align:left}
+.in.vdock .vtx span{color:rgba(17,17,19,.35)}
+.in.vdock .vrow{display:flex;align-items:center;gap:6px}
+.in.vdock .vk{width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;padding:0;background:linear-gradient(180deg,#fff,rgba(255,255,255,.72));box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 0 0 1px rgba(230,180,20,.18)}
 .in.vdock .vk svg{width:20px;height:20px}
-.in.vdock .vmid{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0 4px;font:inherit;font-size:15px;color:#56565E;text-align:left}
-.in.vdock .vmid .vw{display:flex;align-items:center;gap:3px;flex:none}
-.in.vdock .vmid .vw i{width:3px;border-radius:1.5px;background:#E0A800;animation:wave .9s ease-in-out infinite}
+.in.vdock .vst i{width:12px;height:12px;border-radius:3px;background:#111113}
+.in.vdock .vmid{flex:1;min-width:0;height:40px;display:flex;align-items:center;justify-content:center;border:0;background:none;padding:0 4px;overflow:hidden}
+.in.vdock .vmid .vw{display:flex;align-items:center;gap:3px}
+.in.vdock .vmid .vw i{flex:none;width:3px;height:var(--h);min-height:3px;border-radius:2px;background:#C99700;opacity:.85;transform-origin:center;animation:vbar 1.1s ease-in-out infinite}
+@keyframes vbar{50%{transform:scaleY(.45);opacity:.5}}
 .in.vdock .vgo{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:var(--radc);display:grid;place-items:center;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 10px rgba(150,110,0,.18)}
 .in.vdock .vgo svg{width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){.in.vdock .vmid .vw i{animation:none}}
