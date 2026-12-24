@@ -601,7 +601,7 @@ function sendQ() {
   const v = norm(scrEl.querySelector('.scr:not(.leaving) #q')?.value || '');
   buzz(6);
   if (!v.trim()) return toast(S.flow === 'free' ? 'Anh chạm bàn phím để gõ, hoặc chọn một câu gợi ý.' : 'Anh chạm bàn phím để gõ câu hỏi.');
-  if (S.flow === 't1') return go('T1-2a');
+  if (S.flow === 't1') return go('T1-2');
   if (/chuyen|cho me|\bme\b/.test(v)) return go('W5');
   if (/tieu|chi tieu|di dau/.test(v)) return go('SP-a');
   if (/ung luong|thieu tien/.test(v)) return go('T2-1');

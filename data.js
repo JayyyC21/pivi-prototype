@@ -80,7 +80,6 @@ const FLOWS = {
     steps: [
       { s: 'W1', t: 'Bấm "Hỏi Pivi" trên widget', d: 'Anh Minh vừa nhận 50 triệu tiền thưởng. Bấm "Hỏi Pivi" là vào thẳng chat.', h: 'Bấm nút vàng "Hỏi Pivi" trên widget.' },
       { s: 'WA', t: 'Gõ câu hỏi trong chat', d: 'Ô nhập đã focus, bàn phím hiện ngay. Gõ xong là gửi.', h: 'Chạm phím để gõ, xong bấm Gửi.' },
-      { s: 'T1-2a', t: 'Lần đầu: Pivi giới thiệu phạm vi', d: 'Pivi nói rõ việc nào em hỗ trợ, việc nào cần anh duyệt bằng Face ID, việc nào chuyển chuyên viên.', h: 'Bấm "Bắt đầu".' },
       { s: 'T1-2', t: 'Vào thẳng màn chat', d: 'Câu hỏi thành tin nhắn của anh. Pivi chỉ hiện một dòng ngắn cho biết đang xem lãi suất.', h: 'Đợi Pivi trả lời.' },
       { s: 'T1-3', t: 'Hỏi đáp', d: 'Pivi so lãi 3 kỳ hạn cho đúng 50 triệu, có nguồn lãi suất. Chip bên dưới là câu trả lời nhanh.', h: 'Chọn chip "Để dành cho con đi học".' },
       { s: 'T1-4', t: 'Sát mục tiêu', d: 'Biết tiền dành đóng học phí lớp 1 tháng 9 năm sau, Pivi gợi ý kỳ hạn 8 tháng đáo hạn kịp nhập học.', h: 'Chọn chip "Tiếp tục mở sổ".' },
