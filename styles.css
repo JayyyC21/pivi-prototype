@@ -1113,3 +1113,4 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .in.vdock .vst .vmic svg{width:18px;height:18px;display:block}
 .in.vdock.stopped .vst .vmic{display:grid;place-items:center}
 .in.vdock .vst .vmic{color:#111113}
+.mic.stop .sq{display:block;width:12px;height:12px;border-radius:3px;background:#111113}.mic.stop{cursor:default}

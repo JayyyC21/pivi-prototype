@@ -23,9 +23,9 @@ const inp = (ph = 'Nhắn cho Pivi', to = 'WA') => `<button class="in" data-act=
 const chips = (a, cls = '') => a.length ? `<div class="chips">${a.map(c => c[1] === 'chipmsg' || !c[1] ? `<span class="chip off ${cls}">${c[0]}</span>` : `<button class="chip ${cls}" data-act="${c[1] || 'noop'}" ${c[2] ? `data-to="${c[2]}"` : ''} ${c[3] ? `data-msg="${c[3]}"` : ''}>${c[0]}</button>`).join('')}</div>` : '';
 /* 25/12 0h45 (anh, ảnh app Claude): ô nhập khi voice = khung mở rộng, chữ đang nghe ở trên (từ mới mờ), hàng dưới: đóng · sóng chấm · dừng · gửi */
 const VBARS = [3,6,10,6,3,8,14,18,12,6,3,3,10,16,20,14,8,4,3,6,12,18,10,5,3,3,8,14,9,4,3,3,6,10,16,8];
-const vdock = () => { const wb = S.scr === 'WB';
+const vdock = (wb = S.scr === 'WB') => {
   const tx = wb ? 'Chuyển cho mẹ 2 triệu'.split(' ').map(w => `<span class="w">${w} </span>`).join('') : 'Anh cứ nói, <span>Pivi đang nghe…</span>';
-  return `<div class="in vdock${wb ? ' live' : ''}"><p class="vtx">${tx}</p><div class="vrow"><img class="vlogo" src="assets/pivi-mascot.png" alt=""><button class="vk vcl" data-act="vend" aria-label="Huỷ"><svg viewBox="0 0 22 22" fill="none" stroke="#56565E" stroke-width="1.6" stroke-linecap="round"><path d="M6.5 6.5l9 9M15.5 6.5l-9 9"/></svg></button><span class="vmid" aria-hidden="true"><span class="vw">${VBARS.map((h, i) => `<i style="--h:${h}px;animation-delay:${(i * .07) % 1.1}s"></i>`).join('')}</span></span><button class="vk vst" data-act="${S.scr === 'WB' ? 'vstop' : 'vend'}" aria-label="Dừng nghe"><i></i><span class="vmic">${ICON.wave}</span></button><button class="vgo" data-act="vsend" aria-label="Chạm để gửi"><svg viewBox="0 0 20 20" fill="none" stroke="#111113" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5V4.5M5.5 9l4.5-4.5L14.5 9"/></svg></button></div></div>`; };
+  return `<div class="in vdock${wb ? ' live' : ''}"><p class="vtx">${tx}</p><div class="vrow"><img class="vlogo" src="assets/pivi-mascot.png" alt=""><button class="vk vcl" data-act="vend" aria-label="Huỷ"><svg viewBox="0 0 22 22" fill="none" stroke="#56565E" stroke-width="1.6" stroke-linecap="round"><path d="M6.5 6.5l9 9M15.5 6.5l-9 9"/></svg></button><span class="vmid" aria-hidden="true"><span class="vw">${VBARS.map((h, i) => `<i style="--h:${h}px;animation-delay:${(i * .07) % 1.1}s"></i>`).join('')}</span></span><button class="vk vst" data-act="${wb ? 'vstop' : 'vend'}" aria-label="Dừng nghe"><i></i><span class="vmic">${ICON.wave}</span></button><button class="vgo" data-act="vsend" aria-label="Chạm để gửi"><svg viewBox="0 0 20 20" fill="none" stroke="#111113" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5V4.5M5.5 9l4.5-4.5L14.5 9"/></svg></button></div></div>`; };
 const foot = (ph, ch = [], chcls) => `<div class="ft">${chips(ch, chcls)}${S.voice ? vdock() : inp(ph)}</div>`;
 const note = t => `<div class="nt a">${IL('info', 16, '#6B6B73')}${t}</div>`;
 const arrowR = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111113" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10h13M11.5 5l5 5-5 5"/></svg>';
@@ -100,6 +100,8 @@ function typeStep(del) {
 const fitQ = q => { const box = q.closest('.in'); box?.classList.remove('multi'); box?.classList.toggle('has', !!q.value.trim()); q.style.height = 'auto';
   if (box && q.value && q.scrollHeight > 30) { box.classList.add('multi'); q.style.height = 'auto'; }
   q.style.height = q.scrollHeight + 'px'; };
+/* chữ voice chạy từng từ trong ô (từ mới mờ rồi đậm dần) */
+function playVoice(d, t0 = 500) { if (!d) return; const ws = [...d.querySelectorAll('.vtx .w')]; ws.forEach((w, i) => later(() => { if (d.classList.contains('stopped')) return; w.classList.add('on'); if (ws[i - 1]) ws[i - 1].classList.add('ok'); }, t0 + i * 420)); later(() => ws.forEach(w => w.classList.add('on', 'ok')), t0 + ws.length * 420 + 300); }
 function sendNow(txt) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; q.value = txt; fitQ(q); buzz(6); later(() => S.scr === 'WA' && sendQ(), 220); }
 /* 25/12 (anh): bàn phím kiểu iOS 27; phím cuối là xuống dòng (⏎), nút gửi nằm trong ô nhập */
 const KBI = { shift: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111113" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4l8 8.5h-4.5V20h-7v-7.5H4z"/></svg>', del: '<svg viewBox="0 0 26 20" width="25" height="19" fill="none" stroke="#111113" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8.5 2.5H23v15H8.5L2 10z"/><path d="M12.5 6.5l6 7M18.5 6.5l-6 7"/></svg>', ret: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111113" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v6.5a2 2 0 0 1-2 2H5"/><path d="M9 9.5l-4 4 4 4"/></svg>', emo: '<svg viewBox="0 0 24 24" width="24" height="24" fill="#111113"><circle cx="12" cy="12" r="9.5"/><circle cx="8.8" cy="10" r="1.3" fill="#fff"/><circle cx="15.2" cy="10" r="1.3" fill="#fff"/><path d="M7.5 13.6c1 2 2.6 3 4.5 3s3.5-1 4.5-3z" fill="#fff"/></svg>', globe: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#111113" stroke-width="1.5"><circle cx="12" cy="12" r="9.3"/><path d="M2.7 12h18.6M12 2.7c-3.2 3.4-3.2 15.2 0 18.6M12 2.7c3.2 3.4 3.2 15.2 0 18.6M4.5 6.8h15M4.5 17.2h15"/></svg>', mic: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111113" stroke-width="1.6" stroke-linecap="round"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></svg>' };
@@ -109,7 +111,7 @@ const kb = () => `<div class="kb k27">${['qwertyuiop', 'asdfghjkl'].map(r => `<d
   <div class="kbar"><span>${KBI.globe}</span><span>${KBI.mic}</span></div></div>`;
 SC.WA = () => `<div class="scr chat"><div class="chatwrap chat">${sb()}${hdr()}<div class="bd">${eb(greet(), 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div></div>
   <div class="ft" style="padding-bottom:12px">${S.flow === 'free' ? `<div class="chips tryq">${TRYQ.map(([l, q]) => `<button class="chip" data-act="qtry" data-q="${q}">${l}</button>`).join('')}</div>` : ''}<div class="in focus"><img src="assets/pivi-mascot.png" alt=""><textarea id="q" rows="1" autocomplete="off" inputmode="none" enterkeyhint="send" placeholder="Anh cần Pivi giúp gì?" aria-label="Nhập câu hỏi"></textarea><button class="mic" data-act="mic" aria-label="Nói">${ICON.wave}</button><button class="qgo" data-act="send" aria-label="Gửi"><svg viewBox="0 0 20 20" fill="none" stroke="#111113" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5V4.5M5.5 9l4.5-4.5L14.5 9"/></svg></button></div></div>${kb()}</div>${hi()}</div>`;
-SC.WB = () => { S.voice = true; return chat({ body: `<div class="grow"></div>` }); }; /* 25/12 (anh): khi voice, chữ chạy trong ô nhập; chỉ khi gửi mới thành bong bóng (W5) */
+SC.WB = () => { S.voice = true; return chat({ body: `${eb(greet(), 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div>` }); }; /* 25/12 (anh): khi voice, chữ chạy trong ô nhập; chỉ khi gửi mới thành bong bóng (W5) */
 
 /* C1 · vào từ lối chung */
 const SUG = [['send', 'Gửi góp 2 triệu cho quỹ học', 'Lương tháng 12 đã về', 'C5b'], ['paper', 'Hoá đơn điện tháng 12', '1.240.000 đ · hạn 20/12', 'C5c'], ['chart', 'Chi tiêu tuần này', 'Ăn uống tăng 18% so với tuần trước', 'T3-2']];
@@ -454,15 +456,17 @@ function prep(el, enter) {
   });
   const q = [...el.querySelectorAll('.q')];
   if (q.length && enter && !reduce) {
-    q.forEach(x => x.style.opacity = 0);
+    /* 25/12 (anh: voice giật, nhảy chỗ): tin chưa tới lượt thì chưa chiếm chỗ, hiện tới đâu chat dâng lên tới đó */
+    q.forEach(x => { x.style.opacity = 0; x.style.display = 'none'; });
+    const bdOf = x => x.closest('.bd'), down = x => { const bd = bdOf(x); bd && bd.scrollTo({ top: bd.scrollHeight, behavior: 'smooth' }); };
     let t = 220;
     q.forEach(x => {
       const typing = x.dataset.type;
       later(() => {
         x.style.opacity = '';
-        if (typing) { const html = x.innerHTML, plain = !x.children.length, w = x.textContent.trim().split(/\s+/); x.style.display = 'none'; x.insertAdjacentHTML('beforebegin', thk()); const tk = x.previousElementSibling;
-          later(() => { tk.remove(); x.style.display = ''; if (!plain) { x.innerHTML = html; x.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 260 }); return; } let k = 0; const step = () => { k++; x.innerHTML = w.slice(0, k).join(' ') + (k < w.length ? '<i class="crt"></i>' : ''); if (k < w.length) later(step, 36); }; step(); }, 650); }
-        else x.animate([{ opacity: 0, transform: x.classList.contains('bk') ? 'scale(.7) translateY(8px)' : 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.34,1.4,.64,1)' });
+        if (typing) { const html = x.innerHTML, plain = !x.children.length, w = x.textContent.trim().split(/\s+/); x.style.display = 'none'; x.insertAdjacentHTML('beforebegin', thk()); const tk = x.previousElementSibling; down(tk);
+          later(() => { tk.remove(); x.style.display = ''; down(x); if (!plain) { x.innerHTML = html; x.animate([{ opacity: .3 }, { opacity: 1 }], { duration: 260 }); return; } let k = 0; const step = () => { k++; x.innerHTML = w.slice(0, k).join(' ') + (k < w.length ? '<i class="crt"></i>' : ''); if (k < w.length) later(step, 36); }; step(); }, 650); }
+        else { x.style.display = ''; down(x); } if (!typing) x.animate([{ opacity: 0, transform: x.classList.contains('bk') ? 'scale(.7) translateY(8px)' : 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: 'cubic-bezier(.34,1.4,.64,1)' });
       }, t);
       t += typing ? 900 + (x.textContent.trim().split(/\s+/).length * 36) : 260;
     });
@@ -506,7 +510,7 @@ function autoplay(id, prev) {
   t3play(id);
   if (id === 'T3-1f-old') { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => { S.busyUntil = 0; S.scr === 'T3-1f' && toast('Đã đặt lịch. Lương tháng 1 về là Pivi trích kỳ đầu.', () => S.scr === 'T3-1f' && go('T3-gap')); }, 1800); }
   if (id === 'T1-2') later(() => S.scr === 'T1-2' && go('T1-3'), prev === 'T1-2b' ? 1800 : 4200);
-  if (id === 'WB') { const ws = [...scrEl.querySelectorAll('.scr:not(.leaving) .vdock .vtx .w')]; ws.forEach((w, i) => later(() => { w.classList.add('on'); if (ws[i - 1]) ws[i - 1].classList.add('ok'); }, 500 + i * 420)); later(() => ws.forEach(w => w.classList.add('on', 'ok')), 500 + ws.length * 420 + 300); }
+  if (id === 'WB') playVoice(scrEl.querySelector('.scr:not(.leaving) .vdock'));
   if (id === 'WA') { S.waDone = false; S.typing = false; }
   if (id === 'C3') later(openDrawer, 380);
   if (id === 'T1-2b') { const L = [...scrEl.querySelectorAll('.scr:not(.leaving) .wl')]; const st = (n, c) => { const r = L[n]; if (!r) return; r.className = 'wl ' + c; r.querySelector('i').className = c; r.querySelector('i').innerHTML = c === 'ok' ? ICON.ok : ''; if (c === 'ok') r.querySelector('i').animate([{ transform: 'scale(.4)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'cubic-bezier(.34,1.56,.64,1)' }); };
@@ -530,7 +534,7 @@ function t3play(id) {
 /* ---------- Trạng thái của Pivi khi đang xử lý (Figma 1100:13478, anh duyệt 23/12) ----------
    0–300ms chưa hiện gì · 300ms–1,5s Đang nghĩ (mascot + 3 chấm) · Đang trả lời: chữ hiện dần ~35ms/từ, chấm vàng cuối dòng, thẻ hiện khung mờ rồi đổ nội dung
    · Xong: (nếu trước đó có dòng trạng thái) gom thành 1 dòng nhỏ có thời gian, bấm mở lại · Suốt lúc chạy: mic đổi thành nút Dừng · Dừng: giữ phần đã trả lời + "Anh đã dừng" + chip Tiếp tục */
-const STOPI = '<svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="#111113" stroke-width="1.5"><rect x="4" y="4" width="10" height="10" rx="2.5"/></svg>';
+const STOPI = '<i class="sq"></i>'; /* 25/12 (anh): cùng icon với nút dừng của ô voice; demo chỉ hiển thị, không cho bấm */
 const thk = () => `<div class="thk"><img src="assets/pivi-mascot.png" alt=""><span class="typing"><i></i><i></i><i></i></span></div>`;
 const DONE = { 'T1-3': ['Đã xem lãi suất 3 kỳ hạn · 3 giây', ['Đọc câu hỏi của anh', 'Xem lãi suất hôm nay', 'So 3 kỳ hạn cho 50 triệu', 'Soạn gợi ý, nói rõ lãi từng kỳ hạn']] };
 const dln = (t, steps) => `<button class="dln" data-act="dln"><span>${t}</span>${chev(14)}</button><div class="dll">${steps.map(x => `<div class="wl ok"><i class="ok">${ICON.ok}</i>${x}</div>`).join('')}</div>`;
@@ -577,9 +581,14 @@ function reply(id, opt = {}) {
 function finish(R, host) {
   const { x, after, chipsEl } = R; x.classList.remove('strm');
   let t = 0;
-  after.forEach(n => { n.style.display = ''; if (n.matches('.cd')) { n.classList.add('skel'); later(() => n.classList.remove('skel'), 420 + t); t += 120; } else n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 420 }); });
+  /* 25/12 (anh: giật khi thẻ hiện): FLIP, hội thoại trượt lên mượt thay vì nhảy */
+  const bd = host.querySelector('.bd'), m = bd && bd.querySelector(':scope > .msgs'), y0 = m ? m.getBoundingClientRect().top : 0;
+  after.forEach(n => { n.style.display = ''; });
+  if (bd) bd.scrollTop = 1e5;
+  const dy = m ? y0 - m.getBoundingClientRect().top : 0;
+  if (m && Math.abs(dy) > 2 && !reduce) { const ez = { duration: 520, easing: 'cubic-bezier(.2,.8,.2,1)' }; m.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], ez); after.forEach(n => n.animate([{ transform: `translateY(${dy + 28}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], ez)); }
+  after.forEach(n => { if (n.matches('.cd')) { n.classList.add('skel'); later(() => n.classList.remove('skel'), 420 + t); t += 120; } else n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 420 }); });
   later(() => { if (S.rep !== R) return; setStop(host, false); if (chipsEl) { chipsEl.style.visibility = ''; chipsEl.animate([{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.2,.9,.25,1)' }); } S.rep = null; guide(); }, after.length ? 560 + t : 80);
-  host.querySelector('.bd')?.scrollTo({ top: 1e5, behavior: 'smooth' });
 }
 function stopReply() {
   const R = S.rep; if (!R) return; const host = scrEl.querySelector(':scope > .scr:not(.leaving)');
@@ -728,15 +737,22 @@ scrEl.addEventListener('click', e => {
   if (guided() && !(S.gt && (el.contains(S.gt) || S.gt.contains(el))) && !['bal', 'tgl', 'lvl', 'dln', 'why3', 'accchg', 'acclose', 'accpick', 'rtab'].includes(el.dataset.act)) { guideBlock(); return; }
   const a = el.dataset.act, to = el.dataset.to;
   if (a.startsWith('go:')) { e.stopPropagation(); return go(a.slice(3)); }
-  if (a === 'mic') { e.stopPropagation(); const h = scrEl.querySelector('.scr:not(.leaving)'); const f = h && h.querySelector('.chatwrap.chat>.ft'); if (S.scr !== 'WA' && f && h.querySelector('.bd .msgs') && f.querySelector('.in')) { S.voice = true; f.querySelector('.in').outerHTML = vdock(); buzz(6); return; } return go('WB'); }
+  /* 25/12 (anh): bấm voice thì màn giữ nguyên, chỉ ô nhập đổi thành ô voice; gửi xong mới sang màn mới như gửi tin nhắn thường */
+  if (a === 'mic') { e.stopPropagation(); const h = scrEl.querySelector('.scr:not(.leaving)'); const f = h && h.querySelector('.chatwrap.chat>.ft'); const cur = f && f.querySelector('.in');
+    if (f && cur && S.flow !== 'w') { const live = !h.querySelector('.bd .msgs'); S.voice = true; if (S.scr === 'WA') S.waVoice = true;
+      h.querySelector('.kb')?.remove(); f.querySelector('.tryq')?.remove(); f.style.paddingBottom = '';
+      const tmp = document.createElement('div'); tmp.innerHTML = vdock(live); const d = tmp.firstElementChild; cur.replaceWith(d);
+      d.animate([{ opacity: .4, transform: 'scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      if (live) playVoice(d, 350); buzz(6); return; }
+    return go('WB'); }
   if (a === 'vkb') { S.voice = false; return go('WA'); }
-  if (a === 'vend') { S.voice = false; const d = el.closest('.vdock'); if (d) d.outerHTML = inp(); return; }
+  if (a === 'vend') { S.voice = false; if (S.scr === 'WA') return render('WA', false, 'none'); const d = el.closest('.vdock'); if (d) { const tmp = document.createElement('div'); tmp.innerHTML = inp(); const n = tmp.firstElementChild; d.replaceWith(n); n.animate([{ opacity: .4 }, { opacity: 1 }], { duration: 220 }); } return; }
   if (a === 'vorb') { buzz(6); return toast(S.scr && /^T3-/.test(S.scr) ? 'Pivi đang nghe, chị cứ nói nhé.' : 'Pivi đang nghe, anh cứ nói nhé.'); }
   if (a === 'why3') { el.classList.toggle('open'); buzz(4); return; }
   /* 25/12 (anh): dừng thì nút dừng thành mic, chữ đã nói thành như vừa gõ xong; gửi luôn được, chạm mic để nói tiếp */
   if (a === 'vstop') { const d = el.closest('.vdock'); if (d) { d.classList.add('stopped'); d.querySelectorAll('.vtx .w').forEach(w => w.classList.add('on', 'ok')); el.dataset.act = 'vresume'; el.setAttribute('aria-label', 'Nói tiếp'); } buzz(6); return; }
   if (a === 'vresume') { const d = el.closest('.vdock'); if (d) { d.classList.remove('stopped'); el.dataset.act = 'vstop'; el.setAttribute('aria-label', 'Dừng'); } buzz(6); return; }
-  if (a === 'vsend') { if (S.scr === 'WB') { S.voice = false; return go('W5'); } return toast('Pivi đang nghe. Anh cứ nói tiếp, hoặc chạm các thẻ để chọn.'); }
+  if (a === 'vsend') { if (S.scr === 'WB' || el.closest('.vdock.live')) { S.voice = false; return go('W5'); } return toast('Pivi đang nghe. Anh cứ nói tiếp, hoặc chạm các thẻ để chọn.'); }
   switch (a) {
     case 'go': if (S.drawer && to === 'C5' && el.closest('.pvc')) { if (/^C(1|5[a-z]?)$/.test(S.scr)) closeDrawer(); return; } /* ở màn khác: demo không cho chạm */
       if (S.drawer && to === 'C5' && /^C(1|5[a-z]?)$/.test(S.scr)) return closeDrawer(); /* 25/12 (anh): đang ở màn Pivi mặc định thì chạm "Pivi · việc cần duyệt" chỉ đóng menu */
@@ -762,7 +778,7 @@ scrEl.addEventListener('click', e => {
     case 'accchg': return accSheet(el.closest('.acc'));
     case 'acclose': return accClose();
     case 'accpick': { const b = S.accB, i = +el.dataset.i; if (b) { b.dataset.sel = i; b.querySelector('.av').innerHTML = accRow(i, +b.dataset.amt, b.dataset.aft && b.dataset.aft.split('|')) + ``; b.querySelector('.av').animate([{ opacity: .3 }, { opacity: 1 }], { duration: 260 }); } el.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === el)); buzz(6); setTimeout(accClose, 180); return; }
-    case 'stoprep': e.stopPropagation(); return stopReply();
+    case 'stoprep': e.stopPropagation(); e.preventDefault(); return;
     case 'contrep': return contReply();
     case 'dln': el.classList.toggle('open'); return;
     case 'rtab': { const c = el.closest('.rq'); c.querySelectorAll('.rqt button').forEach(b => b.classList.toggle('on', b === el)); const l = c.querySelector('.rql'); l.innerHTML = rrows(RQ[el.dataset.k]); l.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' }); return buzz(4); }
