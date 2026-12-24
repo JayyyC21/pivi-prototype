@@ -949,3 +949,9 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .whyc p::before{background:#0346B0}
 .whyc small{color:rgba(3,70,176,.7)}
 .vpill::before{display:none}.vpill{box-shadow:none}
+
+/* 24/12 anh: ruy băng màn thành công rơi nhẹ như tuyết, thưa và chậm, lặp; không bung confetti */
+.res .snow{position:absolute;left:0;right:0;top:-64px;height:470px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+.res .snow i{position:absolute;top:-16px;border-radius:1px;opacity:0;animation:snow var(--d) linear var(--dl) infinite}
+@keyframes snow{0%{opacity:0;transform:translate(0,0) rotate(var(--r0))}12%{opacity:.8}50%{transform:translate(var(--sx),235px) rotate(calc(var(--r0) + 160deg))}88%{opacity:.8}100%{opacity:0;transform:translate(0,470px) rotate(calc(var(--r0) + 320deg))}}
+@media (prefers-reduced-motion:reduce){.res .snow i{animation:none;opacity:.7;top:calc(20px + var(--dl)*14px)}}

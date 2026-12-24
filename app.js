@@ -238,7 +238,9 @@ SC.W5 = () => confirmW(false);
 SC.W6 = () => confirmW(true);
 const RB = [[287, 95, '#0345B0', 10, 10, 40], [113, 113, '#FFC70A', 4, 7, -60], [97, 35, '#0345B0', 10, 6, 80], [209, 13, '#FFE080', 14, 10, -30], [308, 56, '#FFC70A', 7, 7, 120]];
 /* Pattern màn thành công dùng chung: confetti + mascot Vui + thông báo + con số + thẻ nội dung tuỳ biến + 2 nút */
-const success = ({ l1, n, u = ' ₫', l3, card, sec = ['Chia sẻ', 'Chia sẻ biên lai nằm ngoài phạm vi bản demo này.'] }) => `<div class="res">${RB.map((c, i) => `<i class="rb" style="left:calc(50% + ${c[0] - 195}px);top:${c[1]}px;width:${c[3]}px;height:${c[4]}px;background:${c[2]};--fx:${(195 - c[0]) * .8}px;--fy:${70 - c[1]}px;--rot:${c[5]}deg;animation-delay:${.25 + i * .05}s"></i>`).join('')}
+const SN = [[8, '#0345B0', 8, 4, 9, .3, 14, 20], [22, '#FFC70A', 4, 8, 11, 2.2, -10, -40], [35, '#FFE080', 10, 6, 10, 4.6, 12, 70], [50, '#0345B0', 4, 7, 12, 1.2, -14, 10], [63, '#FFC70A', 9, 5, 9.5, 3.4, 10, -60], [76, '#FFE080', 5, 9, 11.5, .8, -12, 30], [90, '#0345B0', 8, 5, 10.5, 5.4, 12, -20]];
+/* Pattern màn thành công dùng chung: ruy băng rơi nhẹ như tuyết (thưa, chậm, lặp) + mascot Vui + thông báo + con số + thẻ nội dung tuỳ biến + 2 nút */
+const success = ({ l1, n, u = ' ₫', l3, card, sec = ['Chia sẻ', 'Chia sẻ biên lai nằm ngoài phạm vi bản demo này.'] }) => `<div class="res"><div class="snow" aria-hidden="true">${SN.map(c => `<i style="left:${c[0]}%;width:${c[2]}px;height:${c[3]}px;background:${c[1]};--d:${c[4]}s;--dl:${c[5]}s;--sx:${c[6]}px;--r0:${c[7]}deg"></i>`).join('')}</div>
   <div class="mw">${mascot(80, 'Vui')}<span class="badge2">${ck('#111113', 13)}</span></div>
   <div class="l1 a">${l1}</div><div class="l2 a" id="amt" data-n="${n}" data-u="${u}">${n.toLocaleString('vi-VN')}${u}</div><div class="l3 a">${l3}</div>
   <div class="cust a">${card}</div>
