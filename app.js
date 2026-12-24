@@ -92,7 +92,10 @@ function typeStep(del) {
   later(() => { S.typing = false; if (!q.isConnected) return; S.waDone = true; scrEl.querySelector('.scr:not(.leaving) .kb .go')?.classList.toggle('hint', !guided()); if (guided()) guide(); }, t + 120);
 }
 /* Câu dài xuống dòng, ô nhập cao theo nội dung (comment anh: text dài bị cắt) */
-const fitQ = q => { q.style.height = 'auto'; q.style.height = q.scrollHeight + 'px'; };
+/* 24/12 (anh): gõ dài thì chữ lên hàng trên, mascot + nút xuống hàng dưới như Claude */
+const fitQ = q => { const box = q.closest('.in'); box?.classList.remove('multi'); q.style.height = 'auto';
+  if (box && q.value && q.scrollHeight > 30) { box.classList.add('multi'); q.style.height = 'auto'; }
+  q.style.height = q.scrollHeight + 'px'; };
 function sendNow(txt) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; q.value = txt; fitQ(q); buzz(6); later(() => S.scr === 'WA' && sendQ(), 220); }
 const kb = () => `<div class="kb">${['qwertyuiop', 'asdfghjkl'].map(r => `<div class="r">${[...r].map(k => `<button data-key="${k}">${k}</button>`).join('')}</div>`).join('')}
   <div class="r r3"><button class="fn" data-key="shift">⇧</button><span class="mid">${[...'zxcvbnm'].map(k => `<button data-key="${k}">${k}</button>`).join('')}</span><button class="fn" data-key="del">⌫</button></div>

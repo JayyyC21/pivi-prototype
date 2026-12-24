@@ -1008,3 +1008,8 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .ntf.col.opn .act{display:flex}
 .ntf.col.opn .act button{flex:none;padding:0 34px}
 .sv2 .svq{font-size:14px;line-height:18px;color:#5E5E66;margin-top:2px}
+/* ô nhập nhiều dòng: chữ trên, mascot + nút dưới (kiểu Claude) */
+.in.focus.multi{flex-wrap:wrap;align-items:center;border-radius:26px;padding:14px 8px 8px 15px;row-gap:6px}
+.in.multi textarea{order:-1;flex:1 0 100%;padding-left:0;max-height:132px;overflow-y:auto}
+.in.multi>img{margin:0}
+.in.multi .mic{margin:0 0 0 auto}
