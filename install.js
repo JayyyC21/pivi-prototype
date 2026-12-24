@@ -13,7 +13,8 @@
   var androidChrome = isAndroid && !inApp && /Chrome\/\d+/.test(ua) && !/; wv\)|SamsungBrowser|EdgA|OPR\/|Firefox|MiuiBrowser|coc_coc|CocCoc|UCBrowser|HuaweiBrowser|HeyTapBrowser|YaBrowser/.test(ua);
 
   var mode = q || (standalone ? '' : isIOS ? (iosSafari ? 'ios' : 'ios-other') : isAndroid ? (androidChrome ? 'android' : 'android-other') : '');
-  if (!mode) return;
+  var framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
+  if (!mode || (framed && !q)) return; /* trong khung artifact claude.ai thì không hiện */
   try { var until = +localStorage.getItem('pvGuideSkip') || 0; if (!q && Date.now() < until) return; } catch (e) {}
 
   var deferred = null;
