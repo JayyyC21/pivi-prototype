@@ -206,7 +206,7 @@ const T3C = {
   aud: `<div class="cd kh sv2 q">${tth('Mua AUD cho kỳ 1', 'Tỷ giá giảm')}<div class="svn">40.000 AUD</div><div class="svq">≈ 710.000.000 ₫</div><i class="ke"></i>${dgs([['Rút từ', 'Sổ học phí du học'], ['Chuyển vào', 'Tài khoản ngoại tệ'], ['So với 2 tuần trước', 'Thấp hơn ≈ 10 triệu']])}
     ${slider('Trượt để mua AUD', 't3buy')}<div class="khn">Kiểm tra số tiền, tỷ giá và tài khoản nhận.</div></div>`
 };
-SC['T3-0'] = () => chat({ body: `<div class="v0 a">${mascot(88)}<p>Chị cứ nói, em đang nghe</p></div>`, ft: vft('listen') });
+SC['T3-0'] = () => chat({ body: `<div class="grow"></div>`, ft: vft('listen') });
 SC['T3-1'] = () => chat({ body: `<div class="grow"></div>`, ft: vft('listen', 'T3-2', T3Q) });
 SC['T3-2'] = () => chat({ body: `<div class="msgs">${qK(T3Q)}${seqB('p', 'Em tìm chi phí du học Úc cho chị nhé.', 1)}</div>`, ft: vft('speak') });
 SC['T3-3'] = () => chat({ body: `<div class="msgs">${seqB('p', 'Năm đầu đại học ở Úc cần khoảng 1,4 tỷ đồng:', 1)}${T3C.cost}${seqB('p', 'Con số này đã sát với dự tính của chị chưa? Chị có con số riêng thì nói em nhé.', 1)}</div>`, ft: vft('listen', 'T3-3b', 'Sát rồi em') });
@@ -837,7 +837,7 @@ const tabs = $('#tabs');
 tabs.innerHTML = `<button data-view="cover">Tổng quan</button>` + ORDER.map(k => `<button data-flow="${k}">${FLOWS[k].tab}</button>`).join('');
 const TOUR = ORDER.filter(k => k !== 'free');
 $('#cards').innerHTML = `<button class="act1" data-flow="free"><span class="n">1</span><b>Tự trải nghiệm</b><span>Tự chạm, gõ hoặc nói với Pivi. Bản demo chỉ dựng sẵn: chuyển tiền, trả hoá đơn, xem việc Pivi đang làm, việc đã xong và cài đặt Pivi.</span><i>Bắt đầu ›</i></button>
-<button class="act2" data-flow="${TOUR[0]}"><span class="n">2</span><b>Xem theo luồng</b><span class="tiers"><em>Tầng 1</em><span>Nhu cầu chung cho mọi khách<small>Hỏi đáp tới mở sổ tiết kiệm</small></span><em>Tầng 2</em><span>Cá nhân hoá theo phân khúc<small>Nhóm nhận lương hụt tiền, Pivi gợi ý ứng lương</small></span><em>Tầng 3</em><span>Cá nhân hoá cho từng khách<small>Khách ưu tiên lo tài chính du học cho con</small></span></span><i>Bắt đầu ›</i></button>`;
+<button class="act2" data-flow="${TOUR[0]}"><span class="n">2</span><b>Xem theo luồng</b><span class="tiers"><em>Tầng 1</em><span>Nhu cầu chung cho mọi khách</span><em>Tầng 2</em><span>Cá nhân hoá theo phân khúc</span><em>Tầng 3</em><span>Cá nhân hoá cho từng khách</span></span><i>Bắt đầu ›</i></button>`;
 
 function startFlow(k, i = 0) { S.voice = false;
   S.flow = k; S.i = i; hist.length = 0; S.t1done = k === 'c' || k === 'free' ? S.t1done : false;

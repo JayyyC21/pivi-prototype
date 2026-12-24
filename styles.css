@@ -958,7 +958,7 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 @keyframes rbFall{0%{opacity:0;transform:translate(0,0) rotate(var(--r0))}4%{opacity:.9}25%{transform:translate(var(--sx),95px) rotate(calc(var(--r0) + 80deg))}50%{transform:translate(0,190px) rotate(calc(var(--r0) + 160deg))}75%{transform:translate(calc(var(--sx) * -1),285px) rotate(calc(var(--r0) + 240deg))}90%{opacity:.8}100%{opacity:0;transform:translate(0,380px) rotate(calc(var(--r0) + 320deg))}}
 @media (prefers-reduced-motion:reduce){.res .snow b{animation:none;opacity:1;transform:translate(var(--bx),var(--by))}.res .snow i{animation:none;opacity:.8}}
 /* 24/12 · T3 voice (Figma 927:11039): quả cầu luôn vàng, nghe = quầng nở/mờ, Pivi nói = sóng chạy */
-.ft.vft{padding-bottom:6px}
+
 .vctl{display:flex;align-items:center;justify-content:space-between;height:112px;padding:0 10px}
 .vctl .vk{width:48px;height:48px;flex:none;display:grid;place-items:center}.vctl .vk svg{width:22px;height:22px}
 .vorb{position:relative;width:80px;height:80px;border-radius:50%;border:0;background:none;display:grid;place-items:center;padding:0;flex:none}
