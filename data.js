@@ -74,7 +74,7 @@ const EYES = {
 
 const FLOWS = {
   t1: {
-    tab: 'Tầng 1', kicker: 'Tầng 1 · Chung cho mọi khách', title: 'Hỏi từ widget tới mở sổ',
+    tab: 'Tầng 1', kicker: 'Tầng 1 · Nhu cầu chung cho mọi khách', title: 'Hỏi từ widget tới mở sổ',
     story: 'Là khách hàng, tôi muốn hỏi Pivi ngay ngoài app và làm xong việc trong một màn chat, không phải tự tìm menu.',
     card: 'yel',
     steps: [
@@ -92,7 +92,7 @@ const FLOWS = {
     ]
   },
   t2: {
-    tab: 'Tầng 2', kicker: 'Tầng 2 · Nhóm EB', title: 'Báo trước khoản thiếu, gợi ý ứng lương',
+    tab: 'Tầng 2', kicker: 'Tầng 2 · Cá nhân hoá theo phân khúc', title: 'Báo trước khoản thiếu, gợi ý ứng lương',
     story: 'Là khách hàng nhận lương, tôi muốn biết trước khoản thiếu và có phương án để cân nhắc.',
     card: 'dark',
     steps: [
@@ -105,7 +105,7 @@ const FLOWS = {
     ]
   },
   t3: {
-    tab: 'Tầng 3', kicker: 'Tầng 3 · Khách ưu tiên', title: 'Nói nhu cầu, Pivi sắp xếp tài sản',
+    tab: 'Tầng 3', kicker: 'Tầng 3 · Cá nhân hoá cho từng khách', title: 'Nói nhu cầu, Pivi sắp xếp tài sản',
     story: 'Là khách hàng ưu tiên, tôi chỉ cần nói nhu cầu, Pivi sắp xếp tài sản và tự lo phần còn lại.',
     card: 'glass',
     steps: [
