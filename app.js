@@ -238,9 +238,9 @@ SC.W5 = () => confirmW(false);
 SC.W6 = () => confirmW(true);
 const RB = [[287, 95, '#0345B0', 10, 10, 40], [113, 113, '#FFC70A', 4, 7, -60], [97, 35, '#0345B0', 10, 6, 80], [209, 13, '#FFE080', 14, 10, -30], [308, 56, '#FFC70A', 7, 7, 120]];
 /* Pattern màn thành công dùng chung: confetti + mascot Vui + thông báo + con số + thẻ nội dung tuỳ biến + 2 nút */
-const SN = [[8, '#0345B0', 8, 4, 9, .3, 14, 20], [22, '#FFC70A', 4, 8, 11, 2.2, -10, -40], [35, '#FFE080', 10, 6, 10, 4.6, 12, 70], [50, '#0345B0', 4, 7, 12, 1.2, -14, 10], [63, '#FFC70A', 9, 5, 9.5, 3.4, 10, -60], [76, '#FFE080', 5, 9, 11.5, .8, -12, 30], [90, '#0345B0', 8, 5, 10.5, 5.4, 12, -20]];
-/* Pattern màn thành công dùng chung: ruy băng rơi nhẹ như tuyết (thưa, chậm, lặp) + mascot Vui + thông báo + con số + thẻ nội dung tuỳ biến + 2 nút */
-const success = ({ l1, n, u = ' ₫', l3, card, sec = ['Chia sẻ', 'Chia sẻ biên lai nằm ngoài phạm vi bản demo này.'] }) => `<div class="res"><div class="snow" aria-hidden="true">${SN.map(c => `<i style="left:${c[0]}%;width:${c[2]}px;height:${c[3]}px;background:${c[1]};--d:${c[4]}s;--dl:${c[5]}s;--sx:${c[6]}px;--r0:${c[7]}deg"></i>`).join('')}</div>
+const SN = [[-150, -70, '#0345B0', 8, 4, 10, 12, 20], [-110, -120, '#FFC70A', 4, 8, 11, -10, -40], [-60, -140, '#FFE080', 10, 6, 9.5, 14, 70], [-20, -95, '#0345B0', 4, 7, 12, -12, 10], [30, -150, '#FFC70A', 9, 5, 10.5, 10, -60], [75, -110, '#FFE080', 5, 9, 11.5, -14, 30], [120, -135, '#0345B0', 8, 5, 9, 12, -20], [160, -60, '#FFC70A', 6, 6, 10, -10, 50], [-170, -20, '#FFE080', 6, 4, 11, 10, -30], [175, -15, '#0345B0', 4, 6, 12, -12, 80]];
+/* Pattern màn thành công dùng chung: ruy băng bung từ mascot như pháo hoa rồi rơi chậm như tuyết + mascot Vui + thông báo + con số + thẻ nội dung tuỳ biến + 2 nút */
+const success = ({ l1, n, u = ' ₫', l3, card, sec = ['Chia sẻ', 'Chia sẻ biên lai nằm ngoài phạm vi bản demo này.'] }) => `<div class="res"><div class="snow" aria-hidden="true">${SN.map((c, i) => `<b style="--bx:${c[0]}px;--by:${c[1]}px;--bd:${(.2 + i * .025).toFixed(3)}s"><i style="width:${c[3]}px;height:${c[4]}px;background:${c[2]};--d:${c[5]}s;--sx:${c[6]}px;--r0:${c[7]}deg"></i></b>`).join('')}</div>
   <div class="mw">${mascot(80, 'Vui')}<span class="badge2">${ck('#111113', 13)}</span></div>
   <div class="l1 a">${l1}</div><div class="l2 a" id="amt" data-n="${n}" data-u="${u}">${n.toLocaleString('vi-VN')}${u}</div><div class="l3 a">${l3}</div>
   <div class="cust a">${card}</div>

@@ -950,8 +950,10 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .whyc small{color:rgba(3,70,176,.7)}
 .vpill::before{display:none}.vpill{box-shadow:none}
 
-/* 24/12 anh: ruy băng màn thành công rơi nhẹ như tuyết, thưa và chậm, lặp; không bung confetti */
-.res .snow{position:absolute;left:0;right:0;top:-64px;height:470px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
-.res .snow i{position:absolute;top:-16px;border-radius:1px;opacity:0;animation:snow var(--d) linear var(--dl) infinite}
-@keyframes snow{0%{opacity:0;transform:translate(0,0) rotate(var(--r0))}12%{opacity:.8}50%{transform:translate(var(--sx),235px) rotate(calc(var(--r0) + 160deg))}88%{opacity:.8}100%{opacity:0;transform:translate(0,470px) rotate(calc(var(--r0) + 320deg))}}
-@media (prefers-reduced-motion:reduce){.res .snow i{animation:none;opacity:.7;top:calc(20px + var(--dl)*14px)}}
+/* 24/12 anh: ruy băng màn thành công bung từ mascot như pháo hoa, rồi rơi chậm như tuyết (lặp, thưa) */
+.res .snow{position:absolute;left:0;right:0;top:-64px;height:520px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+.res .snow b{position:absolute;left:50%;top:148px;opacity:0;animation:rbBurst .9s cubic-bezier(.12,.8,.3,1) var(--bd) both}
+.res .snow i{display:block;border-radius:1px;animation:rbFall var(--d) linear calc(var(--bd) + .85s) infinite}
+@keyframes rbBurst{0%{opacity:0;transform:translate(0,0) scale(.2)}18%{opacity:1}100%{opacity:1;transform:translate(var(--bx),var(--by)) scale(1)}}
+@keyframes rbFall{0%{opacity:0;transform:translate(0,0) rotate(var(--r0))}4%{opacity:.9}25%{transform:translate(var(--sx),95px) rotate(calc(var(--r0) + 80deg))}50%{transform:translate(0,190px) rotate(calc(var(--r0) + 160deg))}75%{transform:translate(calc(var(--sx) * -1),285px) rotate(calc(var(--r0) + 240deg))}90%{opacity:.8}100%{opacity:0;transform:translate(0,380px) rotate(calc(var(--r0) + 320deg))}}
+@media (prefers-reduced-motion:reduce){.res .snow b{animation:none;opacity:1;transform:translate(var(--bx),var(--by))}.res .snow i{animation:none;opacity:.8}}
