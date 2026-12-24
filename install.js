@@ -27,16 +27,18 @@
   var KEBAB = '<svg viewBox="0 0 24 24" width="20" height="20" fill="#0346B0"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
   var PLUS = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0346B0" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
   var CHECK = '<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#111113" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="#FFC709" stroke="none"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
+  var MENU = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0346B0" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>';
+  var CHEV = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#0346B0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
   var k = function (ic, t) { return '<span class="pg-k">' + ic + (t ? '<span>' + t + '</span>' : '') + '</span>'; };
   var step = function (n, html) { return '<li><i>' + n + '</i><div>' + html + '</div></li>'; };
 
   var title = 'Xem demo toàn màn hình', body = '', arrow = '';
   if (mode === 'ios') {
     body = '<ol class="pg-steps">' +
-      step(1, 'Chạm ' + k(DOTS) + ' ở góc dưới bên phải.<small>iOS cũ: chạm ' + k(SHARE) + ' ở thanh dưới.</small>') +
-      step(2, 'Chạm ' + k(SHARE, 'Chia sẻ') + ', rồi chọn ' + k(PLUS, 'Thêm vào MH chính') + '<small>Chưa thấy thì vuốt lên trong bảng chia sẻ.</small>') +
-      step(3, 'Chạm <b>Thêm</b>, rồi mở <b>Pivi demo</b> trên màn hình chính.') + '</ol>';
-    arrow = '<div class="pg-arrow br" aria-hidden="true"></div>';
+      step(1, 'Chạm ' + k(MENU) + ' trong ô địa chỉ ở dưới, chọn ' + k(SHARE, 'Chia sẻ') + '<small>Nếu thấy ' + k(SHARE) + ' ngay trên thanh dưới thì chạm luôn.</small>') +
+      step(2, 'Trong bảng chia sẻ, chạm ' + k(CHEV, 'Xem thêm') + '<small>Máy tiếng Anh: View More.</small>') +
+      step(3, 'Chạm ' + k(PLUS, 'Thêm vào MH chính') + ' rồi <b>Thêm</b>.<small>Máy tiếng Anh: Add to Home Screen → Add.</small>') + '</ol>';
+    arrow = '<div class="pg-arrow bl" aria-hidden="true"></div>';
   } else if (mode === 'android') {
     body = '<button id="pgInstall" class="pg-cta" hidden>Cài Pivi demo</button>' +
       '<ol class="pg-steps" id="pgSteps">' +
@@ -68,10 +70,11 @@
     '.pg-k{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;height:28px;padding:0 8px;border-radius:8px;background:#EDF3FD;color:#0346B0;font-weight:600;font-size:14px;margin:0 2px}.pg-k svg{flex:none}' +
     '.pg-cta{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border:0;border-radius:26px;background:radial-gradient(92% 175% at 14% 21%,#FCF1CF 0%,rgba(255,219,98,.9) 59%,#FDCE2D 100%);color:#111113;font:inherit;font-weight:700;font-size:16px;margin-top:18px;text-decoration:none}' +
     '.pg-copy{height:36px;padding:0 16px;border:0;border-radius:18px;background:#EDF3FD;color:#0346B0;font:inherit;font-weight:600}' +
-    '.pg-skip{display:block;width:auto;margin-top:16px;text-align:left;border:0;background:none;color:#56565E;font:inherit;font-size:14px;padding:8px}' +
+    '.pg-skip{display:block;width:auto;margin:16px 0 0 auto;text-align:right;border:0;background:none;color:#56565E;font:inherit;font-size:14px;padding:8px}' +
     '.pg-ok{text-align:center;padding:8px 0}.pg-ok b{display:block;font-size:19px;margin-top:10px}.pg-ok p{margin:6px 0 0;color:#56565E}' +
     '.pg-arrow{position:fixed;width:44px;height:44px;border-radius:50%;background:#FFC709;box-shadow:0 4px 14px rgba(17,17,19,.25);z-index:2147483001}' +
     '.pg-arrow::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:12px;border-right:2.5px solid #111113;border-bottom:2.5px solid #111113;transform:translate(-50%,-70%) rotate(45deg)}' +
+    '.pg-arrow.bl{left:calc(26% - 22px);bottom:calc(env(safe-area-inset-bottom,0px) + 8px);animation:pgNudgeD 1.6s ease-in-out infinite}' +
     '.pg-arrow.br{right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);animation:pgNudgeD 1.6s ease-in-out infinite}' +
     '.pg-arrow.tr{right:10px;top:calc(env(safe-area-inset-top,0px) + 6px);animation:pgNudgeU 1.6s ease-in-out infinite}.pg-arrow.tr::after{transform:translate(-50%,-30%) rotate(-135deg)}' +
     '@keyframes pgIn{from{opacity:0}}@keyframes pgUp{from{transform:translateY(100%)}}@keyframes pgDown{from{transform:translateY(-100%)}}' +
