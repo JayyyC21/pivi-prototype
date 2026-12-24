@@ -170,7 +170,7 @@ SC['T1-5b'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở s�
 SC['T1-5c'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Để chọn tài khoản trích tiền, em cần anh xác thực.')}${qP('Anh xem lại giúp em nhé.')}</div>`, dock: saveCard(true) });
 
 const WAITN = 'Chưa có kết quả. Không gửi lại yêu cầu.', WAITP = 'Pivi đang xác thực. Anh chưa cần thao tác lại.';
-const confirmCard = (title, r, fid, src = '', lab = 'Trượt để xác nhận') => `<div class="cd a"><h4>${title}</h4>${rows(r)}${src}${slider(lab, 'fid', fid)}</div>${(fid ? note(WAITN) : '')}`;
+const confirmCard = (title, r, fid, src = '', lab = 'Trượt để xác nhận') => `<div class="cd a"><h4>${title}</h4>${rows(r)}${src}${slider(lab, 'fid', fid)}</div>`;
 const confirmT1 = fid => chat({ body: `<div class="msgs">${qK('Ứng 9 triệu')}${qP('Em đề xuất 9 triệu, dư một ít cho chi tiêu tới ngày lương.')}</div>`,
   dock: confirmCard('Ứng lương', [['Số tiền', '9.000.000 ₫'], ['Trả ngày', '05/05 · tự trích khi lương về'], ['Tổng trả', '9.058.000 ₫']], fid, acc({ label: 'Nhận vào tài khoản', aft: ['Số dư sau khi nhận', '12.200.000 ₫'] }), 'Trượt để ứng lương'), ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid() : '' });
 SC['T2-2'] = () => confirmT1(false);
@@ -269,7 +269,7 @@ SC.W4b = () => chat({ top: hdrNB(), body: `<div class="msgs">${seqB('k', 'Chuy�
 const trCard = fid => `<div class="cd a kh sv2"><h4>Chuyển tiền cho Mẹ</h4><div class="svn">2.000.000 ₫</div><i class="ke"></i>
   <div class="dg"><span>Người nhận</span><b>Mẹ</b></div><div class="dg"><span>Số tài khoản</span><b>1204 2222 1234</b></div><div class="dg"><span>Ngân hàng</span><b>Vietcombank</b></div><div class="dg"><span>Phí</span><b>0 ₫</b></div>
   ${acc({ amt: 2000000 })}
-  ${slider('Trượt để xác nhận', 'fid', fid)}</div>${(fid ? note(WAITN) : '')}`;
+  ${slider('Trượt để xác nhận', 'fid', fid)}</div>`;
 /* W5: nối tiếp TR2 (bong bóng "2 triệu") hoặc vào thẳng khi khách gõ/nói đủ "chuyển cho mẹ 2 triệu" */
 const confirmW = fid => { if (!fid) S.trQ = S.prev === 'TR2' ? '2 triệu' : S.prev === 'W6' && S.trQ ? S.trQ : 'Chuyển cho mẹ 2 triệu';
   return chat({ top: hdrNB(), body: `<div class="msgs">${qK(S.trQ || 'Chuyển cho mẹ 2 triệu')}${qP(fid ? WAITP : 'Pivi soạn sẵn rồi, anh xem lại rồi trượt để chuyển nhé.')}</div>`, dock: trCard(fid), ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid() : '' }); };
@@ -278,7 +278,7 @@ SC.W6 = () => confirmW(true);
 /* Hoá đơn: từ Trang Pivi (việc cần duyệt) → xem lại, trượt → Face ID → thành công */
 const billCard = fid => `<div class="cd a kh sv2"><h4>Hoá đơn điện tháng 12</h4><div class="svn">1.240.000 đ</div><i class="ke"></i>
   ${dgs([['Nhà cung cấp', 'EVN Hà Nội'], ['Mã khách hàng', 'PD13 •••• 482'], ['Kỳ', '11/2026 · hạn 20/12'], ['Phí', '0 ₫']])}
-  ${acc({ amt: 1240000 })}${slider('Trượt để thanh toán', 'fid', fid)}</div>${(fid ? note(WAITN) : '')}`;
+  ${acc({ amt: 1240000 })}${slider('Trượt để thanh toán', 'fid', fid)}</div>`;
 const confirmHD = fid => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Duyệt hoá đơn điện tháng 12')}${qP(fid ? WAITP : 'Pivi điền sẵn từ hoá đơn, anh xem lại rồi trượt để thanh toán nhé.')}</div>`, dock: billCard(fid), ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid() : '' });
 SC['HD-1'] = () => confirmHD(false);
 SC['HD-2'] = () => confirmHD(true);
