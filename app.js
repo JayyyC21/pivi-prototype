@@ -65,7 +65,9 @@ SC['T3-8'] = () => lock('09:05', 'Pivi', 'Tỷ giá AUD thấp hơn 2 tuần tr�
 SC.TB2 = () => lock('09:15', 'Cần anh duyệt', 'Mở sổ Cố Định 24 tháng cho con, 50.000.000 ₫. Anh duyệt là Pivi mở ngay.', [['Để sau', 'toast', '', 'Pivi giữ nguyên thông tin đã điền và nhắc lại sau.'], ['Xem và duyệt', 'go', 'T1-5', '', 1]]);
 
 /* Trang chủ (Homepage concept / T1-7) */
-SC.HOME = (lan) => `<div class="scr hm"><div class="sky"><img src="assets/hero.png" alt=""></div>${sb()}
+/* 25/12 (anh): chấm sáng nhỏ trên nền vàng chuyển động rất nhẹ (Figma là PNG tĩnh nên làm bằng code) */
+const SPARK = `<div class="spark" aria-hidden="true">${[[45,15,3,6.8,0.4],[72,12,3,6.5,5.5],[31,8,2,6.0,0.4],[15,41,3,4.7,3.4],[32,46,4,7.8,3.5],[54,9,2,4.7,5.2],[41,32,2,6.4,3.4],[75,58,2,4.9,3.4],[28,29,2,6.4,0.4],[11,45,2,6.2,3.2],[44,35,4,7.7,2.2],[35,56,2,6.9,1.5],[77,25,4,6.2,2.1],[61,24,4,7.9,0.7],[57,16,3,5.0,2.9],[9,48,2,7.2,3.4]].map(([x, y, s, d, dl]) => `<i style="left:${x}%;top:${y}%;--s:${s}px;--d:${d}s;--dl:-${dl}s"></i>`).join('')}</div>`;
+SC.HOME = (lan) => `<div class="scr hm"><div class="sky"><img src="assets/hero.png" alt="">${SPARK}</div>${sb()}
   <div class="hh"><div class="row"><button class="gl" data-act="toast" data-msg="Trang cá nhân nằm ngoài phạm vi bản demo này."><img src="assets/avatar.png" alt="Anh Minh"></button><button class="gl" data-act="toast" data-msg="Thông báo nằm ngoài phạm vi bản demo này.">${ICON.bell}</button></div>
   <h1 class="a">${greet().split(',')[0]}, <span style="color:#fff">${lan ? 'chị Lan' : 'anh Minh'}!</span></h1>
   ${lan ? `<button class="vx vxw a" data-act="toast" data-msg="Chạm mic ở ô Pivi để hỏi về 3 sổ này.">${ck('#111113')}3 sổ của chị đáo hạn trong tháng 5 <b>${IL('chev', 18, '#0346B0')}</b></button>` : S.t1done ? `<button class="vx vxw a" data-act="go" data-to="C4">${ck('#111113')}Vừa mở sổ Học phí lớp 1 cho con <b>${IL('chev', 18, '#0346B0')}</b></button>` : ''}
