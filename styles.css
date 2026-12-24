@@ -1073,3 +1073,4 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .in.vdock .vtx.said span{opacity:0;color:#111113;transition:opacity .3s}.in.vdock .vtx.said span.on{opacity:.35}.in.vdock .vtx.said span.ok{opacity:1}
 .in.vdock.speak .vmid .vw i,.in.vdock.idle .vmid .vw i{animation:none;opacity:.35}
 .vft .in.vdock{margin:0}
+.acts2 .tiers>span small{display:block;font-size:13px;line-height:18px;color:#6B6B72;margin-top:1px}.acts2 .tiers>span{color:#111113;font-weight:500}
