@@ -1110,3 +1110,6 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .in.vdock.stopped .vlogo{display:block}
 .in.vdock.stopped .vcl,.in.vdock.stopped .vmid{display:none}
 .in.vdock.stopped .vst{margin-left:auto}
+.in.vdock .vst .vmic svg{width:18px;height:18px;display:block}
+.in.vdock.stopped .vst .vmic{display:grid;place-items:center}
+.in.vdock .vst .vmic{color:#111113}
