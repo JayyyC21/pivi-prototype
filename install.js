@@ -12,10 +12,14 @@
   var iosSafari = isIOS && !inApp && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|YaBrowser|DuckDuckGo/.test(ua);
   var androidChrome = isAndroid && !inApp && /Chrome\/\d+/.test(ua) && !/; wv\)|SamsungBrowser|EdgA|OPR\/|Firefox|MiuiBrowser|coc_coc|CocCoc|UCBrowser|HuaweiBrowser|HeyTapBrowser|YaBrowser/.test(ua);
 
-  var mode = q || (standalone ? '' : isIOS ? (iosSafari ? 'ios' : 'ios-other') : isAndroid ? (androidChrome ? 'android' : 'android-other') : '');
+  var detected = isIOS ? (iosSafari ? 'ios' : 'ios-other') : isAndroid ? (androidChrome ? 'android' : 'android-other') : '';
+  var mode = q || (standalone ? '' : detected);
   var framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
-  if (!mode || (framed && !q)) return; /* trong khung artifact claude.ai thì không hiện */
-  try { var until = +localStorage.getItem('pvGuideSkip') || 0; if (!q && Date.now() < until) return; } catch (e) {}
+  var auto = !!mode && !(framed && !q); /* trong khung artifact claude.ai thì không tự hiện */
+  try { var until = +localStorage.getItem('pvGuideSkip') || 0; if (!q && Date.now() < until) auto = false; } catch (e) {}
+  /* nút "Tải về" ở Tổng quan (24/12): mở lại hướng dẫn bất cứ lúc nào; máy tính thì cho chọn iPhone / Android */
+  window.pvGuide = function () { if (!document.getElementById('pvGuide')) show(detected || 'pick'); };
+  window.pvStandalone = standalone;
 
   var deferred = null;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; var b = document.getElementById('pgInstall'); if (b) b.hidden = false; var s = document.getElementById('pgSteps'); if (s && mode === 'android') s.classList.add('alt'); });
@@ -32,6 +36,7 @@
   var k = function (ic, t) { return '<span class="pg-k">' + ic + (t ? '<span>' + t + '</span>' : '') + '</span>'; };
   var step = function (n, html) { return '<li><i>' + n + '</i><div>' + html + '</div></li>'; };
 
+  function build(mode) {
   var title = 'Xem demo toàn màn hình', body = '', arrow = '';
   if (mode === 'ios') {
     body = '<ol class="pg-steps">' +
@@ -56,9 +61,11 @@
       step(2, 'Mở <b>' + (ios ? 'Safari' : 'Chrome') + '</b>, dán link vào ô địa chỉ.') +
       step(3, 'Trang sẽ hướng dẫn cài thành app trong vài giây.') + '</ol>';
   }
-
+  return { title: title, body: body, arrow: arrow };
+  }
   var css = '#pvGuide{position:fixed;inset:0;z-index:2147483000;background:rgba(17,17,19,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;font:15px/21px "Be Vietnam Pro",Inter,-apple-system,system-ui,sans-serif;color:#111113;animation:pgIn .3s ease both}' +
     '#pvGuide.top{align-items:flex-start}' +
+    '#pvGuide.mid{align-items:center;padding:16px}#pvGuide.mid .pg-card{border-radius:28px;padding-bottom:20px}' +
     '.pg-card{position:relative;width:100%;max-width:440px;background:#fff;border-radius:28px 28px 0 0;padding:24px 20px calc(env(safe-area-inset-bottom,0px) + 20px);box-shadow:0 -8px 32px rgba(17,17,19,.12);animation:pgUp .4s cubic-bezier(.2,.8,.2,1) both}' +
     '#pvGuide.top .pg-card{border-radius:0 0 28px 28px;padding-top:calc(env(safe-area-inset-top,0px) + 24px);animation-name:pgDown}' +
     '.pg-hd{display:flex;align-items:center;gap:12px}.pg-app{width:52px;height:52px;border-radius:12px;flex:none;box-shadow:0 0 0 1px rgba(17,17,19,.08)}' +
@@ -70,6 +77,7 @@
     '.pg-k{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;height:28px;padding:0 8px;border-radius:8px;background:#EDF3FD;color:#0346B0;font-weight:600;font-size:14px;margin:0 2px}.pg-k svg{flex:none}' +
     '.pg-cta{display:flex;align-items:center;justify-content:center;width:100%;height:52px;border:0;border-radius:26px;background:radial-gradient(92% 175% at 14% 21%,#FCF1CF 0%,rgba(255,219,98,.9) 59%,#FDCE2D 100%);color:#111113;font:inherit;font-weight:700;font-size:16px;margin-top:18px;text-decoration:none}' +
     '.pg-copy{height:36px;padding:0 16px;border:0;border-radius:18px;background:#EDF3FD;color:#0346B0;font:inherit;font-weight:600}' +
+    '.pg-seg{display:flex;gap:4px;padding:4px;border-radius:14px;background:#EDF3FD;margin-top:16px}.pg-seg button{flex:1;height:36px;border:0;border-radius:10px;background:none;font:inherit;font-weight:600;color:#0346B0}.pg-seg button.on{background:#fff;box-shadow:0 1px 4px rgba(17,17,19,.08);color:#111113}' +
     '.pg-skip{display:block;width:auto;margin:16px 0 0 auto;text-align:right;border:0;background:none;color:#56565E;font:inherit;font-size:14px;padding:8px}' +
     '.pg-ok{text-align:center;padding:8px 0}.pg-ok b{display:block;font-size:19px;margin-top:10px}.pg-ok p{margin:6px 0 0;color:#56565E}' +
     '.pg-arrow{position:fixed;width:44px;height:44px;border-radius:50%;background:#FFC709;box-shadow:0 4px 14px rgba(17,17,19,.25);z-index:2147483001}' +
@@ -81,16 +89,21 @@
     '@keyframes pgNudgeD{50%{transform:translateY(6px)}}@keyframes pgNudgeU{50%{transform:translateY(-6px)}}' +
     '@media (prefers-reduced-motion:reduce){#pvGuide,.pg-card,.pg-arrow{animation:none!important}}';
 
-  function show() {
-    var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
-    var w = document.createElement('div'); w.id = 'pvGuide'; if (mode === 'ios') {} else if (mode === 'android') w.className = 'top';
+  function show(mode) {
+    var pick = mode === 'pick'; if (pick) mode = 'ios';
+    var g = build(mode), title = g.title, body = g.body, arrow = pick ? '' : g.arrow;
+    if (pick) body = '<div class="pg-seg"><button class="on" data-m="ios">iPhone</button><button data-m="android">Android</button></div><div id="pgBody">' + body + '</div>';
+    if (!document.getElementById('pgCss')) { var st = document.createElement('style'); st.id = 'pgCss'; st.textContent = css; document.head.appendChild(st); }
+    var w = document.createElement('div'); w.id = 'pvGuide'; if (mode === 'android' && !pick) w.className = 'top'; if (pick) w.className = 'mid';
     w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', title);
     w.innerHTML = '<div class="pg-card"><div class="pg-hd">' + ICON + '<div><b>' + title + '</b><small>Cài nhanh trong 30 giây, mở như app thật.</small></div></div>' + body +
-      '<button class="pg-skip" id="pgSkip">Để sau, xem trên trình duyệt</button></div>' + arrow;
+      '<button class="pg-skip" id="pgSkip">' + (pick ? 'Đóng' : 'Để sau, xem trên trình duyệt') + '</button></div>' + arrow;
     document.body.appendChild(w);
     if (deferred && mode === 'android') { document.getElementById('pgInstall').hidden = false; document.getElementById('pgSteps').classList.add('alt'); }
     var close = function () { try { localStorage.setItem('pvGuideSkip', String(Date.now() + 12 * 3600e3)); } catch (e) {} w.remove(); };
     document.getElementById('pgSkip').onclick = close;
+    w.addEventListener('click', function (e) { if (e.target === w) w.remove(); });
+    if (pick) w.querySelectorAll('.pg-seg button').forEach(function (b) { b.onclick = function () { w.querySelectorAll('.pg-seg button').forEach(function (x) { x.classList.toggle('on', x === b); }); document.getElementById('pgBody').innerHTML = build(b.dataset.m).body; var ib2 = document.getElementById('pgInstall'); if (ib2) ib2.remove(); }; });
     var ib = document.getElementById('pgInstall');
     if (ib) ib.onclick = function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function (r) { deferred = null; if (r.outcome !== 'accepted') { ib.hidden = true; document.getElementById('pgSteps').classList.remove('alt'); } }); };
     var cp = document.getElementById('pgCopy');
@@ -101,5 +114,6 @@
       else prompt('Sao chép link này:', url);
     };
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+  var go = function () { var d = document.getElementById('dlBtn'); if (d) { if (standalone) d.hidden = true; d.onclick = window.pvGuide; } if (auto) show(mode); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

@@ -1025,3 +1025,7 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .bento>.wi{padding:16px;min-height:128px}
 .bento>.wi .ic36{margin-bottom:12px}
 .bento>.wi small{margin-top:4px}
+/* nút Tải về ở Tổng quan (24/12): nhẹ, đủ nhận biết */
+.dl-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px 0 11px;margin-top:12px;border-radius:16px;background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(3,70,176,.14);color:#0346B0;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.dl-btn svg{flex:none}
+.dl-btn:active{transform:scale(.97)}
