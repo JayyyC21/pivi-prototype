@@ -834,8 +834,8 @@ function endCard() {
 const tabs = $('#tabs');
 tabs.innerHTML = `<button data-view="cover">Tổng quan</button>` + ORDER.map(k => `<button data-flow="${k}">${FLOWS[k].tab}</button>`).join('');
 const TOUR = ORDER.filter(k => k !== 'free');
-$('#cards').innerHTML = `<button class="act1" data-flow="free"><span class="n">1</span><b>Tự trải nghiệm</b><span>Bấm, gõ hoặc nói với Pivi như khách hàng thật. Đây là bản demo nên chỉ một số tính năng và câu hỏi được dựng sẵn.</span><i>Bắt đầu ›</i></button>
-<button class="act2" data-flow="${TOUR[0]}"><span class="n">2</span><b>Xem theo luồng</b><span>Pivi dẫn anh/chị đi lần lượt qua ${TOUR.length} luồng demo, từng bước một.</span><i>Bắt đầu ›</i></button>`;
+$('#cards').innerHTML = `<button class="act1" data-flow="free"><span class="n">1</span><b>Tự trải nghiệm</b><span>Tự chạm, gõ hoặc nói với Pivi. Bản demo chỉ dựng sẵn: chuyển tiền, trả hoá đơn, xem việc Pivi đang làm, việc đã xong và cài đặt Pivi.</span><i>Bắt đầu ›</i></button>
+<button class="act2" data-flow="${TOUR[0]}"><span class="n">2</span><b>Xem theo luồng</b><span class="tiers"><em>Tầng 1</em><span>Hỏi đáp tới mở sổ tiết kiệm cho con</span><em>Tầng 2</em><span>Hụt tiền trước ngày lương, Pivi gợi ý ứng lương</span><em>Tầng 3</em><span>Khách ưu tiên nói với Pivi, lo tài chính du học</span></span><i>Bắt đầu ›</i></button>`;
 
 function startFlow(k, i = 0) { S.voice = false;
   S.flow = k; S.i = i; hist.length = 0; S.t1done = k === 'c' || k === 'free' ? S.t1done : false;

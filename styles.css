@@ -1068,3 +1068,4 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .in.vdock.stopped .vst{opacity:.4;pointer-events:none}
 .ft .in.vdock .vtx{color:#111113}
 .in.vdock .vtx span.w{color:#111113}
+.acts2 .tiers{display:grid!important;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px}.acts2 .tiers em{font-style:normal;font-weight:600;color:#0346B0;white-space:nowrap}.acts2 .tiers>span{display:block;margin:0}
