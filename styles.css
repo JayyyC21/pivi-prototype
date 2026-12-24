@@ -1046,3 +1046,14 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 @property --pvRim{syntax:'<angle>';inherits:false;initial-value:200deg}
 @keyframes pvRim{to{--pvRim:560deg}}
 @media (prefers-reduced-motion:reduce){.ft .in::before{animation:none}}
+/* 25/12 0h40 (comment anh): thanh đang nghe đồng bộ với ô chat: cùng viên glass + viền vàng chạy, trong có bàn phím, sóng + "Pivi đang nghe…", nút đóng, nút gửi vàng tròn */
+.ft .in.vdock{height:52px;padding:0 6px;gap:2px;cursor:default;flex-wrap:nowrap;align-items:center}
+.in.vdock>button{margin:0;align-self:center}
+.in.vdock .vk{width:40px;height:40px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:none;box-shadow:none;padding:0}
+.in.vdock .vk svg{width:20px;height:20px}
+.in.vdock .vmid{flex:1;min-width:0;height:100%;display:flex;align-items:center;gap:10px;border:0;background:none;padding:0 4px;font:inherit;font-size:15px;color:#56565E;text-align:left}
+.in.vdock .vmid .vw{display:flex;align-items:center;gap:3px;flex:none}
+.in.vdock .vmid .vw i{width:3px;border-radius:1.5px;background:#E0A800;animation:wave .9s ease-in-out infinite}
+.in.vdock .vgo{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:var(--radc);display:grid;place-items:center;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 10px rgba(150,110,0,.18)}
+.in.vdock .vgo svg{width:20px;height:20px}
+@media (prefers-reduced-motion:reduce){.in.vdock .vmid .vw i{animation:none}}

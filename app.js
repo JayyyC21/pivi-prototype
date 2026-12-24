@@ -21,7 +21,7 @@ const t36 = (t, st = true) => `<div class="t36 ${st ? 'st' : 'a'}">${t}</div>`;
 const srcp = t => `<div class="srcp a">${IL('info', 14, '#6B6B72')}${t}</div>`;
 const inp = (ph = 'Nhắn cho Pivi', to = 'WA') => `<button class="in" data-act="input" data-to="${to}"><img src="assets/pivi-mascot.png" alt=""><span class="t">${ph}</span><span class="mic" data-act="mic" role="button" aria-label="Nói">${ICON.wave}</span></button>`;
 const chips = (a, cls = '') => a.length ? `<div class="chips">${a.map(c => `<button class="chip ${cls}" data-act="${c[1] || 'noop'}" ${c[2] ? `data-to="${c[2]}"` : ''} ${c[3] ? `data-msg="${c[3]}"` : ''}>${c[0]}</button>`).join('')}</div>` : '';
-const vdock = () => `<div class="vdock"><button class="gl vk" data-act="vkb" aria-label="Chuyển sang gõ">${ICON.keyboard}</button><button class="vpill" data-act="vsend" aria-label="Chạm để gửi"><span class="vw">${[8, 14, 20, 14, 8].map((h, i) => `<i style="height:${h}px;animation-delay:${i * .13}s"></i>`).join('')}</span><span class="vl">Pivi đang nghe</span></button><button class="gl vk" data-act="vend" aria-label="Dừng nghe"><svg viewBox="0 0 22 22" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8.25"/><path d="M8.4 8.4l5.2 5.2M13.6 8.4l-5.2 5.2"/></svg></button></div>`;
+const vdock = () => `<div class="in vdock"><button class="vk" data-act="vkb" aria-label="Chuyển sang gõ">${ICON.keyboard}</button><button class="vmid" data-act="vsend" aria-label="Pivi đang nghe, chạm để gửi"><span class="vw">${[8, 14, 20, 14, 8].map((h, i) => `<i style="height:${h}px;animation-delay:${i * .13}s"></i>`).join('')}</span><span class="vl">Pivi đang nghe…</span></button><button class="vk vx" data-act="vend" aria-label="Dừng nghe"><svg viewBox="0 0 22 22" fill="none" stroke="#56565E" stroke-width="1.6" stroke-linecap="round"><path d="M7 7l8 8M15 7l-8 8"/></svg></button><button class="vgo" data-act="vsend" aria-label="Chạm để gửi"><svg viewBox="0 0 20 20" fill="none" stroke="#111113" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5V4.5M5.5 9l4.5-4.5L14.5 9"/></svg></button></div>`;
 const foot = (ph, ch = [], chcls) => `<div class="ft">${chips(ch, chcls)}${S.voice ? vdock() : inp(ph)}</div>`;
 const note = t => `<div class="nt a">${IL('info', 16, '#6B6B73')}${t}</div>`;
 const arrowR = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111113" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10h13M11.5 5l5 5-5 5"/></svg>';
@@ -977,6 +977,21 @@ if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
   addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX < 24 && S.flow ? t.clientX : null; sy = t.clientY; }, { passive: true });
   addEventListener('touchend', e => { if (sx === null) return; const t = e.changedTouches[0]; if (t.clientX - sx > 70 && Math.abs(t.clientY - sy) < 80) { if (history.state && history.state.pvs) history.back(); else appBack(); } sx = null; }, { passive: true });
 }
+/* 25/12 0h35 (comment anh): vào màn chat từ một lối vào bên ngoài (Trang chủ, widget, màn hình chính) thì chữ gợi ý trong ô nhập chạy ra từng chữ */
+{ const ENTRY = id => WALL.has(id) || id === 'HOME' || id === 'T1-7' || id === 'T3-H';
+  let tok = 0;
+  const _r2 = render; render = function (id, push = true, how) {
+    const prev = S.scr; const r = _r2.call(this, id, push, how);
+    if (prev && ENTRY(prev) && isChat(id) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const my = ++tok; const box = document.querySelector('#screen .ft .in'); if (!box) return r;
+      const sp = box.querySelector('.t'), ta = box.querySelector('textarea');
+      const full = sp ? sp.textContent : ta ? ta.placeholder : ''; if (!full) return r;
+      const set = t => { if (sp) sp.textContent = t; else ta.placeholder = t; };
+      set(''); let i = 0;
+      const step = () => { if (my !== tok || S.scr !== id) { set(full); return; } i++; set(full.slice(0, i)); if (i < full.length) setTimeout(step, 28 + Math.random() * 22); };
+      setTimeout(step, 420);
+    }
+    return r; }; }
 window.PV = { go: id => render(id, false), S, ids: () => Object.keys(SC) };
 fromHash(); fit();
 }
