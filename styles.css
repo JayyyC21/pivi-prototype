@@ -1035,10 +1035,14 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
   backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);
   box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.45),0 10px 28px -8px rgba(150,110,0,.16),0 1px 2px rgba(17,17,19,.04)}
 .ft .in::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
-  background:linear-gradient(110deg,rgba(255,199,9,.95) 0%,rgba(255,210,70,.6) 30%,rgba(255,236,170,.45) 55%,rgba(255,255,255,.7) 80%,rgba(255,255,255,.4) 100%);
+  background:conic-gradient(from var(--pvRim),rgba(255,199,9,.95) 0deg,rgba(255,212,80,.55) 50deg,rgba(255,238,180,.35) 120deg,rgba(255,255,255,.6) 200deg,rgba(255,236,170,.4) 290deg,rgba(255,199,9,.95) 360deg);animation:pvRim 7s linear infinite;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .ft .in.focus{box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(255,255,255,.45),0 12px 32px -8px rgba(150,110,0,.22),0 1px 2px rgba(17,17,19,.04)}
 .ft .in .mic{background:linear-gradient(180deg,#fff,rgba(255,255,255,.72));box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 0 0 1px rgba(230,180,20,.18),0 3px 10px rgba(150,110,0,.10)}
 .ft .chip,.bd .chips .chip{background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.6));
   backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);
   box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(230,180,20,.24),0 4px 12px -4px rgba(150,110,0,.12)}
+/* 25/12 0h20 (comment anh): dải vàng trên viền ô chat chạy chậm quanh mép, nhẹ, không nhấp nháy */
+@property --pvRim{syntax:'<angle>';inherits:false;initial-value:200deg}
+@keyframes pvRim{to{--pvRim:560deg}}
+@media (prefers-reduced-motion:reduce){.ft .in::before{animation:none}}
