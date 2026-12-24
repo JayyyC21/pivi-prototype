@@ -1062,3 +1062,9 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .in.vdock .vgo{width:40px;height:40px;flex:none;border:0;border-radius:50%;background:var(--radc);display:grid;place-items:center;padding:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 3px 10px rgba(150,110,0,.18)}
 .in.vdock .vgo svg{width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){.in.vdock .vmid .vw i{animation:none}}
+/* voice WB: chữ chạy trong ô nhập (từ mới mờ), dừng = sóng đứng yên, gửi mới thành bong bóng */
+.in.vdock .vtx .w{opacity:0;transition:opacity .3s}.in.vdock .vtx .w.on{opacity:.35}.in.vdock .vtx .w.ok{opacity:1}
+.in.vdock.stopped .vmid .vw i{animation:none;opacity:.45}
+.in.vdock.stopped .vst{opacity:.4;pointer-events:none}
+.ft .in.vdock .vtx{color:#111113}
+.in.vdock .vtx span.w{color:#111113}
