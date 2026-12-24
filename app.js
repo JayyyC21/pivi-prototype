@@ -72,7 +72,7 @@ SC.HOME = (lan) => `<div class="scr hm"><div class="sky"><img src="assets/hero.p
   <div class="a hin ${S.t1done || lan ? 'after' : ''}">${lan ? inp('Nhắn cho Pivi', 'T3-0').replace('data-act="mic"', 'data-act="go" data-to="T3-0"') : inp('Nhắn cho Pivi', 'C1')}</div></div>
   <div class="paper"><div class="bal a"><small>Tổng số dư ${ICON.eye}</small><div>${lan ? '420.000.000' : '128.450.000'} <span class="vnd">₫</span></div></div>
   <div class="acts a"><button class="y" data-act="go" data-to="TR">${ICON.send}Chuyển tiền</button><button data-act="toast" data-msg="Quét QR nằm ngoài phạm vi bản demo này.">${ICON.qr}QR</button></div>
-  <div class="cap a">Dịch vụ</div><div class="svc a"><span>Hoá đơn</span><span>Nạp ĐT</span><span>Tiết kiệm</span><span>Tất cả</span></div>
+  <div class="cap a">Dịch vụ</div><div class="svc a">${lan ? '<span>Hoá đơn</span>' : '<span data-act="go" data-to="HD-1">Hoá đơn</span>'}<span>Nạp ĐT</span><span>Tiết kiệm</span><span>Tất cả</span></div>
   <div class="cap a">Dành cho bạn</div><div class="promo a"><i class="p3"></i><i class="p2"></i><button class="p1" data-act="toast" data-msg="Ưu đãi nằm ngoài phạm vi bản demo này."><small>PV OIL · ưu đãi</small><b>Hoàn 5% khi đổ xăng bằng thẻ PVConnect</b><span>Đến 31/12/2026</span></button></div></div>
   <div class="tfade"></div>
   <div class="tabbar"><div class="home">${ICON.tabhome}Trang chủ</div><span class="t">${ICON.tabcard}</span><span class="t"><img src="assets/tab-history.png" alt="" width="22" height="22"></span><span class="t">${ICON.tabset}</span></div>${hi()}</div>`;
