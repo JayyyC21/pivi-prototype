@@ -176,7 +176,7 @@ const progressCard = () => `<div class="cd p20 sh a" style="margin-top:16px"><di
 SC['T1-6'] = () => chat({ top: hdr('HOMEBACK', false, true), body: success({ l1: 'Mở sổ thành công', n: 50000000, l3: 'Học phí lớp 1 cho con · 8 tháng', card: `<div class="rows">${rows([['Nhận về khi đáo hạn', '≈ 51,67 triệu'], ['Tiền lãi', '≈ 1,67 triệu · 5,0%/năm'], ['Đáo hạn', '24/8/2027, trước kỳ nhập học']])}</div>`, sec: ['Xem sổ', 'Chi tiết sổ nằm ngoài phạm vi bản demo này.'] }) });
 
 /* T2 · nhóm EB, thiếu tiền trước ngày lương → ứng lương (Figma 927:10667, anh duyệt 24/12) */
-const T2 = { t: 'Anh sắp thiếu khoảng 8,6 triệu cho thẻ và tiền nhà.', c: [['Ứng lương 9 triệu', 'Phí ≈ 58 nghìn', 'Trả một lần khi lương về 5/5, em tự trích.', 1], ['Trả góp sao kê thẻ', 'Phí ≈ 136 nghìn', 'Chia 6,8 triệu thành 3 kỳ.', 0]] };
+const T2 = { t: 'Anh sắp thiếu khoảng 8,6 triệu cho các khoản đến hạn trước lương.', c: [['Ứng lương 9 triệu', 'Phí ≈ 58 nghìn', 'Trả một lần khi lương về 5/5, em tự trích.', 1], ['Trả góp sao kê thẻ', 'Phí ≈ 136 nghìn', 'Chia 6,8 triệu thành 3 kỳ.', 0]] };
 const t2top = () => `${eb('Còn 13 ngày nữa tới lương 5/5')}${t36(T2.t)}<div class="grow"></div>`;
 SC['T2-1'] = () => chat({ body: `${t2top()}
   <div class="car a" id="car">${T2.c.map(c => `<div class="cd"><div class="hrow"><h5>${c[0]}</h5><span class="tg">${c[1]}</span></div><p>${c[2]}</p>${c[3] ? `<button class="why" data-act="go:T2-why">Vì sao Pivi gợi ý</button><button class="ch38" data-act="go" data-to="T2-2">Chọn cách này</button>` : `<button class="ch38" data-act="toast" data-msg="Trong bản demo, anh chọn Ứng lương để đi tiếp.">Chọn cách này</button>`}</div>`).join('')}</div>
