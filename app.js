@@ -677,9 +677,14 @@ function closeDrawer() { guideTip(null); scrEl.querySelector(':scope > .scr:not(
 
 /* Chạm vào phần chưa làm: luôn báo bằng toast để khách biết bản demo không bị đơ */
 const TAP = 'button,.srch,.pill,.lr,.rw,.cd,.chip,.tabbar>*,.svc>*,.ntf,.tile,.sg>*,.bento>*,.lst>*,.bal,.car>*,.vd,.xc,.srcp,.nc,.paper,.why,.ic36,.gl,.wg,.masc,.tl>*,.sbar,.status';
+function guideBlock() {
+  buzz(6);
+  if (S.gt && S.gt.isConnected) { S.gt.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 360, easing: 'ease-out' }); S.gt.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return toast('Trong luồng này, anh chạm vào chỗ đang sáng nhé.'); }
+  toast(AUTO.has(S.scr) || S.rep || (S.seqEnd || 0) > performance.now() ? 'Pivi đang làm, anh chờ chút nhé. Chỗ cần chạm sẽ sáng lên.' : 'Trong luồng này, anh chờ chút, chỗ cần chạm sẽ sáng lên.');
+}
 function noAct(e) {
   const t = e.target; if (t.closest('.sl,input,textarea,.kb,.toast')) return;
-  if (guided() && S.gt && t.closest(TAP)) return toast('Trong luồng này, anh chạm vào chỗ đang sáng nhé.');
+  if (guided() && t.closest(TAP)) return guideBlock();
   hesitate();
   const el = t.closest(TAP); if (!el || !scrEl.contains(el)) return;
   const card = el.closest('.cd');
@@ -700,7 +705,8 @@ scrEl.addEventListener('click', e => {
   if (e.target.closest('.n123')) return toast('Bàn phím demo chỉ có chữ cái.');
   const el = e.target.closest('[data-act]'); if (!el) return noAct(e);
   S.navDrawer = !!el.closest('.drw');
-  if (guided() && S.gt && !el.contains(S.gt) && !S.gt.contains(el) && !['BACK', 'bal', 'tgl', 'lvl', 'chipmsg'].includes(el.dataset.act)) { S.gt.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 360, easing: 'ease-out' }); return toast('Trong luồng này, anh chạm vào chỗ đang sáng nhé.'); }
+  /* 24/12 (comment anh): Xem theo luồng chặn mọi chạm điều hướng khác (kể cả Back, menu), chỉ cho chạm đúng chỗ đang sáng; thao tác tại chỗ (mở/thu gọn, xem số dư) vẫn được */
+  if (guided() && !(S.gt && (el.contains(S.gt) || S.gt.contains(el))) && !['bal', 'tgl', 'lvl', 'dln', 'why3', 'accchg', 'acclose', 'accpick', 'rtab'].includes(el.dataset.act)) { guideBlock(); return; }
   const a = el.dataset.act, to = el.dataset.to;
   if (a.startsWith('go:')) { e.stopPropagation(); return go(a.slice(3)); }
   if (a === 'mic') { e.stopPropagation(); const h = scrEl.querySelector('.scr:not(.leaving)'); const f = h && h.querySelector('.chatwrap.chat>.ft'); if (S.scr !== 'WA' && f && h.querySelector('.bd .msgs') && f.querySelector('.in')) { S.voice = true; f.querySelector('.in').outerHTML = vdock(); buzz(6); return; } return go('WB'); }
