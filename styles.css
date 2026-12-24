@@ -1013,3 +1013,10 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .in.multi textarea{order:-1;flex:1 0 100%;padding-left:0;max-height:132px;overflow-y:auto}
 .in.multi>img{margin:0}
 .in.multi .mic{margin:0 0 0 auto}
+/* 24/12 21h (anh): contrast ô nhập theo kiểu Claude, vẫn glass:
+   nền trắng đặc hơn + blur mạnh, viền mảnh trung tính, bóng mềm tách khỏi nền kem; chữ gợi ý ≥ 4.5:1 */
+.ft .in{background:rgba(255,255,255,.86);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(17,17,19,.08),0 4px 16px rgba(17,17,19,.06);color:#56565E}
+.ft .in.focus{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 1px rgba(17,17,19,.12),0 4px 16px rgba(17,17,19,.08)}
+.ft .in textarea::placeholder,.ft .in input::placeholder{color:#56565E}
+.ft .in .mic{background:#fff;box-shadow:0 0 0 1px rgba(17,17,19,.08)}
