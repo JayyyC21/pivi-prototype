@@ -957,3 +957,37 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 @keyframes rbBurst{0%{opacity:0;transform:translate(0,0) scale(.2)}18%{opacity:1}100%{opacity:1;transform:translate(var(--bx),var(--by)) scale(1)}}
 @keyframes rbFall{0%{opacity:0;transform:translate(0,0) rotate(var(--r0))}4%{opacity:.9}25%{transform:translate(var(--sx),95px) rotate(calc(var(--r0) + 80deg))}50%{transform:translate(0,190px) rotate(calc(var(--r0) + 160deg))}75%{transform:translate(calc(var(--sx) * -1),285px) rotate(calc(var(--r0) + 240deg))}90%{opacity:.8}100%{opacity:0;transform:translate(0,380px) rotate(calc(var(--r0) + 320deg))}}
 @media (prefers-reduced-motion:reduce){.res .snow b{animation:none;opacity:1;transform:translate(var(--bx),var(--by))}.res .snow i{animation:none;opacity:.8}}
+/* 24/12 · T3 voice (Figma 927:11039): quả cầu luôn vàng, nghe = quầng nở/mờ, Pivi nói = sóng chạy */
+.ft.vft{padding-bottom:6px}
+.vctl{display:flex;align-items:center;justify-content:space-between;height:112px;padding:0 10px}
+.vctl .vk{width:48px;height:48px;flex:none;display:grid;place-items:center}.vctl .vk svg{width:22px;height:22px}
+.vorb{position:relative;width:80px;height:80px;border-radius:50%;border:0;background:none;display:grid;place-items:center;padding:0;flex:none}
+.vorb::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--radc);z-index:1}
+.vorb .vw{position:relative;z-index:2;display:flex;align-items:center;gap:4px}
+.vorb .vw i{width:3.5px;border-radius:2px;background:#111113}
+.vorb.speak .vw i{animation:wave .9s ease-in-out infinite}
+.vorb .h1,.vorb .h2{position:absolute;left:50%;top:50%;border-radius:50%;background:#FFC709;opacity:0;pointer-events:none;filter:blur(6px);z-index:0}
+.vorb .h1{width:128px;height:128px;margin:-64px 0 0 -64px}
+.vorb .h2{width:104px;height:104px;margin:-52px 0 0 -52px}
+.vorb.listen .h1{animation:vhalo 2.4s ease-in-out infinite}
+.vorb.listen .h2{animation:vhalo2 1.7s ease-in-out infinite}
+@keyframes vhalo{0%,100%{opacity:.08;transform:scale(.88)}50%{opacity:.2;transform:scale(1.04)}}
+@keyframes vhalo2{0%,100%{opacity:.16;transform:scale(.9)}50%{opacity:.3;transform:scale(1.05)}}
+.vorb.guide::after{z-index:3}
+.v0{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:22px;padding-bottom:40px}
+.v0 p{margin:0;font-size:20px;line-height:24px;font-weight:500;color:#111113}
+.vtr{text-align:center;font-size:20px;line-height:26px;font-weight:500;color:#111113;padding:4px 20px 0}
+.vtr span{opacity:0;transition:opacity .35s ease}.vtr span.on{opacity:.35}.vtr span.ok{opacity:1}
+.tth{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tth h4{margin:0;font-size:17px;line-height:21px;font-weight:600}
+.tth span{height:20px;padding:0 8px;border-radius:10px;background:var(--info);color:var(--infoc);font-size:11px;font-weight:600;display:flex;align-items:center;white-space:nowrap}
+.msgs>.cd{align-self:stretch;margin:0}
+.msgs>.status{margin-bottom:0}
+.dlw{display:flex;flex-direction:column;gap:10px;align-self:stretch;align-items:flex-start}.dlw .dln{margin-bottom:0}
+.why3{display:flex;align-items:center;gap:4px;margin-top:14px;font-size:14px;line-height:17px;font-weight:500;color:#0346B0;background:none;padding:0}
+.why3 .chv{transition:transform .25s}.why3.open .chv{transform:rotate(90deg)}
+.why3b{display:none;margin-top:10px;padding:12px 14px;border-radius:14px;background:#EDF3FD;box-shadow:inset 0 0 0 1px #DCE6F7}
+.why3.open+.why3b{display:block}
+.why3b p{margin:0 0 6px;font-size:13px;line-height:17px}.why3b small{display:block;font-size:12px;line-height:15px;color:#0346B0}
+@media (prefers-reduced-motion:reduce){.vorb .h1,.vorb .h2,.vorb .vw i{animation:none!important}}
+.acc .ak{font-size:12px;line-height:16px}.acc .avl{font-size:14px;line-height:18px}.acc .av{column-gap:10px}

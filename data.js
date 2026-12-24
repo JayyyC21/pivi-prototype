@@ -78,49 +78,50 @@ const FLOWS = {
     story: 'Là khách hàng, tôi muốn hỏi Pivi ngay ngoài app và làm xong việc trong một màn chat, không phải tự tìm menu.',
     card: 'yel',
     steps: [
-      { s: 'W1', t: 'Bấm "Hỏi Pivi" trên widget', d: 'Widget không gõ hay nói trực tiếp. Bấm "Hỏi Pivi" là vào thẳng chat, khách gõ hoặc nói ngay trong app.', h: 'Bấm nút vàng "Hỏi Pivi" trên widget.' },
+      { s: 'W1', t: 'Bấm "Hỏi Pivi" trên widget', d: 'Anh Minh vừa nhận 50 triệu tiền thưởng. Bấm "Hỏi Pivi" là vào thẳng chat.', h: 'Bấm nút vàng "Hỏi Pivi" trên widget.' },
       { s: 'WA', t: 'Gõ câu hỏi trong chat', d: 'Ô nhập đã focus, bàn phím hiện ngay. Gõ xong là gửi.', h: 'Chạm phím để gõ, xong bấm Gửi.' },
-      { s: 'T1-2a', t: 'Lần đầu: Pivi giới thiệu phạm vi', d: 'Pivi nói rõ làm được gì, không làm gì, việc nào chuyển RM. Khách bấm bắt đầu là vào chat như bình thường.', h: 'Bấm "Đã hiểu, bắt đầu".' },
-      { s: 'T1-2', t: 'Vào thẳng màn chat', d: 'Câu hỏi thành tin nhắn của anh. Pivi chỉ hiện một dòng ngắn cho biết đang làm gì.', h: 'Bấm vào dòng trạng thái để xem Pivi đang làm gì, hoặc đợi Pivi trả lời.' },
-      { s: 'T1-3', t: 'Hỏi đáp', d: 'Pivi so sánh 2 cách gửi theo từng dòng, có nguồn lãi suất. Chip bên dưới là câu trả lời nhanh.', h: 'Chọn chip "Để dành học phí".' },
-      { s: 'T1-4', t: 'Sát mục tiêu', d: 'Biết mục tiêu là học phí, Pivi gợi ý Cố Định 24 tháng và cho thấy số tiền nhận về.', h: 'Chọn chip "Mở sổ 50 triệu".' },
-      { s: 'T1-5', t: 'Cần dữ liệu → Face ID', d: 'Để chọn tài khoản nguồn, Pivi cần xem số dư. Face ID một lần, vừa đăng nhập vừa mở dữ liệu.', h: 'Face ID đang quét…' },
-      { s: 'T1-5b', t: 'Xác nhận', d: 'Số dư chỉ hiện đúng lúc cần: tài khoản nguồn và số còn lại sau khi mở sổ.', h: 'Kéo nút vàng sang phải để xác nhận.' },
+      { s: 'T1-2a', t: 'Lần đầu: Pivi giới thiệu phạm vi', d: 'Pivi nói rõ việc nào em hỗ trợ, việc nào cần anh duyệt bằng Face ID, việc nào chuyển chuyên viên.', h: 'Bấm "Bắt đầu".' },
+      { s: 'T1-2', t: 'Vào thẳng màn chat', d: 'Câu hỏi thành tin nhắn của anh. Pivi chỉ hiện một dòng ngắn cho biết đang xem lãi suất.', h: 'Đợi Pivi trả lời.' },
+      { s: 'T1-3', t: 'Hỏi đáp', d: 'Pivi so lãi 3 kỳ hạn cho đúng 50 triệu, có nguồn lãi suất. Chip bên dưới là câu trả lời nhanh.', h: 'Chọn chip "Để dành cho con đi học".' },
+      { s: 'T1-4', t: 'Sát mục tiêu', d: 'Biết tiền dành đóng học phí lớp 1 tháng 9 năm sau, Pivi gợi ý kỳ hạn 8 tháng đáo hạn kịp nhập học.', h: 'Chọn chip "Tiếp tục mở sổ".' },
+      { s: 'T1-5', t: 'Cần dữ liệu → Face ID', d: 'Để chọn tài khoản trích tiền, Pivi cần xem số dư. Face ID một lần, vừa đăng nhập vừa mở dữ liệu.', h: 'Face ID đang quét…' },
+      { s: 'T1-5b', t: 'Xác nhận mở sổ', d: 'Số dư chỉ hiện đúng lúc cần: tài khoản nguồn và số dư sau khi mở sổ.', h: 'Kéo nút vàng sang phải để mở sổ.' },
       { s: 'T1-5c', t: 'Đang mở sổ', d: 'Trượt xong, Pivi báo đang làm ngay trong thẻ.', h: '' },
-      { s: 'T1-6', t: 'Hoàn thành', d: 'Mở sổ thành công. Thẻ cho thấy sổ của con sẽ thành bao nhiêu khi đáo hạn.', h: 'Bấm Xong để về màn chat mặc định.' },
-      { s: 'T1-7', t: 'Back về Trang chủ', d: 'Xong việc, anh bấm back mới về Trang chủ. Pivi nhắc việc vừa xong ngay trên Trang chủ.', h: 'Bấm "Xem lại" để mở lại việc vừa xong.' },
-      { s: 'TB1', t: 'Nhánh: thoát app khi Pivi đang làm', d: 'Pivi làm tiếp phía sau. Xong thì báo một lần, bấm vào là về đúng chỗ trong chat.', h: 'Bấm "Xem kết quả".' },
-      { s: 'TB2', t: 'Nhánh: khách chưa duyệt ngay', d: 'Pivi giữ nguyên thông tin đã điền và nhắc lại. Duyệt vẫn cần Face ID trong app.', h: 'Bấm "Xem và duyệt".' },
-      { s: 'T1-2e', t: 'Nhánh: mất mạng khi Pivi đang trả lời', d: 'Pivi nói ngắn chuyện gì xảy ra và chắc chắn chưa có giao dịch nào. Tin nhắn của anh giữ nguyên, không phải gõ lại.', h: 'Bấm "Thử lại".' }
+      { s: 'T1-6', t: 'Hoàn thành', d: 'Mở sổ thành công. Thẻ cho thấy sổ Học phí lớp 1 của Bin sẽ thành bao nhiêu khi đáo hạn.', h: 'Bấm Xong.' },
+      { s: 'T1-7', t: 'Back về Trang chủ', d: 'Xong việc, anh về Trang chủ. Pivi nhắc việc vừa xong ngay trên Trang chủ.', h: '' }
     ]
   },
   t2: {
-    tab: 'Tầng 2', kicker: 'Tầng 2 · Theo nhóm khách', title: 'Từ câu hỏi tới giao dịch',
-    story: 'Là khách hàng, tôi muốn Pivi đề xuất phương án hợp với mình, điền sẵn thông tin và tôi chỉ cần duyệt bằng Face ID.',
-    card: 'dark', seg: true,
+    tab: 'Tầng 2', kicker: 'Tầng 2 · Nhóm EB', title: 'Báo trước khoản thiếu, gợi ý ứng lương',
+    story: 'Là khách hàng nhận lương, tôi muốn biết trước khoản thiếu và có phương án để cân nhắc.',
+    card: 'dark',
     steps: [
-      { s: 'T2-1', t: 'Pivi đề xuất theo nhóm khách', d: 'Cùng câu hỏi "Tôi muốn mở cho con", Pivi đề xuất khác nhau cho EB, Affluent và MASS. Chọn nhóm khách ở trên.', h: 'Vuốt ngang xem phương án, bấm "Vì sao Pivi gợi ý" hoặc "Chọn cách này".' },
+      { s: 'T2-0', t: '22/4 · Pivi báo trên màn khoá', d: 'Thẻ tín dụng sắp đến hạn mà tới ngày lương còn thiếu tiền. Anh Minh không mở app nên Pivi gửi thông báo.', h: 'Chạm thông báo.' },
+      { s: 'T2-1', t: 'Pivi đề xuất cách bù khoản thiếu', d: 'Từ nay tới ngày lương 5/5 thiếu khoảng 8,6 triệu. Pivi ưu tiên ứng lương 9 triệu, kèm phương án trả góp sao kê thẻ để so.', h: 'Bấm "Vì sao Pivi gợi ý".' },
       { s: 'T2-why', t: 'Khi bấm "Vì sao Pivi gợi ý"', d: 'Mặc định ẩn. Bấm vào mới hiện lý do và nguồn dữ liệu.', h: 'Bấm "Chọn phương án này".' },
-      { s: 'T2-2', t: 'Khai báo, chốt sản phẩm', d: 'Thông tin điền sẵn từ cuộc trò chuyện, anh xem lại và chốt.', h: 'Kéo nút vàng sang phải để xác nhận.' },
-      { s: 'T2-3', t: 'Xác thực Face ID', d: 'Face ID một lần, đúng lúc cần. Chọn kết quả ở trên: thành công hoặc có trục trặc.', h: 'Face ID đang quét…' },
-      { s: 'T2-4', t: 'Xong', d: 'Giao dịch thành công, Pivi ghi nhớ cho lần sau.', h: '' },
-      { s: 'T2-err', t: 'Nhánh: có trục trặc', d: 'Nói tiền có an toàn không, vướng ở đâu, cần làm gì. Chưa gỡ được thì Pivi đề xuất gặp RM, gửi kèm tóm tắt để khách không phải kể lại.', h: 'Thử bấm "Gặp RM" hoặc "Đổi hạn mức".' }
+      { s: 'T2-2', t: 'Xem lại khoản ứng lương', d: 'Pivi điền sẵn số tiền, ngày trả, tổng trả và tài khoản nhận. Anh chỉ cần trượt.', h: 'Kéo nút vàng sang phải để ứng lương.' },
+      { s: 'T2-3', t: 'Xác thực Face ID', d: 'Face ID một lần, đúng lúc cần.', h: 'Face ID đang quét…' },
+      { s: 'T2-4', t: 'Đã nhận tiền', d: 'Tiền ứng đã về. Pivi tự trả thẻ, tự trích khi lương về và báo anh khi trả xong.', h: '' }
     ]
   },
   t3: {
-    tab: 'Tầng 3', kicker: 'Tầng 3 · Theo từng khách', title: 'Lịch định kỳ và quản trị tài chính',
-    story: 'Là khách hàng, tôi muốn Pivi nhớ thói quen của mình, gợi ý có lý do và báo trước khi có rủi ro.',
+    tab: 'Tầng 3', kicker: 'Tầng 3 · Khách ưu tiên', title: 'Nói nhu cầu, Pivi sắp xếp tài sản',
+    story: 'Là khách hàng ưu tiên, tôi chỉ cần nói nhu cầu, Pivi sắp xếp tài sản và tự lo phần còn lại.',
     card: 'glass',
     steps: [
-      { s: 'T3-1', t: 'Đặt lịch qua chat', d: 'Anh Minh nói một câu. Pivi soạn lịch trích từ tài khoản lương vào sổ của con, mỗi lần lương về.', h: 'Kéo "Trượt để đặt lịch".' },
-      { s: 'T3-1f', t: 'Face ID', d: 'Đặt lịch tự trích tiền cần Face ID một lần. Các kỳ sau Pivi tự trích theo lịch đã duyệt.', h: 'Face ID đang quét…' },
-      { s: 'T3-gap', t: 'Hai tuần sau', d: 'Lương tháng 1 về ít hơn mọi tháng, anh Minh không mở app.', h: '' },
-      { s: 'T3-4', t: 'Pivi báo trước khi trích', d: 'Anh Minh không ở trong app nên Pivi gửi thông báo ra màn hình khoá. Pivi tạm giữ kỳ trích, vì trích đủ có thể hụt tiền cuối tháng.', h: 'Chọn "Kỳ này trích 1 triệu" hoặc "Vẫn trích 2 triệu".' },
-      { s: 'T3-gap2', t: 'Cuối tháng 1', d: 'Anh Minh mở app, hỏi Pivi về chi tiêu.', h: '' },
-      { s: 'T3-2a', t: 'Lần đầu cần dữ liệu chi tiêu', d: 'Anh Minh hỏi về chi tiêu. Pivi xin phép trước, nói rõ dùng dữ liệu gì, để làm gì và tắt ở đâu.', h: 'Bấm "Cho phép".' },
-      { s: 'T3-2', t: 'Phân tích thói quen', d: 'Thấy rõ tiền đi đâu, khoản nào tăng bất thường.', h: 'Bấm vào thẻ để xem gợi ý của Pivi, hoặc bấm "Chưa đúng".' },
-      { s: 'T3-2b', t: 'Khách bấm "Chưa đúng"', d: 'Pivi hỏi sai ở đâu, sửa lại con số và gợi ý bước tiếp theo.', h: '' },
-      { s: 'T3-3', t: 'Gợi ý riêng, khách quyết', d: 'Gợi ý cho riêng anh Minh, kèm lý do. Anh chọn áp dụng hay không.', h: 'Kéo "Trượt để áp dụng", hoặc nhắn "để sau".' }
+      { s: 'T3-H', t: 'Trang chủ chị Lan', d: 'Chị Lan có 3 sổ đáo hạn tháng 5. Chị dùng giọng nói, chạm mic ở ô Pivi.', h: 'Chạm mic ở ô Pivi.' },
+      { s: 'T3-0', t: 'Pivi sẵn sàng nghe', d: 'Chạm mic là nghe luôn, không phải giữ nút.', h: '' },
+      { s: 'T3-1', t: 'Chị Lan nói nhu cầu', d: 'Chữ chạy theo giọng nói để chị thấy Pivi nghe đúng. Chị chỉ nói nhu cầu chung, không đưa con số.', h: 'Chạm quả cầu vàng để gửi.' },
+      { s: 'T3-2', t: 'Pivi đi tìm chi phí', d: 'Lời chị thành bong bóng vàng. Pivi chưa cần Face ID vì chưa xem tài sản.', h: '' },
+      { s: 'T3-3', t: 'Pivi tra chi phí du học Úc', d: 'Pivi tự tra chi phí năm đầu (có nguồn) rồi hỏi lại chị con số đã sát chưa.', h: 'Chạm quả cầu để gửi câu trả lời.' },
+      { s: 'T3-3b', t: 'Chị xác nhận, Face ID', d: 'Chị xác nhận chi phí rồi Pivi mới xin Face ID để xem tài sản.', h: 'Face ID đang quét…' },
+      { s: 'T3-4', t: 'Đối chiếu tài sản', d: 'Ba sổ đáo hạn tháng 5, tổng 1,8 tỷ, đủ năm đầu.', h: '' },
+      { s: 'T3-4b', t: 'Pivi đang tính', d: 'Pivi so lãi suất, kỳ hạn và tỷ giá AUD trước khi đề xuất.', h: '' },
+      { s: 'T3-5', t: 'Đề xuất sổ học phí', d: 'Gộp 3 sổ thành sổ học phí cho Mai: vừa giữ lãi, vừa mua AUD dần khi rẻ. 400 triệu còn lại về tài khoản.', h: 'Kéo "Trượt để mở sổ".' },
+      { s: 'T3-7', t: 'Mở sổ thành công', d: 'Đã Face ID ở bước trước nên trượt là xong. Pivi nói rõ việc em sẽ theo dõi tiếp.', h: 'Bấm Xong.' },
+      { s: 'T3-8', t: '18/9 · AUD rẻ, Pivi báo', d: 'Bốn tháng sau, tỷ giá AUD thấp hơn 2 tuần trước. Pivi gửi thông báo ra màn hình khoá.', h: 'Chạm thông báo.' },
+      { s: 'T3-9', t: 'Chat mới, trượt để mua AUD', d: 'Mở từ thông báo là một đoạn chat mới. Pivi soạn sẵn lệnh mua 40.000 AUD từ sổ học phí.', h: 'Kéo "Trượt để mua AUD".' },
+      { s: 'T3-10', t: 'Mua ngoại tệ thành công', d: 'AUD vào tài khoản ngoại tệ, phần còn lại vẫn giữ lãi trong sổ.', h: '' }
     ]
   },
   w: {
@@ -157,9 +158,16 @@ const FLOWS = {
   },
   free: {
     tab: 'Tự trải nghiệm', kicker: 'Tự trải nghiệm', title: 'Bấm thử như khách hàng thật',
-    story: 'Bắt đầu từ màn hình chính có widget. Mở app, hỏi Pivi bằng chữ hoặc giọng nói, mở menu hội thoại.',
+    story: 'Bắt đầu từ màn hình chính có widget, hoặc chọn một luồng mở rộng bên dưới. Mọi nút trong màn hình đều bấm được.',
     card: 'yel',
-    steps: [{ s: 'HS', t: 'Màn hình chính có widget', d: 'Thử: bấm "Hỏi Pivi", mở app PVConnect, hoặc vuốt thẻ widget. Trong chat có thể gõ "gửi tiết kiệm cho con", "chuyển cho mẹ 2 triệu", "tháng này tiêu vào đâu".', h: 'Mọi nút trong màn hình đều bấm được.' }]
+    steps: [
+      { s: 'HS', t: 'Màn hình chính có widget', d: 'Thử: bấm "Hỏi Pivi", mở app PVConnect, hoặc vuốt thẻ widget. Trong chat có thể gõ "gửi tiết kiệm 50 triệu", "chuyển cho mẹ 2 triệu", "tháng này tiêu vào đâu".', h: 'Mọi nút trong màn hình đều bấm được.' },
+      { s: 'TR', t: 'Chuyển tiền', d: 'Chọn người nhận, Pivi hỏi chuyển bao nhiêu rồi soạn sẵn để anh trượt. Gõ hoặc nói đủ "chuyển cho mẹ 2 triệu" ở ô nhập thì vào thẳng bước xác nhận.', h: 'Chọn Mẹ, rồi chọn 2 triệu.' },
+      { s: 'C5c', t: 'Thanh toán hoá đơn', d: 'Trang Pivi nhắc hoá đơn điện cần duyệt. Pivi điền sẵn từ hoá đơn, anh trượt và Face ID.', h: 'Bấm "Duyệt hoá đơn điện".' },
+      { s: 'C3', t: 'Menu: việc đang làm, việc cần duyệt', d: 'Menu hội thoại trượt vào từ phải: Pivi ở đầu, rồi Việc Pivi đang làm và các việc đã xong.', h: 'Mở "Việc Pivi đang làm".' },
+      { s: 'C4', t: 'Một dịch vụ đã xong · Tiết kiệm', d: 'Lịch sử theo dịch vụ chỉ gồm việc đã xong, bấm để về đúng chỗ trong chat.', h: '' },
+      { s: 'C7', t: 'Cài đặt', d: 'Pivi nhớ gì về anh và mức tự động cho từng loại việc.', h: '' }
+    ]
   }
 };
-const ORDER = ['t1', 't2', 't3', 'w', 'c', 'free'];
+const ORDER = ['t1', 't2', 't3', 'free'];

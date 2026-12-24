@@ -19,14 +19,14 @@ const hdrPivi = (back = 'BACK') => hdrT('Pivi', 'Trợ lý tài chính của anh
 const eb = (t, small) => `<div class="eb ${small ? 's' : ''} a">${spk(small ? 12 : 14)}<span>${t}</span></div>`;
 const t36 = (t, st = true) => `<div class="t36 ${st ? 'st' : 'a'}">${t}</div>`;
 const srcp = t => `<div class="srcp a">${IL('info', 14, '#6B6B72')}${t}</div>`;
-const inp = (ph = 'Hỏi hoặc ra lệnh cho Pivi', to = 'WA') => `<button class="in" data-act="input" data-to="${to}"><img src="assets/pivi-mascot.png" alt=""><span class="t">${ph}</span><span class="mic" data-act="mic" role="button" aria-label="Nói">${ICON.wave}</span></button>`;
-const chips = (a, cls = '') => a.length ? `<div class="chips">${a.map(c => `<button class="chip ${cls}" data-act="${c[1] || 'noop'}" ${c[2] ? `data-to="${c[2]}"` : ''}>${c[0]}</button>`).join('')}</div>` : '';
+const inp = (ph = 'Nhắn cho Pivi', to = 'WA') => `<button class="in" data-act="input" data-to="${to}"><img src="assets/pivi-mascot.png" alt=""><span class="t">${ph}</span><span class="mic" data-act="mic" role="button" aria-label="Nói">${ICON.wave}</span></button>`;
+const chips = (a, cls = '') => a.length ? `<div class="chips">${a.map(c => `<button class="chip ${cls}" data-act="${c[1] || 'noop'}" ${c[2] ? `data-to="${c[2]}"` : ''} ${c[3] ? `data-msg="${c[3]}"` : ''}>${c[0]}</button>`).join('')}</div>` : '';
 const vdock = () => `<div class="vdock"><button class="gl vk" data-act="vkb" aria-label="Chuyển sang gõ">${ICON.keyboard}</button><button class="vpill" data-act="vsend" aria-label="Chạm để gửi"><span class="vw">${[8, 14, 20, 14, 8].map((h, i) => `<i style="height:${h}px;animation-delay:${i * .13}s"></i>`).join('')}</span><span class="vl">Pivi đang nghe</span></button><button class="gl vk" data-act="vend" aria-label="Dừng nghe"><svg viewBox="0 0 22 22" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8.25"/><path d="M8.4 8.4l5.2 5.2M13.6 8.4l-5.2 5.2"/></svg></button></div>`;
 const foot = (ph, ch = [], chcls) => `<div class="ft">${chips(ch, chcls)}${S.voice ? vdock() : inp(ph)}</div>`;
 const note = t => `<div class="nt a">${IL('info', 16, '#6B6B73')}${t}</div>`;
 const arrowR = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111113" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10h13M11.5 5l5 5-5 5"/></svg>';
 const slider = (label, act, fid) => fid
-  ? `<div class="sl fid"><span class="lab">Đang mở Face ID…</span><div class="knob">${arrowR}</div></div>`
+  ? `<div class="sl fid"><span class="lab">${fid === true ? 'Đang mở Face ID…' : fid}</span><div class="knob">${arrowR}</div></div>`
   : `<div class="sl" data-slide="${act}"><div class="fill"></div><span class="lab">${label}</span><span class="arr">›››</span><div class="knob">${arrowR}</div></div>`;
 const rows = r => r.map(x => `<div class="rw"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
 const mascot = (size, mood = 'Mặc định', blink = true) => `<span class="masc" style="width:${size}px;height:${size * 153 / 176}px"><img src="assets/pivi-body.png" alt="Pivi"><svg viewBox="0 0 176 153"><g class="${blink && mood === 'Mặc định' ? 'blink' : ''}">${EYES[mood]}</g></svg></span>`;
@@ -42,7 +42,7 @@ const faceid = () => `<div class="fid-ov"><div class="fid-box"><div class="ic">$
 const SC = {};
 
 /* Widget ngoài app (W1, W1b, W1c) */
-const WPG = [['HỎI PIVI', 'Anh cần Pivi giúp gì hôm nay?', 'Hỏi Pivi', 'WA'], ['PIVI GỢI Ý', 'Gửi góp 2 tr cho quỹ học?', 'Xem', 'C5b'], ['PIVI NHẮC', 'Hoá đơn điện 1,24 tr, hạn 20/12', 'Thanh toán', 'C5c']];
+const WPG = [['HỎI PIVI', 'Anh cần Pivi giúp gì hôm nay?', 'Hỏi Pivi', 'WA'], ['PIVI GỢI Ý', 'Gửi góp 2 tr cho quỹ học?', 'Xem', 'C5b'], ['PIVI NHẮC', 'Hoá đơn điện 1,24 tr, hạn 20/12', 'Thanh toán', 'HD-1']];
 const widget = () => `<div class="wg a">
   <div class="nc"><div class="pages" id="wpages">${WPG.map((p, i) => `<div class="pg"><small>${spk(9)}${p[0]}</small><div class="q">${p[1]}</div><button class="b32 ${i ? '' : 'hot'}" data-act="go" data-to="${p[3]}">${p[2]}</button></div>`).join('')}</div>
   <div class="vd"><i class="on"></i><i></i><i></i></div></div>
@@ -54,26 +54,28 @@ SC.W1 = SC.HS;
 const lock = (time, title, text, btns, day = 'Thứ Hai, 25 tháng 11') => `<div class="scr wall">${sb(1)}<div class="lock"><p>${day}</p><h2>${time}</h2></div>
   <div class="ntf col" data-act="ntfopen" ${btns.length === 1 && btns[0][2] ? `data-to="${btns[0][2]}"` : ''}><div class="h"><img src="assets/logo.png" alt="">PVConnect · ${title}<span>bây giờ</span></div><p>${text}</p><div class="act">${btns.map(b => `<button class="${b[4] ? 'y' : ''}" data-act="${b[1]}" ${b[2] ? `data-to="${b[2]}"` : ''} ${b[3] ? `data-msg="${b[3]}"` : ''}>${b[0]}</button>`).join('')}</div></div>${hi()}</div>`;
 SC.TB1 = () => lock('09:12', 'Pivi đã xong', 'Pivi đã so sánh xong các cách gửi tiết kiệm cho con. Anh xem rồi chọn nhé.', [['Xem kết quả', 'go', 'T1-3', '', 1]]);
+SC['T2-0'] = () => lock('09:05', 'Pivi', 'Thẻ tín dụng sắp đến hạn. Mở PVConnect để xem chi tiết.', [['Xem chi tiết', 'go', 'T2-1', '', 1]], 'Thứ Năm, 22 tháng 4');
+SC['T3-8'] = () => lock('09:05', 'Pivi', 'Tỷ giá AUD thấp hơn 2 tuần trước. Mở PVConnect để xem chi tiết.', [['Xem tỷ giá', 'go', 'T3-9', '', 1]], 'Thứ Bảy, 18 tháng 9');
 SC.TB2 = () => lock('09:15', 'Cần anh duyệt', 'Mở sổ Cố Định 24 tháng cho con, 50.000.000 ₫. Anh duyệt là Pivi mở ngay.', [['Để sau', 'toast', '', 'Pivi giữ nguyên thông tin đã điền và nhắc lại sau.'], ['Xem và duyệt', 'go', 'T1-5', '', 1]]);
-SC['T3-4'] = () => lock('09:05', 'Pivi báo trước', 'Lương tháng 1 về ít hơn mọi tháng 4 triệu. Trích đủ 2 triệu thì cuối tháng có thể thiếu tiền cho các khoản chi cố định. Pivi tạm giữ lại, chờ anh chọn.', [['Vẫn trích 2 triệu', 'toastgo', 'T3-gap2', 'Pivi đã trích 2.000.000 đ vào sổ của con. Ghi vào "Pivi đã làm".'], ['Kỳ này trích 1 triệu', 'toastgo', 'T3-gap2', 'Pivi đã trích 1.000.000 đ vào sổ của con. Kỳ sau trích lại 2 triệu như lịch.', 1]], 'Thứ Ba, 5 tháng 1');
 
 /* Trang chủ (Homepage concept / T1-7) */
-SC.HOME = () => `<div class="scr hm"><div class="sky"><img src="assets/hero.png" alt=""></div>${sb()}
+SC.HOME = (lan) => `<div class="scr hm"><div class="sky"><img src="assets/hero.png" alt=""></div>${sb()}
   <div class="hh"><div class="row"><button class="gl" data-act="toast" data-msg="Trang cá nhân nằm ngoài phạm vi bản demo này."><img src="assets/avatar.png" alt="Anh Minh"></button><button class="gl" data-act="toast" data-msg="Thông báo nằm ngoài phạm vi bản demo này.">${ICON.bell}</button></div>
-  <h1 class="a">Chào buổi sáng <span style="color:#fff">Anh Minh!</span></h1>
-  ${S.t1done ? `<button class="vx a" data-act="go" data-to="C4">${ck('#111113')}Vừa mở sổ tiết kiệm cho con <b>Xem lại${IL('chev', 15, '#0346B0')}</b></button>` : ''}
-  <div class="a hin ${S.t1done ? 'after' : ''}">${inp('Hỏi hoặc ra lệnh cho Pivi', 'C1')}</div></div>
-  <div class="paper"><div class="bal a"><small>Tổng số dư ${ICON.eye}</small><div>128.450.000 <span class="vnd">₫</span></div></div>
+  <h1 class="a">${greet().split(',')[0]}, <span style="color:#fff">${lan ? 'chị Lan' : 'anh Minh'}!</span></h1>
+  ${lan ? `<button class="vx a" data-act="toast" data-msg="Chạm mic ở ô Pivi để hỏi về 3 sổ này.">${IL('time', 16, '#0346B0')}3 sổ của chị đáo hạn trong tháng 5 <b>Xem${IL('chev', 15, '#0346B0')}</b></button>` : S.t1done ? `<button class="vx a" data-act="go" data-to="C4">${ck('#111113')}Vừa mở sổ Học phí lớp 1 của Bin <b>Xem lại${IL('chev', 15, '#0346B0')}</b></button>` : ''}
+  <div class="a hin ${S.t1done || lan ? 'after' : ''}">${lan ? inp('Nhắn cho Pivi', 'T3-0').replace('data-act="mic"', 'data-act="go" data-to="T3-0"') : inp('Nhắn cho Pivi', 'C1')}</div></div>
+  <div class="paper"><div class="bal a"><small>Tổng số dư ${ICON.eye}</small><div>${lan ? '420.000.000' : '128.450.000'} <span class="vnd">₫</span></div></div>
   <div class="acts a"><button class="y" data-act="go" data-to="TR">${ICON.send}Chuyển tiền</button><button data-act="toast" data-msg="Quét QR nằm ngoài phạm vi bản demo này.">${ICON.qr}QR</button></div>
   <div class="cap a">Dịch vụ</div><div class="svc a"><span>Hoá đơn</span><span>Nạp ĐT</span><span>Tiết kiệm</span><span>Tất cả</span></div>
   <div class="cap a">Dành cho bạn</div><div class="promo a"><i class="p3"></i><i class="p2"></i><button class="p1" data-act="toast" data-msg="Ưu đãi nằm ngoài phạm vi bản demo này."><small>PV OIL · ưu đãi</small><b>Hoàn 5% khi đổ xăng bằng thẻ PVConnect</b><span>Đến 31/12/2026</span></button></div></div>
   <div class="tfade"></div>
   <div class="tabbar"><div class="home">${ICON.tabhome}Trang chủ</div><span class="t">${ICON.tabcard}</span><span class="t"><img src="assets/tab-history.png" alt="" width="22" height="22"></span><span class="t">${ICON.tabset}</span></div>${hi()}</div>`;
 SC['T1-7'] = () => { S.t1done = true; return SC.HOME(); };
+SC['T3-H'] = () => SC.HOME(true);
 
 /* Vào chat bằng bàn phím (WA) và voice (WB) */
-const WA_TXT = 'Gửi tiết kiệm cho con thế nào cho lợi?';
-const TRYQ = [['Gửi tiết kiệm cho con', 'Gửi tiết kiệm cho con thế nào cho lợi?'], ['Chuyển cho mẹ 2 triệu', 'Chuyển cho mẹ 2 triệu'], ['Tháng này tiêu vào đâu?', 'Tháng này tiêu vào đâu?'], ['Mỗi kỳ lương trích 2 triệu cho con', 'Mỗi kỳ lương trích 2 triệu vào sổ tiết kiệm của con']];
+const WA_TXT = 'Có 50 triệu tiền thưởng, gửi tiết kiệm sao cho lợi?';
+const TRYQ = [['Gửi tiết kiệm 50 triệu', 'Có 50 triệu tiền thưởng, gửi tiết kiệm sao cho lợi?'], ['Chuyển cho mẹ 2 triệu', 'Chuyển cho mẹ 2 triệu'], ['Tháng này tiêu vào đâu?', 'Tháng này tiêu vào đâu?']];
 const keyOf = c => c === ' ' ? ' ' : norm(c).replace(/[^a-z]/g, '');
 function pressKey(c) { const k = keyOf(c); if (!k) return; const b = scrEl.querySelector(`.scr:not(.leaving) .kb button[data-key="${k}"]`); if (!b) return; b.classList.add('kp'); setTimeout(() => b.classList.remove('kp'), 110); }
 /* Bàn phím demo: chạm một phím bất kỳ là câu mẫu tự gõ ra với nhịp vừa phải (phím sáng theo từng chữ); gõ xong nút Gửi sáng lên */
@@ -109,27 +111,27 @@ const C1H = () => `<div class="c1h"><div class="c1hs">${[
 ].map(([k, t]) => k === 'dtl' ? `<div class="dtl">${t}</div>` : k === 'k' ? qK(t) : qP(t)).join('')}<div class="c1end">Tin mới nhất · cuộn tiếp để về màn chính</div></div></div>`;
 
 /* T1 */
-SC['T1-2a'] = () => chat({ top: hdrPivi(), body: `<div class="a" style="margin-top:20px">${mascot(96)}</div><div class="a" style="text-align:center;font-size:20px;line-height:24px;font-weight:700;margin-top:25px">Chào anh Minh, em là Pivi</div><p class="a" style="text-align:center;color:#6B6B72;margin:8px auto 0;font-size:14px;line-height:18px;max-width:310px">Trước khi bắt đầu, đây là cách em làm việc với anh:</p>
-  <div class="lst a" style="margin-top:12px">${[['search', 'Em tự làm', 'Tra số dư, lịch sử giao dịch, nhắc việc, tóm tắt chi tiêu'], ['card', 'Cần anh duyệt bằng Face ID', 'Chuyển tiền, mở sổ, đặt lịch, đổi hạn mức'], ['profile', 'Em chuyển RM', 'Vay, đầu tư, khiếu nại và việc cần tư vấn riêng']].map(x => `<div class="lr" style="align-items:flex-start;padding:18px 0 16px"><span class="ic36" style="margin-top:2px">${IL(x[0], 20)}</span><span class="tx"><b style="font-weight:600">${x[1]}</b><small>${x[2]}</small></span></div>`).join('')}</div>
-  <button class="ybtn a" style="margin-top:20px;background:#FFC709;font-weight:600;border-radius:24px" data-act="go" data-to="T1-2">Đã hiểu, bắt đầu</button><button class="lnk a" style="margin-top:14px" data-act="go" data-to="C8">Chỉnh việc em được tự làm</button>`, ft: '' });
+SC['T1-2a'] = () => chat({ top: hdrPivi(), body: `<div class="a" style="margin-top:20px">${mascot(96)}</div><div class="a" style="text-align:center;font-size:20px;line-height:24px;font-weight:700;margin-top:25px">Chào anh Minh, em là Pivi</div><p class="a" style="text-align:center;color:#6B6B72;margin:8px auto 0;font-size:14px;line-height:18px;max-width:310px">Anh xác nhận giao dịch mới. Pivi chỉ tự thực hiện theo lịch anh đã duyệt.</p>
+  <div class="lst a" style="margin-top:12px">${[['search', 'Em hỗ trợ', 'Tra số dư, lịch sử giao dịch, nhắc việc, tóm tắt chi tiêu'], ['card', 'Cần anh duyệt bằng Face ID', 'Chuyển tiền, mở sổ, đặt lịch, đổi hạn mức'], ['profile', 'Chuyên viên hỗ trợ', 'Vay, đầu tư, khiếu nại và việc cần tư vấn riêng']].map(x => `<div class="lr" style="align-items:flex-start;padding:18px 0 16px"><span class="ic36" style="margin-top:2px">${IL(x[0], 20)}</span><span class="tx"><b style="font-weight:600">${x[1]}</b><small>${x[2]}</small></span></div>`).join('')}</div>
+  <button class="ybtn a" style="margin-top:20px;background:#FFC709;font-weight:600;border-radius:24px" data-act="go" data-to="T1-2">Bắt đầu</button><button class="lnk a" style="margin-top:14px" data-act="go" data-to="C8">Cài đặt tự động</button>`, ft: '' });
 
-const statusLine = () => `<button class="status a" data-act="go:T1-2b"><i class="sdot"></i><span class="shim">Pivi đang so sánh các cách gửi cho con</span>${chev(16)}</button>`;
+const statusLine = () => `<button class="status a" data-act="go:T1-2b"><i class="sdot"></i><span class="shim">Đang xem lãi suất hôm nay</span>${chev(16)}</button>`;
 const WORK = (anim) => `<div class="cd ${anim ? 'xpand' : 'a'}" style="margin-bottom:4px"><div class="whd"><b>Pivi đang làm</b><button data-act="go:T1-2">Thu gọn</button></div>
-  ${[['Đọc câu hỏi của anh', 'ok'], ['Xem số dư và lịch nhận lương', 'ok'], ['So sánh các cách gửi cho con', 'run'], ['Soạn đề xuất, nói rõ cái được và cái mất', 'todo']].map(x => `<div class="wl ${x[1]}"><i class="${x[1]}">${x[1] === 'ok' ? ICON.ok : ''}</i>${x[0]}</div>`).join('')}</div>`;
+  ${[['Đọc câu hỏi của anh', 'ok'], ['Xem lãi suất hôm nay', 'ok'], ['So 3 kỳ hạn cho 50 triệu', 'run'], ['Soạn gợi ý, nói rõ lãi từng kỳ hạn', 'todo']].map(x => `<div class="wl ${x[1]}"><i class="${x[1]}">${x[1] === 'ok' ? ICON.ok : ''}</i>${x[0]}</div>`).join('')}</div>`;
 const hdrNB = (back = 'BACK') => hdr(back, false, true);
 const qK = t => `<div class="bk a">${t}</div>`, qP = t => `<div class="bp a">${t}</div>`;
-SC['T1-2'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Gửi tiết kiệm cho con thế nào cho lợi?')}</div>${statusLine()}<div class="grow"></div>` });
-SC['T1-2e'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Gửi tiết kiệm cho con thế nào cho lợi?')}<div class="bp a err">Mạng đang chập chờn nên Pivi chưa trả lời được. Chưa có giao dịch nào được thực hiện.<button class="rty" data-act="go" data-to="T1-2">Thử lại</button></div></div><div class="grow"></div>` });
-SC['T1-2b'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Gửi tiết kiệm cho con thế nào cho lợi?')}</div>${WORK(true)}<div class="grow"></div>` });
+SC['T1-2'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Có 50 triệu tiền thưởng, gửi tiết kiệm sao cho lợi?')}</div>${statusLine()}<div class="grow"></div>` });
+SC['T1-2e'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Có 50 triệu tiền thưởng, gửi tiết kiệm sao cho lợi?')}<div class="bp a err">Mạng đang chập chờn nên Pivi chưa trả lời được. Chưa có giao dịch nào được thực hiện.<button class="rty" data-act="go" data-to="T1-2">Thử lại</button></div></div><div class="grow"></div>` });
+SC['T1-2b'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Có 50 triệu tiền thưởng, gửi tiết kiệm sao cho lợi?')}</div>${WORK(true)}<div class="grow"></div>` });
 /* T1-3 thẻ so sánh xếp dọc theo Figma the/so-sanh-dong */
 const cmpSec = (name, tag, r) => `<div class="lc"><div class="lct"><b>${name}</b><span>${tag}</span></div>${r.map(x => `<div class="dg"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
 const cmpCol = (name, tag, r) => `<div class="cc"><div class="cch"><b>${name}</b><span>${tag}</span></div>${r.map(x => `<div class="ccr"><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}</div>`;
-SC['T1-3'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Gửi tiết kiệm cho con thế nào cho lợi?')}${qP('Có 2 cách hợp với tiền để dành cho con:')}</div>
-  <div class="cd a kh ssd">${cmpSec('Tích Lũy', 'Góp dần', [['Gửi từ', '10.000 ₫'], ['Nộp thêm', 'Không giới hạn'], ['Hợp khi', 'Góp mỗi tháng']])}<i class="ke"></i>${cmpSec('Cố Định', 'Lãi cao hơn', [['Lãi đến', '6,5%/năm'], ['Kỳ hạn', '1 tuần – 36 tháng'], ['Rút trước hạn', 'Lãi thấp hơn']])}<div class="khn">Biểu lãi suất PVcomBank · cập nhật 09:00, 22/12</div></div><div class="grow"></div>`, ft: foot('Hỏi hoặc ra lệnh cho Pivi', [['Để dành học phí', 'go', 'T1-4'], ['Muốn góp mỗi tháng', 'toast']]) });
-SC['T1-4'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Để dành học phí, con tôi 5 tuổi')}${qP('Mục tiêu dài thì Cố Định lợi hơn. Pivi gợi ý kỳ hạn 24 tháng, đáo hạn thì gửi tiếp cả gốc và lãi.')}</div>
-  <div class="cd a kh"><div class="kho">${[['12 tháng', '5,5%'], ['24 tháng', 'Có lợi nhất', 1], ['36 tháng', 'Hỏi Pivi']].map(x => `<span class="${x[2] ? 'on' : ''}"><b>${x[0]}</b><small>${x[1]}</small></span>`).join('')}</div><i class="ke"></i>
-  <div class="dg"><span>Gửi 50 triệu, sau 24 tháng</span><b>≈ 56,5 triệu</b></div><div class="dg"><span>Đáo hạn</span><b>Gửi tiếp gốc và lãi</b></div><div class="khn">Lãi 6,5%/năm, nhận cuối kỳ · ước tính, chưa gồm ưu đãi</div></div><div class="grow"></div>`, ft: foot('Hỏi hoặc ra lệnh cho Pivi', [['Mở sổ 50 triệu', 'go', 'T1-5'], ['Đổi số tiền', 'toast']]) });
-SC['T1-5'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Để chọn tài khoản nguồn, Pivi cần anh xác thực Face ID.')}</div><div class="grow"></div>`, extra: faceid() });
+SC['T1-3'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Có 50 triệu tiền thưởng, gửi tiết kiệm sao cho lợi?')}${qP('Trong các kỳ hạn này, 12 tháng có lãi suất cao nhất.')}</div>
+  <div class="cd a kh ssd">${cmpSec('Kỳ hạn ngắn', '3 hoặc 6 tháng', [['3 tháng · 4,0%', 'lãi 500 nghìn'], ['6 tháng · 4,8%', 'lãi 1,2 triệu']])}<i class="ke"></i>${cmpSec('Kỳ hạn dài', 'Lãi cao hơn', [['12 tháng · 5,5%', 'lãi 2,75 triệu']])}<div class="khn">PVcomBank · 18/12 · lãi suất theo năm · ước tính cho 50 triệu</div></div><div class="grow"></div>`, ft: foot('Nhắn cho Pivi', [['Để dành cho con đi học', 'go', 'T1-4'], ['Chưa biết khi nào cần', 'chipmsg']]) });
+SC['T1-4'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Để đóng học phí lớp 1 cho con, tháng 9 năm sau')}${qP('Kỳ hạn 8 tháng đáo hạn ngày 24/8/2027, trước kỳ nhập học.')}</div>
+  <div class="cd a kh"><div class="kho">${[['6 tháng', '4,8%'], ['8 tháng', 'Kịp nhập học', 1], ['12 tháng', '5,5%']].map(x => `<span class="${x[2] ? 'on' : ''}"><b>${x[0]}</b><small>${x[1]}</small></span>`).join('')}</div><i class="ke"></i>
+  <div class="dg"><span>Gửi 50 triệu, sau 8 tháng</span><b>≈ 51,67 triệu</b></div><div class="dg"><span>Đáo hạn</span><b>24/8/2027 · về tài khoản</b></div><div class="khn">Lãi 5,0%/năm, nhận cuối kỳ · ước tính</div></div><div class="grow"></div>`, ft: foot('Nhắn cho Pivi', [['Tiếp tục mở sổ', 'go', 'T1-5'], ['Gửi 40 triệu thôi', 'chipmsg']]) });
+SC['T1-5'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Để chọn tài khoản trích tiền, em cần anh xác thực.')}</div><div class="grow"></div>`, extra: faceid() });
 /* Tài khoản nguồn nằm TRONG khối xác nhận: chọn sẵn, bấm Đổi để chọn tài khoản khác (anh chốt 23/12, thay viên số dư trên header) */
 const SWAPI = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7h12.5M12.5 3.5 16 7l-3.5 3.5M16.5 13H4M7.5 9.5 4 13l3.5 3.5"/></svg>';
 const ACCS = [['Tài khoản thanh toán', '1204 2222 6688', 82450000, 'Số dư', 'w'], ['Tài khoản thấu chi', '1204 2222 9031', 30000000, 'Hạn mức còn', 'o']];
@@ -137,78 +139,92 @@ const ACCS = [['Tài khoản thanh toán', '1204 2222 6688', 82450000, 'Số dư
 const ACCI = { w: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.4h-3.9a2.4 2.4 0 0 1 0-4.8h3.9"/><path d="M17 12h-.3"/><path d="M7.5 3.8h8.8a4.2 4.2 0 0 1 4.2 4.2v8a4.2 4.2 0 0 1-4.2 4.2H7.7A4.2 4.2 0 0 1 3.5 16V8a4.2 4.2 0 0 1 4-4.2Z"/><path d="M7.6 8.4h5.4"/></svg>', o: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="M3 9.5h18"/><path d="M7 15h3"/><path d="M16.5 13v4M14.5 15h4"/></svg>' };
 const vnd = n => n.toLocaleString('vi-VN').replace(/,/g, '.') + ' ₫';
 /* Hiển thị tài khoản nguồn theo pattern phổ biến (Apple Pay/Wallet, Revolut, Wise): thẻ thu nhỏ nhận diện + tên/số + số dư, cả hàng là vùng chạm 64px, icon hoán đổi ở cuối */
-const accRow = (i, amt) => { const a = ACCS[i]; return `<span class="alg">${ACCI[a[4]]}</span><span class="ak">Số tài khoản</span><b class="avl">${a[1]}</b><i class="asw">${SWAPI}</i><span class="ak">${a[3]}</span><b class="avl">${vnd(a[2])}</b>${amt && a[2] < amt ? `<em class="bad">Không đủ ${a[4] === 'o' ? 'hạn mức' : 'số dư'}, anh chọn tài khoản khác nhé</em>` : ''}`; };
+const accRow = (i, amt, aft) => { const a = ACCS[i]; return `<span class="alg">${ACCI[a[4]]}</span><span class="ak">Số tài khoản</span><b class="avl">${a[1]}</b><i class="asw">${SWAPI}</i><span class="ak">${aft && !i ? aft[0] : a[3]}</span><b class="avl">${aft && !i ? aft[1] : vnd(a[2])}</b>${amt && a[2] < amt ? `<em class="bad">Không đủ ${a[4] === 'o' ? 'hạn mức' : 'số dư'}, anh chọn tài khoản khác nhé</em>` : ''}`; };
 /* Số dư và số tài khoản luôn hiện. Bấm Đổi: bottom sheet glass trượt lên để chọn tài khoản */
-const acc = ({ label = 'Tài khoản nguồn', amt = 0, sel = 0 } = {}) => `<div class="acc" data-amt="${amt}" data-sel="${sel}"><div class="ah"><small>${label}</small></div><button class="av" data-act="accchg" aria-label="Đổi tài khoản">${accRow(sel, amt)}</button></div>`;
+const acc = ({ label = 'Tài khoản nguồn', amt = 0, sel = 0, aft } = {}) => `<div class="acc" data-amt="${amt}" data-sel="${sel}" ${aft ? `data-aft="${aft.join('|')}"` : ''}><div class="ah"><small>${label}</small></div><button class="av" data-act="accchg" aria-label="Đổi tài khoản">${accRow(sel, amt, aft)}</button></div>`;
 function accSheet(b) { const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); host.querySelector('.acsh')?.remove(); const sel = +b.dataset.sel, amt = +b.dataset.amt;
   const sh = document.createElement('div'); sh.className = 'acsh'; sh.innerHTML = `<div class="acd" data-act="acclose"></div><div class="acp"><i class="grab"></i><b class="act">Chọn tài khoản nguồn</b>${ACCS.map((a, i) => `<button data-act="accpick" data-i="${i}" class="${i === sel ? 'on' : ''}"><span class="alg">${ACCI[a[4]]}</span><span><b>${a[0]}</b><small>${a[1]}</small><small>${a[3]} <b class="sm">${vnd(a[2])}</b>${amt && a[2] < amt ? `</small><small class="bad">Không đủ ${a[4] === 'o' ? 'hạn mức' : 'số dư'} cho giao dịch này` : ''}</small></span><i></i></button>`).join('')}</div>`;
   host.appendChild(sh); S.accB = b; requestAnimationFrame(() => sh.classList.add('on')); buzz(6); }
 function accClose() { const sh = scrEl.querySelector('.acsh'); if (!sh) return; sh.classList.remove('on'); setTimeout(() => sh.remove(), 320); }
 /* Thẻ xác nhận mở sổ theo Figma the/xac-nhan */
-const saveCard = (done) => `<div class="cd a kh sv2"><h4>Tiết kiệm Cố Định · 24 tháng</h4><div class="svn">50.000.000 ₫</div><i class="ke"></i>
-  <div class="dg"><span>Lãi</span><b>6,5%/năm · cuối kỳ</b></div><div class="dg"><span>Đáo hạn</span><b>Gửi tiếp gốc và lãi</b></div>
-  ${acc({ amt: 50000000 })}
-  ${done ? `<div class="sl fid done"><span class="lab">Đang mở sổ…</span><div class="knob">${arrowR}</div></div>` : slider('Trượt để xác nhận', 'go5c')}<div class="khn">Pivi có thể nhầm, anh kiểm tra trước khi trượt.</div></div>`;
-SC['T1-5b'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Anh xem lại rồi trượt để mở sổ nhé.')}</div>`, dock: saveCard(false) });
-SC['T1-5c'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Anh xem lại rồi trượt để mở sổ nhé.')}</div>`, dock: saveCard(true) });
+const saveCard = (done) => `<div class="cd a kh sv2"><h4>Học phí lớp 1 của Bin · 8 tháng</h4><div class="svn">50.000.000 ₫</div><i class="ke"></i>
+  <div class="dg"><span>Lãi</span><b>5,0%/năm · cuối kỳ</b></div><div class="dg"><span>Đáo hạn</span><b>24/08/2027 · về tài khoản</b></div>
+  ${acc({ amt: 50000000, aft: ['Số dư sau khi mở', '12.450.000 ₫'] })}
+  ${done ? `<div class="sl fid done"><span class="lab">Đang mở sổ…</span><div class="knob">${arrowR}</div></div>` : slider('Trượt để mở sổ', 'go5c')}<div class="khn">Kiểm tra số tiền, kỳ hạn và tài khoản nguồn.</div></div>`;
+SC['T1-5b'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Để chọn tài khoản trích tiền, em cần anh xác thực.')}${qP('Anh xem lại giúp em nhé.')}</div>`, dock: saveCard(false) });
+SC['T1-5c'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Để chọn tài khoản trích tiền, em cần anh xác thực.')}${qP('Anh xem lại giúp em nhé.')}</div>`, dock: saveCard(true) });
 
-const confirmCard = (title, r, fid, src = '') => `<div class="cd a"><h4>${title}</h4>${rows(r)}${src}${slider('Trượt để xác nhận', 'fid', fid)}</div>${note('Pivi có thể nhầm, anh kiểm tra trước khi trượt.')}`;
-const confirmT1 = fid => chat({ body: `<div class="msgs">${qK('Chọn phương án này')}${qP('Pivi đã điền sẵn từ những gì anh vừa nói. Anh xem lại rồi trượt nhé.')}</div>`,
-  dock: confirmCard('Gửi góp cho con', [['Số tiền', '2.000.000 ₫ / kỳ'], ['Ngày trích', 'Ngày lương về'], ['Kỳ hạn', '12 tháng']], fid, acc({ label: 'Trích từ tài khoản' })), extra: fid ? faceid() : '' });
+const confirmCard = (title, r, fid, src = '', lab = 'Trượt để xác nhận') => `<div class="cd a"><h4>${title}</h4>${rows(r)}${src}${slider(lab, 'fid', fid)}</div>${note('Pivi có thể nhầm, anh kiểm tra trước khi trượt.')}`;
+const confirmT1 = fid => chat({ body: `<div class="msgs">${qK('Ứng 9 triệu')}${qP('Em đề xuất 9 triệu, dư một ít cho chi tiêu tới ngày lương.')}</div>`,
+  dock: confirmCard('Ứng lương', [['Số tiền', '9.000.000 ₫'], ['Trả ngày', '05/05 · tự trích khi lương về'], ['Tổng trả', '9.058.000 ₫']], fid, acc({ label: 'Nhận vào tài khoản', aft: ['Số dư sau khi nhận', '12.200.000 ₫'] }), 'Trượt để ứng lương'), ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid() : '' });
 SC['T2-2'] = () => confirmT1(false);
 SC['T2-3'] = () => confirmT1(true);
-const progressCard = () => `<div class="cd p20 sh a" style="margin-top:16px"><div class="ph"><b>Sổ của con</b><span class="okb">Đang gửi</span></div>
-  <div class="amt"><b>50 triệu</b><span>→ ≈ 56,5 triệu</span></div><div class="blocks">${Array.from({ length: 24 }, (_, i) => `<i class="${i < 1 ? 'f' : i === 1 ? 'h' : ''}" style="animation:rise .4s ${.3 + i * .03}s both"></i>`).join('')}</div>
-  <div class="pf"><span>Tháng 1/24 · lãi 6,5%/năm</span><span>Đáo hạn 12/2028</span></div></div>`;
-SC['T1-6'] = () => chat({ top: hdr('HOMEBACK', false, true), body: success({ l1: 'Mở sổ thành công', n: 50000000, l3: 'Tiết kiệm Cố Định 24 tháng · cho con', card: progressCard(), sec: ['Xem sổ', 'Chi tiết sổ nằm ngoài phạm vi bản demo này.'] }) });
+const progressCard = () => `<div class="cd p20 sh a" style="margin-top:16px"><div class="ph"><b>Học phí lớp 1 của Bin</b><span class="okb">Đang gửi</span></div>
+  <div class="amt"><b>50 triệu</b><span>→ ≈ 51,67 triệu</span></div><div class="blocks">${Array.from({ length: 8 }, (_, i) => `<i class="${i < 1 ? 'f' : i === 1 ? 'h' : ''}" style="animation:rise .4s ${.3 + i * .03}s both"></i>`).join('')}</div>
+  <div class="pf"><span>Tháng 1/8 · lãi 5,0%/năm</span><span>Đáo hạn 24/8/2027</span></div></div>`;
+SC['T1-6'] = () => chat({ top: hdr('HOMEBACK', false, true), body: success({ l1: 'Mở sổ thành công', n: 50000000, l3: 'Học phí lớp 1 của Bin · 8 tháng', card: progressCard(), sec: ['Xem sổ', 'Chi tiết sổ nằm ngoài phạm vi bản demo này.'] }) });
 
-/* T2 */
-const T2 = {
-  eb: { t: 'Gửi góp theo kỳ lương, Pivi trích ngay khi lương về', c: [['Gửi góp cho con · 12 tháng', '6,2%/năm', 'Được: đều đặn, không phải nhớ. Mất: rút trước hạn thì giảm lãi.', 1], ['Gửi một lần 12 tháng', '6,5%/năm', 'Gửi 24 triệu ngay hôm nay.', 0]] },
-  aff: { t: 'Quỹ học vấn, cân đối cùng danh mục của anh', c: [['Quỹ học vấn trong danh mục', 'Có RM', 'RM nhận việc lớn và đã nắm sẵn cuộc trò chuyện này, anh không phải kể lại.', 1, 'rm'], ['Tự gửi online', '5,9%/năm', 'Gửi ngay trên app, không cần gặp RM.', 0]] },
-  mass: { t: 'Gửi linh hoạt, bắt đầu từ số nhỏ', c: [['Tiết kiệm linh hoạt', 'Linh hoạt', 'Được: rút khi cần. Mất: lãi thấp hơn gửi có kỳ hạn.', 1], ['Gửi góp 6 tháng', '5,1%/năm', 'Mỗi tháng 1 triệu, lãi cao hơn gửi linh hoạt.', 0]] }
+/* T2 · nhóm EB, thiếu tiền trước ngày lương → ứng lương (Figma 927:10667, anh duyệt 24/12) */
+const T2 = { t: 'Ứng 9 triệu để bù khoản thiếu dự kiến 8,6 triệu.', c: [['Ứng lương 9 triệu', 'Phí ≈ 58 nghìn', 'Trả một lần khi lương về 5/5, em tự trích.', 1], ['Trả góp sao kê thẻ', 'Phí ≈ 136 nghìn', 'Chia 6,8 triệu thành 3 kỳ.', 0]] };
+const t2top = () => `${eb('Từ nay tới ngày lương 5/5, anh thiếu khoảng 8,6 triệu')}${t36(T2.t)}<div class="grow"></div>`;
+SC['T2-1'] = () => chat({ body: `${t2top()}
+  <div class="car a" id="car">${T2.c.map(c => `<div class="cd"><div class="hrow"><h5>${c[0]}</h5><span class="tg">${c[1]}</span></div><p>${c[2]}</p>${c[3] ? `<button class="why" data-act="go:T2-why">Vì sao Pivi gợi ý</button><button class="ch38" data-act="go" data-to="T2-2">Chọn cách này</button>` : `<button class="ch38" data-act="toast" data-msg="Trong bản demo, anh chọn Ứng lương để đi tiếp.">Chọn cách này</button>`}</div>`).join('')}</div>
+  <div class="cdots a" id="cdots" style="margin-bottom:6px"><span>1/${T2.c.length}</span>${T2.c.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` });
+SC['T2-why'] = () => chat({ body: `${t2top()}<div class="whyc xpand"><div class="whd"><b>Vì sao Pivi gợi ý</b><button data-act="go:T2-1">Thu gọn</button></div>
+  ${['Lương về đều ngày 5 qua PVcomBank, 18 tháng liền.', 'Chưa trễ hạn thẻ lần nào.', 'Khoản thiếu dưới 40% lương. Ứng 9 triệu đủ bù khoản thiếu, phí khoảng 58 nghìn.'].map(x => `<p>${x}</p>`).join('')}
+  <small>Nguồn: sao kê thẻ, lịch chuyển tiền, tài khoản lương</small><button class="yb44" data-act="go" data-to="T2-2">Chọn phương án này</button></div>` });
+SC['T2-4'] = () => chat({ top: hdr('HOMEBACK', false, true), body: success({ l1: 'Đã nhận tiền ứng lương', n: 9000000, l3: 'Trả 9.058.000 ₫ ngày 5/5', card: `<div class="rows">${rows([['25/4', 'Em tự trả thẻ 6,8 triệu'], ['5/5', 'Lương về, em tự trích'], ['Pivi báo anh', 'Khi trả xong']])}</div>`, sec: ['Xem khoản vay', 'Chi tiết khoản vay nằm ngoài phạm vi bản demo này.'] }) });
+
+/* T3 · chị Lan, khách ưu tiên, nói bằng giọng xuyên suốt một mạch chat (Figma 927:11039, anh duyệt 24/12) */
+const T3Q = 'Năm sau chị cho con đi du học Úc. Em giúp chị chuẩn bị tài chính nhé?';
+const XI = '<svg viewBox="0 0 22 22" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round"><circle cx="11" cy="11" r="8.25"/><path d="M8.4 8.4l5.2 5.2M13.6 8.4l-5.2 5.2"/></svg>';
+/* Quả cầu voice luôn vàng: nghe = quầng vàng nhạt nở/mờ bên dưới; Pivi nói = cầu đứng yên, chỉ sóng bên trong chạy */
+const vorb = (st, to) => `<button class="vorb ${st}" data-st="${st}" ${to ? `data-act="go" data-to="${to}"` : 'data-act="vorb"'} aria-label="${to ? 'Chạm để gửi' : 'Nói với Pivi'}"><i class="h1"></i><i class="h2"></i><span class="vw">${[10, 18, 26, 18, 10].map((h, i) => `<i style="height:${h}px;animation-delay:${i * .12}s"></i>`).join('')}</span></button>`;
+/* Chữ chạy theo giọng nói: từ mới mờ 35%, nghe chắc thì đậm; chạm cầu để gửi thì thành bong bóng vàng */
+const vft = (st = 'idle', to, said) => `<div class="ft vft">${said ? `<div class="vtr">${said.split(' ').map(w => `<span>${w} </span>`).join('')}</div>` : ''}<div class="vctl"><button class="gl vk" data-act="toast" data-msg="Trong bản demo, chị Lan nói với Pivi bằng giọng.">${ICON.keyboard}</button>${vorb(st, to)}<button class="gl vk" data-act="BACK" aria-label="Đóng">${XI}</button></div></div>`;
+const tth = (t, tag) => `<div class="tth"><h4>${t}</h4><span>${tag}</span></div>`;
+const dgs = r => r.map(x => `<div class="dg"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+const T3C = {
+  cost: `<div class="cd kh sv2 q">${tth('Chi phí năm đầu ở Úc', 'Ước tính')}<div class="svn">1,4 tỷ</div><i class="ke"></i>${dgs([['Học phí đại học', '45.000 AUD'], ['Sinh hoạt', '30.000 AUD'], ['Visa và bảo hiểm', '3.200 AUD']])}<div class="khn">Study Australia, RMIT 2026 · 1 AUD ≈ 18.000 ₫</div></div>`,
+  so: `<div class="cd kh sv2 q">${tth('Sổ sắp đáo hạn', '3 sổ')}<div class="svn">1,8 tỷ</div><i class="ke"></i>${dgs([['Sổ 1 · đáo hạn 12/5', '600 triệu'], ['Sổ 2 · đáo hạn 20/5', '700 triệu'], ['Sổ 3 · đáo hạn 28/5', '500 triệu']])}<div class="khn">Tiền gửi tại PVcomBank · cập nhật 10/5</div></div>`,
+  plan: `<div class="cd kh sv2 q">${tth('Sổ học phí du học của Mai', 'Đề xuất')}<div class="svn">1,4 tỷ</div><i class="ke"></i>${dgs([['Nguồn', 'Gộp từ 3 sổ đáo hạn'], ['Mua ngoại tệ', 'Rút dần khi AUD rẻ'], ['Còn lại về tài khoản', '400 triệu']])}
+    <button class="why3" data-act="why3">Vì sao em gợi ý${IL('chev', 14, '#0346B0')}</button><div class="why3b"><p>Sổ giữ lãi tới khi cần, tiền không nằm không.</p><p>AUD lên xuống theo tuần, mua dần khi rẻ thay vì đổi hết một lần.</p><p>400 triệu dư về tài khoản để chị chi tiêu linh hoạt.</p><small>Nguồn: tiền gửi tại PVcomBank, tỷ giá AUD 3 tháng gần nhất</small></div>
+    ${slider('Trượt để mở sổ', 't3open')}<div class="khn">Kiểm tra số tiền và nguồn tiền.</div></div>`,
+  aud: `<div class="cd kh sv2 q">${tth('Mua AUD cho kỳ 1', 'Tỷ giá giảm')}<div class="svn">40.000 AUD</div><i class="ke"></i>${dgs([['Rút từ', 'Sổ học phí của Mai'], ['Chuyển vào', 'Tài khoản ngoại tệ'], ['So với 2 tuần trước', 'Thấp hơn ≈ 10 triệu']])}
+    ${slider('Trượt để mua AUD', 't3buy')}<div class="khn">Kiểm tra số tiền, tỷ giá và tài khoản nhận.</div></div>`
 };
-const t2top = d => `${eb('Anh nói: Tôi muốn mở cho con')}${t36(d.t)}<div class="grow"></div>`;
-SC['T2-1'] = () => { const d = T2[S.seg]; return chat({ body: `${t2top(d)}
-  <div class="car a" id="car">${d.c.map(c => `<div class="cd" ${S.seg === 'mass' ? 'style="height:185px"' : ''}><div class="hrow"><h5>${c[0]}</h5><span class="tg">${c[1]}</span></div><p>${c[2]}</p>${c[3] ? `<button class="why" data-act="go:T2-why">Vì sao Pivi gợi ý</button>` : ''}<button class="ch38" data-act="${c[4] === 'rm' ? 'toast' : 'go'}" data-to="T2-2" data-msg="Pivi đã chuyển việc cho RM, kèm tóm tắt cuộc trò chuyện. RM sẽ liên hệ anh trong hôm nay.">Chọn cách này</button></div>`).join('')}</div>
-  <div class="cdots a" id="cdots" style="margin-bottom:6px"><span>1/${d.c.length}</span>${d.c.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` }); };
-SC['T2-why'] = () => chat({ body: `${t2top(T2[S.seg])}<div class="whyc xpand"><div class="whd"><b>Vì sao Pivi gợi ý</b><button data-act="go:T2-1">Thu gọn</button></div>
-  ${['Lương về đều ngày 5 hằng tháng, 3 kỳ gần nhất.', 'Sau các khoản chi cố định, anh còn dư khoảng 4–5 triệu mỗi tháng.', 'Anh nói mục tiêu là quỹ học cho con, nên Pivi chọn kỳ hạn 12 tháng.'].map(x => `<p>${x}</p>`).join('')}
-  <small>Nguồn: sao kê tài khoản lương 3 tháng gần nhất</small><button class="yb44" data-act="go" data-to="T2-2">Chọn phương án này</button></div>` });
-SC['T2-4'] = () => chat({ top: hdr('HOMEBACK', false, true), body: success({ l1: 'Mở gửi góp thành công', n: 2000000, u: ' ₫ / kỳ', l3: 'Quỹ học của bé · 12 tháng', card: `<div class="rows">${rows([['Kỳ đầu', 'Ngày lương tới'], ['Lãi suất', '6,2%/năm'], ['Pivi báo anh', 'Mỗi lần trích']])}</div>`, sec: ['Xem sổ', 'Chi tiết sổ nằm ngoài phạm vi bản demo này.'] }) });
-SC['T2-err'] = () => chat({ body: `${eb('Giao dịch đang tạm dừng')}${t36('Tiền của anh vẫn an toàn, chưa bị trừ.')}<div class="grow"></div>
-  <div class="cd a"><h4>Vướng ở đâu</h4><div style="font-size:13px;line-height:18px;color:#8E8E93;margin-top:6px">Vượt hạn mức giao dịch trong ngày.</div></div>
-  <div class="cd a" style="margin:8px 0 4px"><h4>Anh có thể</h4><div style="font-size:13px;line-height:18px;color:#8E8E93;margin-top:6px">Đổi hạn mức ngay, hoặc để Pivi chuyển cho RM.</div><div style="font-size:13px;line-height:16px;color:#6B6B72;margin-top:6px">Pivi không tự nâng hạn mức thay anh. Việc này cần anh xác nhận, hoặc RM hỗ trợ.</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px"><button class="gbtn" data-act="toast" data-msg="Pivi đã gửi RM tóm tắt cuộc trò chuyện, anh không phải kể lại.">Gặp RM</button><button class="ybtn" data-act="toast" data-msg="Đổi hạn mức cần anh xác nhận bằng Face ID.">Đổi hạn mức</button></div></div>` });
-
-/* T3 */
-const t31 = fid => chat({ body: `${eb(greet(), 1)}${t36('Pivi đặt lịch trích tự động như này nhé', !fid)}`, dock: `
-  <div class="cd a"><h4>Trích tự động mỗi kỳ lương</h4><div class="sub13">2.000.000 đ / kỳ → Sổ của con</div>
-  <div class="tl" style="margin-top:6px;margin-bottom:8px">${[['Kỳ 1', 'Khi lương tháng 1 về (thường ngày 5)', 1], ['Kỳ 2', 'Khi lương tháng 2 về'], ['Kỳ 12', 'Tháng 12/2027 · xong lịch']].map(x => `<div class="${x[2] ? 'on' : ''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
-  ${acc({ label: 'Trích từ tài khoản' })}<div style="height:12px"></div>${slider('Trượt để đặt lịch', 'fid', fid)}<div class="khn" style="margin-top:12px;font-size:12px;line-height:15px;color:#8A8A92">Mỗi lần trích, Pivi báo anh. Muốn dừng hay đổi, anh nhắn Pivi.</div></div>`, extra: fid ? faceid() : '' });
-const gap = (k, d, t) => `<div class="scr gap"><div class="gp"><small>${k}</small><b>${d}</b><p>${t}</p></div></div>`;
-SC['T3-gap'] = () => gap('Hai tuần sau', 'Thứ Ba, 5 tháng 1', 'Lương tháng 1 vừa về, ít hơn mọi tháng. Anh Minh không mở app.');
-SC['T3-gap2'] = () => gap('Cuối tháng 1', 'Anh Minh mở app', 'Thấy tiền hụt nhanh, anh hỏi Pivi xem mình tiêu vào đâu.');
-SC['T3-1'] = () => t31(false);
-SC['T3-1f'] = () => t31(true);
+SC['T3-0'] = () => chat({ body: `<div class="v0 a">${mascot(88)}<p>Chị cứ nói, em đang nghe</p></div>`, ft: vft('listen') });
+SC['T3-1'] = () => chat({ body: `<div class="grow"></div>`, ft: vft('listen', 'T3-2', T3Q) });
+SC['T3-2'] = () => chat({ body: `<div class="msgs">${qK(T3Q)}${seqB('p', 'Em tìm chi phí du học Úc cho chị nhé.', 1)}</div>`, ft: vft('speak') });
+SC['T3-3'] = () => chat({ body: `<div class="msgs">${seqB('p', 'Năm đầu đại học ở Úc cần khoảng 1,4 tỷ đồng:', 1)}${T3C.cost}${seqB('p', 'Con số này đã sát với dự tính của chị chưa? Chị có con số riêng thì nói em nhé.', 1)}</div>`, ft: vft('listen', 'T3-3b', 'Sát rồi em') });
+SC['T3-3b'] = () => chat({ body: `<div class="msgs">${seqB('k', 'Sát rồi em')}${seqB('p', 'Để em xem tài sản của chị nhé.', 1)}</div>`, ft: vft('speak') });
+SC['T3-4'] = () => chat({ body: `<div class="msgs">${seqB('p', 'Ba sổ đáo hạn tháng 5, đủ theo mức chi phí ước tính của năm đầu:', 1)}${T3C.so}</div>`, ft: vft('speak') });
+SC['T3-4b'] = () => chat({ body: `<div class="msgs"><div class="status q"><i class="sdot"></i><span class="shim">Đang so lãi suất, kỳ hạn và tỷ giá AUD</span></div></div>`, ft: vft('idle') });
+SC['T3-5'] = () => chat({ body: `<div class="msgs"><div class="dlw q">${dln('Đã so lãi suất, kỳ hạn và tỷ giá AUD · 4 giây', ['Xem 3 sổ đáo hạn tháng 5', 'So lãi suất các kỳ hạn tới 2/2028', 'Xem tỷ giá AUD 3 tháng gần nhất', 'Soạn sổ học phí cho Mai'])}</div>${seqB('p', 'Em gộp 3 sổ thành sổ học phí cho Mai, vừa giữ lãi, vừa mua AUD dần khi rẻ:', 1)}${T3C.plan}</div>`, ft: vft('idle') });
+SC['T3-7'] = () => chat({ top: hdr('HOMEBACK', false, true), body: success({ l1: 'Đã mở sổ học phí cho Mai', n: '1,4 tỷ', u: '', l3: '400 triệu còn lại đã về tài khoản', card: `<div class="rows">${rows([['Từ hôm nay', 'Sổ giữ lãi, em theo dõi AUD'], ['Khi AUD rẻ', 'Em báo chị mua kỳ 1'], ['2/2028', 'Đủ năm đầu của Mai']])}</div>`, sec: ['Xem sổ', 'Chi tiết sổ nằm ngoài phạm vi bản demo này.'], xong: 'T3-8' }) });
+SC['T3-9'] = () => chat({ body: `<div class="msgs">${seqB('p', 'Tỷ giá AUD thấp hơn 2 tuần trước. Chị xem lại rồi trượt để mua 40.000 AUD nhé.', 1)}${T3C.aud}</div>`, ft: vft('idle') });
+SC['T3-10'] = () => chat({ top: hdr('HOMEBACK', false, true), body: success({ l1: 'Đã mua ngoại tệ cho kỳ 1', n: 40000, u: ' AUD', l3: 'Vào tài khoản ngoại tệ · rẻ hơn ~10 triệu', card: `<div class="rows">${rows([['Hôm nay', 'Rút từ sổ học phí của Mai'], ['Phần còn lại', 'Vẫn giữ lãi trong sổ'], ['Kỳ 2', 'Em báo chị khi AUD rẻ']])}</div>`, sec: ['Xem tài khoản', 'Tài khoản ngoại tệ nằm ngoài phạm vi bản demo này.'], xong: 'T3-H' }) });
+/* Phân tích chi tiêu (bản cũ, giữ cho Tự trải nghiệm: "tháng này tiêu vào đâu") */
 const seqB = (k, t, type) => `<div class="${k === 'k' ? 'bk' : 'bp'} q" ${type ? 'data-type="1"' : ''}>${t}</div>`;
-SC['T3-2a'] = () => chat({ top: hdrPivi(), body: `<div class="msgs">${seqB('k', 'Tháng này anh tiêu nhiều nhất vào đâu?')}${seqB('p', 'Để trả lời, em cần đọc giao dịch thẻ và tài khoản của anh. Anh cho phép nhé?', 1)}</div>
+SC['SP-a'] = () => chat({ top: hdrPivi(), body: `<div class="msgs">${seqB('k', 'Tháng này anh tiêu nhiều nhất vào đâu?')}${seqB('p', 'Để trả lời, em cần đọc giao dịch thẻ và tài khoản của anh. Anh cho phép nhé?', 1)}</div>
   <div class="cd r20 q" style="margin-top:10px"><h4 style="line-height:19.5px">Cho Pivi dùng dữ liệu chi tiêu?</h4>
   ${[['paper', 'Em dùng giao dịch 12 tháng gần nhất'], ['chart', 'Để phân loại chi tiêu và nhắc khi vượt mức'], ['info', 'Không chia sẻ ra ngoài PVcomBank'], ['setting', 'Tắt hoặc xoá bất cứ lúc nào trong "Pivi nhớ gì về anh"']].map((x, i) => `<div style="display:flex;gap:10px;align-items:flex-start;margin-top:${i ? 13 : 13}px;font-size:13px;line-height:17px">${IL(x[0], 18)}<span style="padding-top:1px">${x[1]}</span></div>`).join('')}
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px"><button style="height:44px;border-radius:22px;background:#FFF6D6;font-size:15px;font-weight:600" data-act="go" data-to="T3-2">Chỉ lần này</button><button style="height:44px;border-radius:22px;background:#FFC709;font-size:15px;font-weight:600" data-act="go" data-to="T3-2">Cho phép</button></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:15px"><button style="height:44px;border-radius:22px;background:#FFF6D6;font-size:15px;font-weight:600" data-act="go" data-to="SP">Chỉ lần này</button><button style="height:44px;border-radius:22px;background:#FFC709;font-size:15px;font-weight:600" data-act="go" data-to="SP">Cho phép</button></div>
   <button class="lnk" style="width:100%;margin-top:12px" data-act="toast" data-msg="Không sao. Pivi chỉ trả lời dựa trên những gì anh nói.">Không cho phép</button></div><div class="grow"></div>` });
-SC['T3-2'] = () => chat({ body: `${eb('Quản trị tài chính')}${t36('Tháng 11, tiền của anh đi đâu')}${srcp('Giao dịch thẻ và tài khoản · đến 09:00, 18/12')}
-  <button class="cd p20 sh hot big a" style="margin-top:16px;text-align:left;width:100%" data-act="go" data-to="T3-3"><div class="ph"><span style="font-size:13px;font-weight:500;color:#6B6B73">Tháng 11 · 16,3 triệu</span><span class="okb" style="background:#FFEBEB;color:#CC2626">Mua sắm +24%</span></div>
+SC.SP = () => chat({ body: `${eb('Quản trị tài chính')}${t36('Tháng 11, tiền của anh đi đâu')}${srcp('Giao dịch thẻ và tài khoản · đến 09:00, 18/12')}
+  <button class="cd p20 sh hot big a" style="margin-top:16px;text-align:left;width:100%" data-act="go" data-to="SP-3"><div class="ph"><span style="font-size:13px;font-weight:500;color:#6B6B73">Tháng 11 · 16,3 triệu</span><span class="okb" style="background:#FFEBEB;color:#CC2626">Mua sắm +24%</span></div>
   <div style="font-size:18px;line-height:21px;font-weight:600;margin-top:14px">Mua sắm online tăng mạnh nhất</div>
   <div class="sbar"><i style="flex:110;background:#111113"></i><i style="flex:90;background:var(--rad)"></i><i style="flex:112;background:#DCE6F7"></i></div>
   <div class="lg"><span><i style="background:#111113"></i>Ăn uống</span><span><i style="background:var(--radc)"></i>Mua sắm</span><span><i style="background:#DCE6F7"></i>Hoá đơn</span></div>
-  <div style="font-size:12px;line-height:14px;color:#6B6B73;margin-top:14px">Dựa trên: giao dịch thẻ và tài khoản tháng 11</div></button><div class="grow"></div>`, ft: foot(undefined, [['Hữu ích', 'chipmsg'], ['Chưa đúng', 'go:T3-2b']]) });
-SC['T3-2b'] = () => chat({ top: hdrPivi(), body: `<div class="msgs">${seqB('k', 'Tháng này anh tiêu bao nhiêu?')}${seqB('p', 'Tháng 12 anh đã tiêu 18,4 triệu, nhiều hơn tháng 11 khoảng 2,1 triệu, chủ yếu do ăn uống.', 1)}<div class="srcp q" style="margin:-6px 0 4px">${IL('info', 14, '#6B6B72')}Giao dịch thẻ và tài khoản · đến 09:00, 18/12</div>
+  <div style="font-size:12px;line-height:14px;color:#6B6B73;margin-top:14px">Dựa trên: giao dịch thẻ và tài khoản tháng 11</div></button><div class="grow"></div>`, ft: foot(undefined, [['Hữu ích', 'chipmsg'], ['Chưa đúng', 'go:SP-b']]) });
+SC['SP-b'] = () => chat({ top: hdrPivi(), body: `<div class="msgs">${seqB('k', 'Tháng này anh tiêu bao nhiêu?')}${seqB('p', 'Tháng 12 anh đã tiêu 18,4 triệu, nhiều hơn tháng 11 khoảng 2,1 triệu, chủ yếu do ăn uống.', 1)}<div class="srcp q" style="margin:-6px 0 4px">${IL('info', 14, '#6B6B72')}Giao dịch thẻ và tài khoản · đến 09:00, 18/12</div>
   ${seqB('k', 'Chưa đúng')}${seqB('p', 'Cảm ơn anh. Em sai ở đâu ạ?', 1)}${seqB('k', 'Phân loại')}${seqB('p', 'Em xếp nhầm 1,2 triệu học phí của con vào Ăn uống. Đã sửa lại: tháng 12 ăn uống là 6,1 triệu, học cho con 3,4 triệu.', 1)}</div><div class="grow"></div>`, ft: foot(undefined, [['Xem chi tiết ăn uống', 'chipmsg'], ['So với tháng 11', 'chipmsg']], 'y') });
-SC['T3-3'] = () => chat({ body: `${eb('Pivi gợi ý riêng cho anh')}${t36('Mua sắm online tăng 3 tháng liền')}
+SC['SP-3'] = () => chat({ body: `${eb('Pivi gợi ý riêng cho anh')}${t36('Mua sắm online tăng 3 tháng liền')}
   <div class="cd p20 a" style="margin-top:16px;padding-bottom:18px;position:relative"><div style="font-size:11px;line-height:13px;font-weight:600;color:#6B6B73">MUA SẮM ONLINE · 3 THÁNG LIỀN</div><div style="font-size:40px;line-height:48px;font-weight:700;color:#E5474D;margin-top:5px">+24%</div><div style="font-size:13px;line-height:16px;color:#6B6B73;margin-top:4px">so với trung bình 6 tháng trước</div><svg class="spark" viewBox="0 0 154 34" fill="none"><path d="M1 33L32 26L61 30L91 16L122 18L153 1" stroke="#E5474D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="grow"></div>
   <div class="cd a" style="margin-bottom:-4px"><h4>Nếu giảm 1 triệu mỗi tháng</h4><div style="font-size:13px;line-height:18px;color:#8E8E93;margin-top:6px">Quỹ học của bé đạt mục tiêu sớm hơn 4 tháng.</div>
   <button class="lnk" style="display:flex;align-items:center;gap:4px;margin-top:6px;line-height:16px" data-act="toast" data-msg="Mua sắm online tăng 3 tháng liền, trong khi quỹ học của bé là mục tiêu anh đặt ưu tiên.">Vì sao Pivi gợi ý${IL('chev', 14, '#0346B0')}</button>${slider('Trượt để áp dụng', 'apply')}</div>`, ft: foot('Để sau hoặc muốn sửa, anh nhắn Pivi') });
+
+
 
 /* Widget flow */
 /* Thẻ người nhận theo concept Transfer (932:11104): logo ngân hàng, tên, ngân hàng | số tài khoản */
@@ -216,15 +232,18 @@ const BANK = { vcb: 'Vietcombank', agribank: 'Agribank', tcb: 'Techcombank', bid
 const rcpt = (label, list, cls = 'a') => `<div class="cd rc ${cls}"><p class="rcl">${label}</p>${list.map(r => `<button class="rr${r.hot ? ' hot' : ''}" data-act="${r.to ? 'go' : 'toast'}" data-to="${r.to || ''}" data-msg="${r.msg || 'Trong bản demo, anh chọn Mẹ để đi tiếp.'}"><img src="assets/bank-${r.b}.png" alt="${BANK[r.b]}"><span><b>${r.n}</b><small>${BANK[r.b]}<i></i>${r.s}</small></span></button>`).join('')}</div>`;
 /* 22/12 (comment anh): không làm nổi một người nhận; cho đủ lựa chọn nhanh: Thường chuyển / Đã lưu / Gần đây */
 const RQ = {
-  f: [{ n: 'Mẹ', b: 'vcb', a: '1204 2222 1234', s: 'Hằng tháng · lần trước 2.000.000 ₫', to: 'W5' }, { n: 'Bố', b: 'agribank', a: '3301 8820 4417', s: '2 lần/tháng · lần trước 1.000.000 ₫' }, { n: 'Chị Lan', b: 'bidv', a: '2150 0047 3362', s: 'Thỉnh thoảng · lần trước 500.000 ₫' }],
-  s: [{ n: 'Mẹ', b: 'vcb', s: '1204 2222 1234', to: 'W5' }, { n: 'Bố', b: 'agribank', s: '3301 8820 4417' }, { n: 'Anh Minh', b: 'tcb', s: '1903 5521 0098' }, { n: 'Chị Lan', b: 'bidv', s: '2150 0047 3362' }, { n: 'Bạn Huy', b: 'mb', s: '0868 1234 567' }],
-  r: [{ n: 'Bạn Huy', b: 'mb', s: 'Hôm qua · 350.000 ₫' }, { n: 'Mẹ', b: 'vcb', s: '05/12 · 2.000.000 ₫', to: 'W5' }, { n: 'Anh Minh', b: 'tcb', s: '02/12 · 1.200.000 ₫' }]
+  f: [{ n: 'Mẹ', b: 'vcb', a: '1204 2222 1234', s: 'Hằng tháng · lần trước 2.000.000 ₫', to: 'TR2' }, { n: 'Bố', b: 'agribank', a: '3301 8820 4417', s: '2 lần/tháng · lần trước 1.000.000 ₫' }, { n: 'Chị Lan', b: 'bidv', a: '2150 0047 3362', s: 'Thỉnh thoảng · lần trước 500.000 ₫' }],
+  s: [{ n: 'Mẹ', b: 'vcb', s: '1204 2222 1234', to: 'TR2' }, { n: 'Bố', b: 'agribank', s: '3301 8820 4417' }, { n: 'Anh Minh', b: 'tcb', s: '1903 5521 0098' }, { n: 'Chị Lan', b: 'bidv', s: '2150 0047 3362' }, { n: 'Bạn Huy', b: 'mb', s: '0868 1234 567' }],
+  r: [{ n: 'Bạn Huy', b: 'mb', s: 'Hôm qua · 350.000 ₫' }, { n: 'Mẹ', b: 'vcb', s: '05/12 · 2.000.000 ₫', to: 'TR2' }, { n: 'Anh Minh', b: 'tcb', s: '02/12 · 1.200.000 ₫' }]
 };
 const RQT = [['f', 'Thường chuyển'], ['s', 'Đã lưu'], ['r', 'Gần đây']];
 const rrows = list => list.map(r => `<button class="rr" data-act="${r.to ? 'go' : 'toast'}" data-to="${r.to || ''}" data-msg="Trong bản demo, anh chọn Mẹ để đi tiếp."><img src="assets/bank-${r.b}.png" alt="${BANK[r.b]}"><span><b>${r.n}</b><small>${BANK[r.b]}<i></i>${r.a || r.s}</small>${r.a ? `<small class="rh">${r.s}</small>` : ''}</span></button>`).join('');
 const rpick = (k = 'f') => `<div class="cd rc a rq"><div class="rqt" role="tablist">${RQT.map(([id, l]) => `<button role="tab" class="${id === k ? 'on' : ''}" data-act="rtab" data-k="${id}">${l}</button>`).join('')}</div><div class="rql">${rrows(RQ[k])}</div></div>`;
 SC.TR = () => chat({ top: hdrNB(), body: `${eb('Chuyển tiền')}${t36('Anh muốn chuyển tiền tới đâu?')}
-  ${rpick()}<div class="grow"></div>`, ft: foot('Chuyển tới người khác?') });
+  ${rpick()}<div class="grow"></div>`, ft: foot('Gõ hoặc nói: chuyển cho ai, bao nhiêu') });
+/* TR2 · đã chọn Mẹ, Pivi hỏi số tiền (chip gợi ý, không hiện số dư) */
+const TRX = 'Trong bản demo, anh chọn 2 triệu để đi tiếp.';
+SC.TR2 = () => chat({ top: hdrNB(), body: `<div class="msgs">${qP('Anh muốn chuyển tiền tới đâu?')}${qK('Mẹ · Nguyễn Thị Hoa')}${qP('Anh muốn chuyển bao nhiêu cho Mẹ? Chọn nhanh bên dưới, hoặc nhập số khác nhé.')}</div><div class="grow"></div>`, ft: foot('Hoặc nhập số tiền khác', [['2 triệu · như mọi tháng', 'go', 'W5'], ['1 triệu', 'toast', '', TRX], ['3 triệu', 'toast', '', TRX]]) });
 SC.W4b = () => chat({ top: hdrNB(), body: `<div class="msgs">${seqB('k', 'Chuyển cho mẹ 2 triệu')}${seqB('p', 'Anh có 2 người nhận tên "Mẹ". Anh muốn chuyển cho ai?', 1)}</div>
   ${rcpt('Có 2 người nhận tên Mẹ', [{ n: 'Mẹ · Nguyễn Thị Hoa', b: 'vcb', s: '1204 2222 1234', to: 'W5' }, { n: 'Mẹ · Trần Thị Mai', b: 'agribank', s: '1204 2222 5678', msg: 'Trong bản demo, anh chọn Nguyễn Thị Hoa để đi tiếp.' }], 'q tight')}
   <div class="q" style="font-size:12px;line-height:15.6px;color:#6B6B72;margin:10px 0 0 4px">Pivi chưa chuyển tiền cho tới khi anh chọn và xác nhận.</div><div class="grow"></div>`, ft: foot('Chuyển tới người khác?') });
@@ -233,23 +252,33 @@ const trCard = fid => `<div class="cd a kh sv2"><h4>Chuyển tiền cho Mẹ</h4
   <div class="dg"><span>Người nhận</span><b>Nguyễn Thị Hoa</b></div><div class="dg"><span>Số tài khoản</span><b>1204 2222 1234</b></div><div class="dg"><span>Ngân hàng</span><b>Vietcombank</b></div><div class="dg"><span>Phí</span><b>0 ₫</b></div>
   ${acc({ amt: 2000000 })}
   ${slider('Trượt để xác nhận', 'fid', fid)}<div class="khn">Pivi có thể nhầm, anh kiểm tra trước khi trượt.</div></div>`;
-const confirmW = fid => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mẹ · Nguyễn Thị Hoa')}${qP('Pivi soạn sẵn rồi, anh xem lại rồi trượt để chuyển nhé.')}</div>`, dock: trCard(fid), extra: fid ? faceid('Đăng nhập và xác nhận') : '' });
+/* W5: nối tiếp TR2 (bong bóng "2 triệu") hoặc vào thẳng khi khách gõ/nói đủ "chuyển cho mẹ 2 triệu" */
+const confirmW = fid => { if (!fid) S.trQ = S.prev === 'TR2' ? '2 triệu' : S.prev === 'W6' && S.trQ ? S.trQ : 'Chuyển cho mẹ 2 triệu';
+  return chat({ top: hdrNB(), body: `<div class="msgs">${qK(S.trQ || 'Chuyển cho mẹ 2 triệu')}${qP('Pivi soạn sẵn rồi, anh xem lại rồi trượt để chuyển nhé.')}</div>`, dock: trCard(fid), ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid() : '' }); };
 SC.W5 = () => confirmW(false);
 SC.W6 = () => confirmW(true);
+/* Hoá đơn: từ Trang Pivi (việc cần duyệt) → xem lại, trượt → Face ID → thành công */
+const billCard = fid => `<div class="cd a kh sv2"><h4>Hoá đơn điện tháng 12</h4><div class="svn">1.240.000 đ</div><i class="ke"></i>
+  ${dgs([['Nhà cung cấp', 'EVN Hà Nội'], ['Mã khách hàng', 'PD13 •••• 482'], ['Kỳ', '11/2026 · hạn 20/12'], ['Phí', '0 ₫']])}
+  ${acc({ amt: 1240000 })}${slider('Trượt để thanh toán', 'fid', fid)}<div class="khn">Pivi có thể nhầm, anh kiểm tra trước khi trượt.</div></div>`;
+const confirmHD = fid => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Duyệt hoá đơn điện tháng 12')}${qP('Pivi điền sẵn từ hoá đơn, anh xem lại rồi trượt để thanh toán nhé.')}</div>`, dock: billCard(fid), ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid() : '' });
+SC['HD-1'] = () => confirmHD(false);
+SC['HD-2'] = () => confirmHD(true);
 const RB = [[287, 95, '#0345B0', 10, 10, 40], [113, 113, '#FFC70A', 4, 7, -60], [97, 35, '#0345B0', 10, 6, 80], [209, 13, '#FFE080', 14, 10, -30], [308, 56, '#FFC70A', 7, 7, 120]];
 /* Pattern màn thành công dùng chung: confetti + mascot Vui + thông báo + con số + thẻ nội dung tuỳ biến + 2 nút */
 const SN = [[-150, -70, '#0345B0', 8, 4, 10, 12, 20], [-110, -120, '#FFC70A', 4, 8, 11, -10, -40], [-60, -140, '#FFE080', 10, 6, 9.5, 14, 70], [-20, -95, '#0345B0', 4, 7, 12, -12, 10], [30, -150, '#FFC70A', 9, 5, 10.5, 10, -60], [75, -110, '#FFE080', 5, 9, 11.5, -14, 30], [120, -135, '#0345B0', 8, 5, 9, 12, -20], [160, -60, '#FFC70A', 6, 6, 10, -10, 50], [-170, -20, '#FFE080', 6, 4, 11, 10, -30], [175, -15, '#0345B0', 4, 6, 12, -12, 80]];
 /* Pattern màn thành công dùng chung: ruy băng bung từ mascot như pháo hoa rồi rơi chậm như tuyết + mascot Vui + thông báo + con số + thẻ nội dung tuỳ biến + 2 nút */
-const success = ({ l1, n, u = ' ₫', l3, card, sec = ['Chia sẻ', 'Chia sẻ biên lai nằm ngoài phạm vi bản demo này.'] }) => `<div class="res"><div class="snow" aria-hidden="true">${SN.map((c, i) => `<b style="--bx:${c[0]}px;--by:${c[1]}px;--bd:${(.2 + i * .025).toFixed(3)}s"><i style="width:${c[3]}px;height:${c[4]}px;background:${c[2]};--d:${c[5]}s;--sx:${c[6]}px;--r0:${c[7]}deg"></i></b>`).join('')}</div>
+const success = ({ l1, n, u = ' ₫', l3, card, sec = ['Chia sẻ', 'Chia sẻ biên lai nằm ngoài phạm vi bản demo này.'], xong = 'C1' }) => `<div class="res"><div class="snow" aria-hidden="true">${SN.map((c, i) => `<b style="--bx:${c[0]}px;--by:${c[1]}px;--bd:${(.2 + i * .025).toFixed(3)}s"><i style="width:${c[3]}px;height:${c[4]}px;background:${c[2]};--d:${c[5]}s;--sx:${c[6]}px;--r0:${c[7]}deg"></i></b>`).join('')}</div>
   <div class="mw">${mascot(80, 'Vui')}<span class="badge2">${ck('#111113', 13)}</span></div>
-  <div class="l1 a">${l1}</div><div class="l2 a" id="amt" data-n="${n}" data-u="${u}">${n.toLocaleString('vi-VN')}${u}</div><div class="l3 a">${l3}</div>
+  <div class="l1 a">${l1}</div><div class="l2 a" id="amt" ${typeof n === 'number' ? `data-n="${n}"` : ''} data-u="${u}">${typeof n === 'number' ? n.toLocaleString('vi-VN') : n}${u}</div><div class="l3 a">${l3}</div>
   <div class="cust a">${card}</div>
-  <div class="two a"><button data-act="toast" data-msg="${sec[1]}">${sec[0]}</button><button class="y" data-act="go" data-to="C1">Xong</button></div></div><div class="grow"></div>`;
+  <div class="two a"><button data-act="toast" data-msg="${sec[1]}">${sec[0]}</button><button class="y" data-act="go" data-to="${xong}">Xong</button></div></div><div class="grow"></div>`;
+SC['HD-3'] = () => chat({ top: hdr('BACK', false, true), body: success({ l1: 'Thanh toán thành công', n: 1240000, u: ' đ', l3: 'Hoá đơn điện tháng 12 · EVN Hà Nội', card: `<div class="rows">${rows([['Mã khách hàng', 'PD13 •••• 482'], ['Thời gian', '19:32 · 20/12/2026'], ['Mã giao dịch', '81702']])}</div>` }) });
 SC.W7 = () => chat({ top: hdr('BACK', false, true), body: success({ l1: 'Chuyển tiền thành công', n: 2000000, u: ' đ', l3: 'cho Mẹ · Nguyễn Thị Hoa', card: `<div class="rows">${rows([['Tài khoản nhận', 'Vietcombank ··· 1234'], ['Thời gian', '20:15 · 20/12/2026'], ['Mã giao dịch', '81624']])}</div>` }) });
 
 /* Điều hướng */
 /* Việc Pivi đang làm: mở ngay trong menu, chạm một việc để làm tiếp đúng chỗ đang dở (giống thẻ việc dở B1) */
-const WORKS = [['Mở sổ Cố Định 24 tháng · 3/4', 'Chờ anh xác nhận', 3, 'T1-5b'], ['Nhắc hoá đơn điện · 2/4', 'Pivi đang soạn, báo anh trước 20/12', 2, 'C5c']];
+const WORKS = [['Mở sổ Học phí lớp 1 của Bin · 3/4', 'Chờ anh xác nhận', 3, 'T1-5b'], ['Nhắc hoá đơn điện · 2/4', 'Pivi đang soạn, báo anh trước 20/12', 2, 'C5c']];
 const DRAWER = () => `<div class="drw">
   <button class="pvc" data-act="go" data-to="C5">${mascot(56)}<span class="tx"><b>Pivi</b><small><i></i>1 việc cần duyệt</small></span>${chev(16, '#111113')}</button>
   <div class="srch gls2">${IL('search', 18, '#6B6B73')}Tìm hội thoại</div>
@@ -270,13 +299,13 @@ SC.C5 = () => SC['C5' + S.c5]();
 const c5 = (t1, t2, cards, extra0) => chat({ top: hdr('BACK', S.c5 === 'c').replace('••••••', '128.450.000 ₫'), body: `${eb(t1, 1)}${t36(t2)}<div class="grow"></div><div style="margin-bottom:8px">${bento(cards, extra0)}</div>` });
 SC.D2 = () => `<div class="scr gap ld"><div class="gp">${mascot(96)}<b style="font-size:17px;line-height:22px;font-weight:500">Pivi đang chuẩn bị…</b><span class="dots"><i></i><i></i><i></i></span></div></div>`;
 SC.D3 = () => chat({ top: hdrNB(), body: `${eb(greet().split(',')[0], 1)}${t36('Hôm nay anh muốn tìm hiểu điều gì?')}<div class="grow"></div><div style="margin-bottom:8px">${bento([['Gửi tiết kiệm sao cho lợi?', 'Pivi so sánh các cách gửi theo mục tiêu của anh', 'go', 'T1-2'], ['Pivi làm được gì?', 'Xem những việc Pivi hỗ trợ', 'go', 'T1-2a'], ['Lãi suất hôm nay', 'Theo từng kỳ hạn']])}</div>` });
-const resume = () => `<button class="cd a rsm" data-act="go" data-to="B2"><small>Mở sổ Cố Định 24 tháng</small><b>50.000.000 ₫ · đã chọn xong, chỉ còn bước xác nhận</b><span class="bar4"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span class="rs">Bước 3/4 · Tiếp tục →</span></button>`;
+const resume = () => `<button class="cd a rsm" data-act="go" data-to="B2"><small>Mở sổ Học phí lớp 1 của Bin</small><b>50.000.000 ₫ · đã chọn xong, chỉ còn bước xác nhận</b><span class="bar4"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span class="rs">Bước 3/4 · Tiếp tục →</span></button>`;
 SC.B1 = () => chat({ top: hdrNB(), body: `${eb('Việc đang dở · 10 phút trước', 1)}${t36('Anh làm tiếp việc mở sổ nhé?')}<div class="grow"></div><div style="margin:8px 0">${bento([['Mở sổ Cố Định 24 tháng', '50.000.000 ₫ · đã chọn xong, chỉ còn bước xác nhận', 'go', 'B2'], ['Pivi làm được gì?', 'Xem những việc Pivi hỗ trợ', 'go', 'T1-2a'], ['Lãi suất hôm nay', 'Theo từng kỳ hạn']], `<span class="bar4" style="margin-top:auto;width:100%"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span style="font-size:12px;font-weight:600;margin:8px 0 -1px">Bước 3/4 · Tiếp tục →</span>`)}</div>` });
-SC.B2 = () => chat({ top: hdrNB(), body: `<div class="msgs"><div class="dtl a">Hôm nay 14:20</div>${qK('Gửi tiết kiệm cho con thế nào cho lợi?')}${qP('Có 2 cách hợp với tiền để dành cho con: Tích Lũy góp dần từ 10.000 ₫, hoặc Cố Định lãi đến 6,5%/năm.')}${qK('Để dành học phí, con tôi 5 tuổi')}${qP('Mục tiêu dài thì Cố Định lợi hơn. Pivi gợi ý kỳ hạn 24 tháng.')}${qK('Mở sổ 50 triệu')}</div><div class="grow"></div><button class="newest rnd a" data-act="go" data-to="T1-5b" aria-label="Về tin mới nhất"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>` });
-SC.C5a = () => c5(greet(), 'Anh cần Pivi giúp gì hôm nay?', [['Số dư các tài khoản', 'Xem nhanh tất cả tài khoản của anh'], ['Chi tiêu tháng này', 'Tổng hợp theo nhóm', 'go', 'T3-2'], ['Lãi suất hôm nay', 'Theo từng kỳ hạn']]);
+SC.B2 = () => chat({ top: hdrNB(), body: `<div class="msgs"><div class="dtl a">Hôm nay 14:20</div>${qK('Có 50 triệu tiền thưởng, gửi tiết kiệm sao cho lợi?')}${qP('Có 2 cách hợp với tiền để dành cho con: Tích Lũy góp dần từ 10.000 ₫, hoặc Cố Định lãi đến 6,5%/năm.')}${qK('Để dành học phí, con tôi 5 tuổi')}${qP('Mục tiêu dài thì Cố Định lợi hơn. Pivi gợi ý kỳ hạn 24 tháng.')}${qK('Mở sổ 50 triệu')}</div><div class="grow"></div><button class="newest rnd a" data-act="go" data-to="T1-5b" aria-label="Về tin mới nhất"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>` });
+SC.C5a = () => c5(greet(), 'Anh cần Pivi giúp gì hôm nay?', [['Số dư các tài khoản', 'Xem nhanh tất cả tài khoản của anh'], ['Chi tiêu tháng này', 'Tổng hợp theo nhóm', 'go', 'SP'], ['Lãi suất hôm nay', 'Theo từng kỳ hạn']]);
 SC.C5b = () => c5('Lương tháng 12 đã về', 'Gửi góp 2 triệu cho quỹ học của bé nhé?', [['Gửi góp 2 triệu ngay', 'Quỹ học của bé đạt 64% mục tiêu sau lần này', 'go', 'T2-2'], ['Đổi số tiền', 'Anh nhắn, Pivi tính lại', 'toast', '', 'Anh nhắn số tiền mới, Pivi tính lại.'], ['Để sau', 'Pivi nhắc lại ngày 25/12', 'toast', '', 'Pivi sẽ nhắc lại ngày 25/12.']],
   `<span style="margin-top:auto;width:100%;height:8px;border-radius:4px;background:#FFF1C2;overflow:hidden;display:block"><i style="display:block;height:100%;width:64%;border-radius:4px;background:var(--rad);animation:grow64 1s .5s var(--ease) both"></i></span><span style="font-size:12px;font-weight:600;margin:8px 0 -1px">64% → 70%</span>`);
-SC.C5c = () => c5('Pivi nhắc anh', 'Có 1 việc cần anh duyệt hôm nay', [['Duyệt hoá đơn điện', '1.240.000 đ · hạn hôm nay 20/12', 'toast', '', 'Duyệt hoá đơn cần Face ID. Trong bản demo, xem luồng Widget để thấy bước Face ID.'], ['Ăn uống tăng 18%', 'Cao hơn mức anh đặt', 'go', 'T3-2'], ['Gửi góp 25/12', 'Pivi tự làm khi đến ngày']],
+SC.C5c = () => c5('Pivi nhắc anh', 'Có 1 việc cần anh duyệt hôm nay', [['Duyệt hoá đơn điện', '1.240.000 đ · hạn hôm nay 20/12', 'go', 'HD-1'], ['Ăn uống tăng 18%', 'Cao hơn mức anh đặt', 'go', 'SP'], ['Gửi góp 25/12', 'Pivi tự làm khi đến ngày']],
   `<span style="margin-top:auto;margin-bottom:1px;height:32px;padding:0 16px;border-radius:16px;background:var(--rad);font-size:13px;font-weight:600;display:flex;align-items:center">Xem và duyệt</span>`);
 SC.C6 = () => chat({ top: hdrT('Tất cả hội thoại', 'Mọi đoạn chat theo thời gian'), body: `<div class="msgs" style="margin-top:18px;gap:10px">
   <div class="day a" style="margin:0 0 -2px">Hôm qua</div><div class="bk a">Chuyển cho mẹ 2 triệu</div><div class="bp a">Đã chuyển 2.000.000 đ cho Mẹ (Nguyễn Thị Hoa).</div><button class="xc a" data-act="toast" data-msg="Trong bản demo, mở # Tiết kiệm để xem mẫu lịch sử.">↳ Đã xếp vào # Chuyển tiền</button>
@@ -298,10 +327,10 @@ const later = (fn, ms) => S.timers.push(setTimeout(fn, ms));
 const hist = [];
 /* Cùng một luồng chat: chuyển liền mạch (giữ nền, header, ô nhập; chỉ nội dung mới hiện lên). Trang khác hẳn (lịch sử, tất cả hội thoại, trang Pivi, cài đặt) mới trượt. */
 const OTHER = /^C[4-8]/;
-const isChat = id => !!id && !WALL.has(id) && id !== 'HOME' && id !== 'T1-7' && !OTHER.test(id);
-const TRANSIENT = new Set(['D2', 'T1-2', 'T1-2b', 'T1-5', 'T1-5c', 'T2-3', 'W6', 'T3-1f', 'T3-gap', 'T3-gap2']);
-const WALL = new Set(['HS', 'W1', 'TB1', 'TB2', 'T3-4']);
-const SAME = [['T1-5b', 'T1-5c'], ['T2-2', 'T2-3'], ['W5', 'W6'], ['T3-1', 'T3-1f'], ['T1-2', 'T1-2b'], ['T2-1', 'T2-why'], ['C1', 'C3']];
+const isChat = id => !!id && !WALL.has(id) && id !== 'HOME' && id !== 'T1-7' && id !== 'T3-H' && !OTHER.test(id);
+const TRANSIENT = new Set(['D2', 'T1-2', 'T1-2b', 'T1-5', 'T1-5c', 'T2-3', 'W6', 'HD-2', 'T3-0', 'T3-2', 'T3-3b', 'T3-4', 'T3-4b']);
+const WALL = new Set(['HS', 'W1', 'TB1', 'TB2', 'T2-0', 'T3-8']);
+const SAME = [['T1-5b', 'T1-5c'], ['T2-2', 'T2-3'], ['W5', 'W6'], ['HD-1', 'HD-2'], ['T3-0', 'T3-1'], ['T1-2', 'T1-2b'], ['T2-1', 'T2-why'], ['C1', 'C3']];
 const buzz = (ms = 8) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { } };
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -320,7 +349,7 @@ function render(id, push = true, how) {
     else if (isChat(prev) && isChat(id)) how = 'chat';
     else how = push ? 'push' : 'back';
   }
-  S.scr = id; S.drawer = false; S.how = how;
+  S.prev = prev; S.scr = id; S.drawer = false; S.how = how; S.seqEnd = 0; S.vtrDone = false;
   S.busyUntil = 0;
   swap(SC[id](), how);
   syncStep();
@@ -339,7 +368,7 @@ function carryChat(old, nw) {
   keep.forEach(c => { const k = c.classList.contains('hist') ? [...c.children] : [c]; k.forEach(x => h.appendChild(x.cloneNode(true))); });
   h.querySelectorAll('.a').forEach(x => x.classList.remove('a'));
   h.querySelectorAll('.q').forEach(x => { x.classList.remove('q'); x.removeAttribute('data-type'); x.style.opacity = ''; x.style.display = ''; });
-  h.querySelectorAll('.thk,.stp,.crt').forEach(x => x.remove()); h.querySelectorAll('[style*="display: none"]').forEach(x => x.style.display = '');
+  h.querySelectorAll('.thk,.stp,.crt,.status,.why3b').forEach(x => x.remove()); h.querySelectorAll('[style*="display: none"]').forEach(x => x.style.display = '');
   h.querySelectorAll('.slider,.sl,.chips').forEach(x => x.remove());
   const tail = [...h.querySelectorAll('.bk,.bp')].slice(-4).map(x => x.textContent.trim());
   const nm = nb.querySelector(':scope > .msgs');
@@ -418,6 +447,7 @@ function prep(el, enter) {
       }, t);
       t += typing ? 900 + (x.textContent.trim().split(/\s+/).length * 36) : 260;
     });
+    S.seqEnd = performance.now() + t;
   }
 }
 /* Toast "Pivi island": viên glass nổi từ đỉnh màn (kiểu Dynamic Island), icon tròn theo vibe concept (Pivi, gradient vàng), chữ ink */
@@ -449,27 +479,43 @@ const busy = (ms, msg, sel = '[data-act],[data-key],.n123,.knob') => { const u =
 const isBusy = () => performance.now() < S.busyUntil;
 function busyToast() { if (!scrEl.querySelector(':scope > .scr:not(.leaving) .toast.bz')) { toast(S.busyMsg, null, 'neutral'); scrEl.querySelector(':scope > .scr:not(.leaving) .toast')?.classList.add('bz'); } }
 function autoplay(id, prev) {
-  if (['T1-5', 'T1-5c', 'T2-3', 'W6', 'T3-1f'].includes(id)) busy(1e7, id === 'T1-5c' ? 'Pivi đang mở sổ, anh chờ chút nhé.' : 'Face ID đang quét, anh chờ chút nhé.');
-  const nx = { 'T1-5': 'T1-5b', W6: 'W7', 'T2-3': S.ok ? 'T2-4' : 'T2-err' }[id];
+  if (['T1-5', 'T1-5c', 'T2-3', 'W6', 'HD-2'].includes(id)) busy(1e7, id === 'T1-5c' ? 'Pivi đang mở sổ, anh chờ chút nhé.' : 'Face ID đang quét, anh chờ chút nhé.');
+  const nx = { 'T1-5': 'T1-5b', W6: 'W7', 'HD-2': 'HD-3', 'T2-3': 'T2-4' }[id];
   if (nx) { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => go(nx), 1800); }
-  if (id === 'T3-gap' || id === 'T3-gap2') { busy(2800, 'Một lúc sau…'); later(() => S.scr === id && go(id === 'T3-gap' ? 'T3-4' : 'T3-2a'), 2800); }
   if (id === 'D2') later(() => S.scr === 'D2' && go('D3'), 1600);
   if (id === 'T1-5c') later(() => S.scr === 'T1-5c' && go('T1-6'), 1600);
-  if (id === 'T3-1f') { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => { S.busyUntil = 0; S.scr === 'T3-1f' && toast('Đã đặt lịch. Lương tháng 1 về là Pivi trích kỳ đầu.', () => S.scr === 'T3-1f' && go('T3-gap')); }, 1800); }
+  t3play(id);
+  if (id === 'T3-1f-old') { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => { S.busyUntil = 0; S.scr === 'T3-1f' && toast('Đã đặt lịch. Lương tháng 1 về là Pivi trích kỳ đầu.', () => S.scr === 'T3-1f' && go('T3-gap')); }, 1800); }
   if (id === 'T1-2') later(() => S.scr === 'T1-2' && go('T1-3'), prev === 'T1-2b' ? 1800 : 4200);
   if (id === 'WB') scrEl.querySelectorAll('.scr:not(.leaving) #vt span').forEach((w, i) => later(() => w.classList.add('on'), 500 + i * 420));
   if (id === 'WA') { S.waDone = false; S.typing = false; }
   if (id === 'C3') later(openDrawer, 380);
   if (id === 'T1-2b') { const L = [...scrEl.querySelectorAll('.scr:not(.leaving) .wl')]; const st = (n, c) => { const r = L[n]; if (!r) return; r.className = 'wl ' + c; r.querySelector('i').className = c; r.querySelector('i').innerHTML = c === 'ok' ? ICON.ok : ''; if (c === 'ok') r.querySelector('i').animate([{ transform: 'scale(.4)' }, { transform: 'scale(1)' }], { duration: 350, easing: 'cubic-bezier(.34,1.56,.64,1)' }); };
     later(() => { st(2, 'ok'); st(3, 'run'); }, 1600); later(() => st(3, 'ok'), 3000); later(() => S.scr === 'T1-2b' && go('T1-3'), 3900); }
-  if (['W7', 'T1-6', 'T2-4'].includes(id)) { buzz(20); const a = scrEl.querySelector('.scr:not(.leaving) #amt'); if (a && !reduce) { const N = +a.dataset.n, U = a.dataset.u, t0 = performance.now(); const tick = now => { const p = Math.min(1, (now - t0) / 700); a.textContent = Math.round(N * (1 - Math.pow(1 - p, 3))).toLocaleString('vi-VN') + U; if (p < 1 && a.isConnected) requestAnimationFrame(tick); }; a.textContent = '0' + U; later(() => requestAnimationFrame(tick), 350); } }
+  if (['W7', 'T1-6', 'T2-4', 'HD-3', 'T3-7', 'T3-10'].includes(id)) { buzz(20); const a = scrEl.querySelector('.scr:not(.leaving) #amt'); if (a && a.dataset.n && !reduce) { const N = +a.dataset.n, U = a.dataset.u, t0 = performance.now(); const tick = now => { const p = Math.min(1, (now - t0) / 700); a.textContent = Math.round(N * (1 - Math.pow(1 - p, 3))).toLocaleString('vi-VN') + U; if (p < 1 && a.isConnected) requestAnimationFrame(tick); }; a.textContent = '0' + U; later(() => requestAnimationFrame(tick), 350); } }
+}
+/* T3: quả cầu nói/nghe, chữ chạy theo giọng, các màn Pivi tự nói tiếp */
+function t3play(id) {
+  const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host || !/^T3-/.test(id)) return;
+  const left = () => Math.max(0, (S.seqEnd || 0) - performance.now());
+  const o = host.querySelector('.vorb');
+  if (o && left() > 0 && o.dataset.st !== 'speak') { o.classList.replace(o.dataset.st, 'speak'); later(() => o.classList.replace('speak', o.dataset.st), left()); }
+  const vt = host.querySelector('.vtr');
+  if (vt) { const W = [...vt.querySelectorAll('span')], d0 = left() + (id === 'T3-1' ? 300 : 700), st = 300;
+    W.forEach((w, i) => { later(() => w.classList.add('on'), d0 + i * st); later(() => w.classList.add('ok'), d0 + (i + 2) * st); });
+    later(() => { W.forEach(w => w.classList.add('ok')); S.vtrDone = true; guide(); }, d0 + (W.length + 1) * st); }
+  const auto = { 'T3-0': [1500, 'T3-1'], 'T3-2': [1100, 'T3-3'], 'T3-4': [1700, 'T3-4b'], 'T3-4b': [2600, 'T3-5'] }[id];
+  if (auto) { const ms = left() + auto[0]; busy(ms, id === 'T3-4b' ? 'Pivi đang tính, chị chờ chút nhé.' : 'Pivi đang nói, chị chờ chút nhé.', '.vorb,.knob'); later(() => S.scr === id && go(auto[1]), ms); }
+  if (id === 'T3-3b') { const ms = left() + 300; busy(ms + 1900, 'Face ID đang quét, chị chờ chút nhé.', '.vorb,.knob');
+    later(() => { if (S.scr !== id) return; host.insertAdjacentHTML('beforeend', faceid()); }, ms);
+    later(() => { host.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, ms + 1150); later(() => S.scr === id && go('T3-4'), ms + 1800); }
 }
 /* ---------- Trạng thái của Pivi khi đang xử lý (Figma 1100:13478, anh duyệt 23/12) ----------
    0–300ms chưa hiện gì · 300ms–1,5s Đang nghĩ (mascot + 3 chấm) · Đang trả lời: chữ hiện dần ~35ms/từ, chấm vàng cuối dòng, thẻ hiện khung mờ rồi đổ nội dung
    · Xong: (nếu trước đó có dòng trạng thái) gom thành 1 dòng nhỏ có thời gian, bấm mở lại · Suốt lúc chạy: mic đổi thành nút Dừng · Dừng: giữ phần đã trả lời + "Anh đã dừng" + chip Tiếp tục */
 const STOPI = '<svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="#111113" stroke-width="1.5"><rect x="4" y="4" width="10" height="10" rx="2.5"/></svg>';
 const thk = () => `<div class="thk"><img src="assets/pivi-mascot.png" alt=""><span class="typing"><i></i><i></i><i></i></span></div>`;
-const DONE = { 'T1-3': ['Đã so sánh 2 cách gửi · 4 giây', ['Đọc câu hỏi của anh', 'Xem số dư và lịch nhận lương', 'So sánh các cách gửi cho con', 'Soạn đề xuất, nói rõ cái được và cái mất']] };
+const DONE = { 'T1-3': ['Đã xem lãi suất 3 kỳ hạn · 3 giây', ['Đọc câu hỏi của anh', 'Xem lãi suất hôm nay', 'So 3 kỳ hạn cho 50 triệu', 'Soạn gợi ý, nói rõ lãi từng kỳ hạn']] };
 const dln = (t, steps) => `<button class="dln" data-act="dln"><span>${t}</span>${chev(14)}</button><div class="dll">${steps.map(x => `<div class="wl ok"><i class="ok">${ICON.ok}</i>${x}</div>`).join('')}</div>`;
 function setStop(host, on) {
   const m = host.querySelector('.ft .mic'); if (!m) return;
@@ -489,7 +535,7 @@ function streamText(x, words, from, done) {
 function reply(id, opt = {}) {
   S.rep = null;
   const dk = scrEl.querySelector(':scope > .scr:not(.leaving) .bd.dk'); if (dk && S.how !== 'chat') dk.scrollTop = 1e5;
-  if (reduce || ['T1-5', 'W6', 'T2-3', 'C1', 'C3'].includes(id)) return;
+  if (reduce || ['T1-5', 'W6', 'HD-2', 'T2-3', 'C1', 'C3'].includes(id)) return;
   if (opt.prev && SAME.some(p => p.includes(opt.prev) && p.includes(id))) return; /* màn đổi tại chỗ: không gõ lại tin nhắn, giữ nguyên khối xác nhận */
   const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host) return;
   if (id === 'T1-2' || id === 'T1-2b') { setStop(host, true);
@@ -508,7 +554,7 @@ function reply(id, opt = {}) {
   const start = () => { if (S.rep !== R) return; host.querySelector('.thk')?.remove();
     if (D) x.insertAdjacentHTML('beforebegin', dln(D[0], D[1]));
     x.style.display = ''; x.classList.add('strm'); streamText(x, words, 0, () => finish(R, host)); };
-  if (D || ['T1-5', 'T2-3', 'W6'].includes(opt.prev)) start();
+  if (D || ['T1-5', 'T2-3', 'W6', 'HD-2'].includes(opt.prev)) start();
   else { later(() => S.rep === R && x.insertAdjacentHTML('beforebegin', thk()), 300); later(start, 1250); }
 }
 function finish(R, host) {
@@ -542,12 +588,11 @@ function sendQ() {
   buzz(6);
   if (!v.trim()) return toast(S.flow === 'free' ? 'Anh chạm bàn phím để gõ, hoặc chọn một câu gợi ý.' : 'Anh chạm bàn phím để gõ câu hỏi.');
   if (S.flow === 't1') return go('T1-2a');
-  if (/chuyen|cho me|\bme\b/.test(v)) return go('W4b');
-  if (/tieu|chi tieu|di dau/.test(v)) return go('T3-2a');
-  if (/lich|dinh ky|trich/.test(v)) return go('T3-1');
-  if (/mo cho con|quy hoc/.test(v)) return go('T2-1');
+  if (/chuyen|cho me|\bme\b/.test(v)) return go('W5');
+  if (/tieu|chi tieu|di dau/.test(v)) return go('SP-a');
+  if (/ung luong|thieu tien/.test(v)) return go('T2-1');
   if (/tiet kiem|gui|con|lai/.test(v) || !v.trim()) return go('T1-2');
-  toast('Bản demo trả lời theo kịch bản. Thử: "gửi tiết kiệm cho con", "chuyển cho mẹ 2 triệu", "tháng này tiêu vào đâu".');
+  toast('Bản demo trả lời theo kịch bản. Thử: "gửi tiết kiệm 50 triệu", "chuyển cho mẹ 2 triệu", "tháng này tiêu vào đâu".');
 }
 
 function c1Bind(root) {
@@ -600,7 +645,9 @@ function bindScreen(root) {
   if (car) car.addEventListener('scroll', () => { const i = Math.round(car.scrollLeft / (car.firstElementChild.offsetWidth + 12)); const d = root.querySelector('#cdots'); d.firstChild.textContent = `${i + 1}/${car.children.length}`; d.querySelectorAll('i').forEach((x, j) => x.classList.toggle('on', i === j)); }, { passive: true });
 }
 function done(what, sl) {
-  const next = { 'T2-2': 'T2-3', W5: 'W6', 'T3-1': 'T3-1f', 'T1-5b': 'T1-5c' }[S.scr];
+  const next = { 'T2-2': 'T2-3', W5: 'W6', 'HD-1': 'HD-2', 'T1-5b': 'T1-5c' }[S.scr];
+  if (what === 't3open' || what === 't3buy') { const lab = what === 't3open' ? 'Đang mở sổ…' : 'Đang mua AUD…', to = what === 't3open' ? 'T3-7' : 'T3-10', id = S.scr;
+    sl.outerHTML = `<div class="sl fid done"><span class="lab">${lab}</span><div class="knob">${arrowR}</div></div>`; busy(1400, 'Pivi đang làm, chị chờ chút nhé.'); return later(() => S.scr === id && go(to), 1400); }
   if (what === 'apply') return toast('Pivi áp dụng kế hoạch. Ghi vào "Pivi đã làm", anh tắt lại được trong Cài đặt Pivi.');
   if (next) go(next);
 }
@@ -657,7 +704,9 @@ scrEl.addEventListener('click', e => {
   if (a === 'mic') { e.stopPropagation(); const h = scrEl.querySelector('.scr:not(.leaving)'); const f = h && h.querySelector('.chatwrap.chat>.ft'); if (S.scr !== 'WA' && f && h.querySelector('.bd .msgs') && f.querySelector('.in')) { S.voice = true; f.querySelector('.in').outerHTML = vdock(); buzz(6); return; } return go('WB'); }
   if (a === 'vkb') { S.voice = false; return go('WA'); }
   if (a === 'vend') { S.voice = false; const d = el.closest('.vdock'); if (d) d.outerHTML = inp(); return; }
-  if (a === 'vsend') { if (S.scr === 'WB') return go('W4b'); return toast('Pivi đang nghe. Anh cứ nói tiếp, hoặc chạm các thẻ để chọn.'); }
+  if (a === 'vorb') { buzz(6); return toast('Pivi đang nghe, chị cứ nói nhé.'); }
+  if (a === 'why3') { el.classList.toggle('open'); buzz(4); return; }
+  if (a === 'vsend') { if (S.scr === 'WB') return go('W5'); return toast('Pivi đang nghe. Anh cứ nói tiếp, hoặc chạm các thẻ để chọn.'); }
   switch (a) {
     case 'go': if (S.drawer) closeDrawer(); if (S.scr === 'T1-6') S.t1done = true; return go(to);
     case 'input': return go(to || 'WA');
@@ -668,11 +717,11 @@ scrEl.addEventListener('click', e => {
       /* Trong chat: màn big title (header số dư) luôn về Trang chủ; màn hội thoại (header Pivi) về màn big title mặc định C1 */
       const host = scrEl.querySelector(':scope > .scr:not(.leaving)');
       if (isChat(S.scr)) {
-        if (host && !host.querySelector('.hd.pv')) { hist.length = 0; return render(S.flow === 't1' && S.t1done ? 'T1-7' : 'HOME', false, 'back'); }
+        if (host && !host.querySelector('.hd.pv')) { hist.length = 0; return render(S.flow === 't1' && S.t1done ? 'T1-7' : S.flow === 't3' ? 'T3-H' : 'HOME', false, 'back'); }
         hist.length = 0; return render('C1', false, 'back');
       }
       const p = hist.pop(); if (!p) return render('HOME', false, 'back'); const [pid, d] = p.split('|'); render(pid, false); if (d) { if (S.flow === 'c' && pid === 'C1') syncStep('C3'); later(openDrawer, 260); } return; }
-    case 'HOMEBACK': S.t1done = true; return render(S.flow === 't1' ? 'T1-7' : 'HOME', false, 'back');
+    case 'HOMEBACK': S.t1done = true; return render(S.flow === 't1' ? 'T1-7' : S.flow === 't3' ? 'T3-H' : 'HOME', false, 'back');
     case 'menu': openDrawer(); if (S.flow === 'c' && S.scr === 'C1') syncStep('C3'); return;
     case 'closedrawer': closeDrawer(); if (S.flow === 'c' && S.scr === 'C1') syncStep('C1'); return;
     case 'drawerwork': el.closest('.wkg').classList.toggle('open'); buzz(4); return;
@@ -680,7 +729,7 @@ scrEl.addEventListener('click', e => {
     case 'toast': return toast(el.dataset.msg);
     case 'accchg': return accSheet(el.closest('.acc'));
     case 'acclose': return accClose();
-    case 'accpick': { const b = S.accB, i = +el.dataset.i; if (b) { b.dataset.sel = i; b.querySelector('.av').innerHTML = accRow(i, +b.dataset.amt) + ``; b.querySelector('.av').animate([{ opacity: .3 }, { opacity: 1 }], { duration: 260 }); } el.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === el)); buzz(6); setTimeout(accClose, 180); return; }
+    case 'accpick': { const b = S.accB, i = +el.dataset.i; if (b) { b.dataset.sel = i; b.querySelector('.av').innerHTML = accRow(i, +b.dataset.amt, b.dataset.aft && b.dataset.aft.split('|')) + ``; b.querySelector('.av').animate([{ opacity: .3 }, { opacity: 1 }], { duration: 260 }); } el.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === el)); buzz(6); setTimeout(accClose, 180); return; }
     case 'stoprep': e.stopPropagation(); return stopReply();
     case 'contrep': return contReply();
     case 'dln': el.classList.toggle('open'); return;
@@ -697,14 +746,15 @@ scrEl.addEventListener('click', e => {
 });
 
 /* ---------- Xem theo luồng: gợi ý chạm + thẻ kết thúc ---------- */
-const AUTO = new Set(['D2', 'T1-2', 'T1-2b', 'T1-5', 'T1-5c', 'T2-3', 'W6', 'T3-1f', 'T3-gap', 'T3-gap2']);
-const SLIDE = { 'T1-5b': 1, 'T2-2': 1, W5: 1, 'T3-1': 1 };
+const AUTO = new Set(['D2', 'T1-2', 'T1-2b', 'T1-5', 'T1-5c', 'T2-3', 'W6', 'HD-2', 'T3-0', 'T3-2', 'T3-3b', 'T3-4', 'T3-4b']);
+const SLIDE = { 'T1-5b': 1, 'T2-2': 1, W5: 1, 'HD-1': 1, 'T3-5': 1, 'T3-9': 1 };
 const guided = () => S.flow && S.flow !== 'free';
 function guideTarget() {
   const f = FLOWS[S.flow], cur = S.scr, nx = f.steps[S.i + 1]?.s;
   const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host || !nx || AUTO.has(cur)) return null;
   const nc = host.querySelector('.ntf.col'); if (nc) return nc;
   if (SLIDE[cur]) return host.querySelector('.sl');
+  if (cur === 'T3-H') return host.querySelector('.hin .mic');
   if (cur === 'WA') return host.querySelector(nx === 'WB' ? '[data-act=mic]' : S.waDone ? '[data-act=send]' : '.kb');
   if (cur === 'C1' && nx === 'C3') return host.querySelector('[data-act=menu]');
   if (cur === 'T1-6' && nx === 'T1-7') return host.querySelector('[data-to=C1]');
@@ -739,13 +789,15 @@ function guide() {
   S.gt = null; if (!guided()) return;
   const f = FLOWS[S.flow], id = S.scr, last = f.steps[f.steps.length - 1].s;
   const isEnd = id === last || (S.flow === 't2' && id === 'T2-4');
-  if (isEnd) return later(endCard, id === 'W7' || id === 'T2-4' ? 3200 : 2200);
+  if (isEnd) return later(endCard, ['W7', 'T2-4', 'T3-10'].includes(id) ? 3200 : 2200);
+  const wait = Math.max(id === 'WA' && S.waDone ? 0 : 650, (S.seqEnd || 0) - performance.now() + 250);
   later(() => {
     if (S.scr !== id || S.rep) return;
+    if (scrEl.querySelector(':scope > .scr:not(.leaving) .vtr') && !S.vtrDone) return;
     const t = guideTarget();
     if (t) { t.classList.add('guide'); S.gt = t; guideTip(t); return; }
     if (!AUTO.has(id) && !(id === 'C3' && !S.drawer)) later(() => { if (S.scr === id && !S.drawer) { toast('Một lúc sau…', () => S.scr === id && step(1)); } }, 2600);
-  }, id === 'WA' && S.waDone ? 0 : 650);
+  }, wait);
 }
 function endCard() {
   if (!guided()) return;
@@ -767,7 +819,7 @@ function startFlow(k, i = 0) { S.voice = false;
   const f = FLOWS[k];
   $('#flowKicker').textContent = (TOUR.includes(k) ? `Luồng ${TOUR.indexOf(k) + 1}/${TOUR.length} · ` : '') + f.kicker; $('#flowTitle').textContent = f.title; $('#flowStory').textContent = f.story;
   const seg = $('#seg');
-  seg.hidden = !(k === 't2' || k === 'c');
+  seg.hidden = k !== 'c';
   if (k === 't2') seg.innerHTML = `<p>Nhóm khách</p>${[['eb', 'EB'], ['aff', 'Affluent'], ['mass', 'MASS']].map(x => `<button data-seg="${x[0]}" class="${S.seg === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}<p style="margin-top:6px">Kết quả giao dịch</p>${[[1, 'Thành công'], [0, 'Có trục trặc']].map(x => `<button data-ok="${x[0]}" class="${+S.ok === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}`;
   if (k === 'c') seg.innerHTML = `<p>Trạng thái trang Pivi</p>${[['a', 'Mặc định'], ['b', 'Có đề xuất'], ['c', 'Nhắc việc']].map(x => `<button data-c5="${x[0]}" class="${S.c5 === x[0] ? 'on' : ''}">${x[1]}</button>`).join('')}`;
   $('#stepList').innerHTML = f.steps.map((s, j) => `<li><button data-step="${j}"><span class="n">${j + 1}</span><span>${s.t}</span></button></li>`).join('');
@@ -833,9 +885,9 @@ addEventListener('hashchange', () => { const h = location.hash.slice(1); const k
    → Pivi hỏi + chip theo ngữ cảnh. Anh bỏ hẳn Nấc 2 (thẻ Pivi hỏi) ở cả Trang chủ và C1 (22/12): chỉ còn Nấc 1. Mỗi màn chỉ một lần trong phiên; bỏ qua thì không hiện lại. Ngưỡng demo rút ngắn (thật: ~30 giây). */
 const NUDGE = {
   HOME: { max: 1, t1: 6000, t2: 12000, q: 'Anh đang tìm gì ạ?', d: 'Chọn nhanh, Pivi dẫn anh đi.', tgt: '.hin .in',
-    chips: [['Chuyển tiền', 'TR'], ['Xem chi tiêu', 'T3-2'], ['Gửi tiết kiệm', 'C5b']] },
+    chips: [['Chuyển tiền', 'TR'], ['Xem chi tiêu', 'SP'], ['Gửi tiết kiệm', 'C5b']] },
   C1: { max: 1, t1: 5000, t2: 10000, q: 'Anh chưa biết bắt đầu từ đâu?', d: 'Anh chọn một việc, hoặc cứ nhắn tự nhiên.', tgt: '.sg',
-    chips: [['Chuyển tiền cho mẹ', 'TR'], ['Tiền tháng này đi đâu', 'T3-2'], ['Pivi làm được gì?', 'T1-2a']] }
+    chips: [['Chuyển tiền cho mẹ', 'TR'], ['Tiền tháng này đi đâu', 'SP'], ['Pivi làm được gì?', 'T1-2a']] }
 };
 S.nudged = new Set(); S.idle = null;
 function idleStop(seen) {
