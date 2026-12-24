@@ -997,3 +997,14 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .in.focus .mic{margin:-7px 0 -8px}
 .in textarea{flex:1;min-width:0;border:0;background:none;font:16px/22px var(--ui);color:#111113;outline:none;padding:0 0 0 3px;caret-color:#2F7BF6;resize:none;overflow:hidden;height:22px;max-height:88px;display:block}
 .in textarea::placeholder{color:#5F5F66}
+/* 24/12 rà Figma lần 2: badge Trang chủ T1-7, thanh trượt đang xử lý, nút thông báo màn khoá, quy đổi AUD */
+.vx.vxw{display:flex;width:100%;height:40px;padding:0 12px 0 16px;border-radius:20px;background:#fff;font-size:14px;text-align:left}
+.vx.vxw b{margin-left:auto}
+.sl.fid{background:#FFF6D6;box-shadow:inset 0 0 0 1px #FFE28C}
+.sl.fid .lab{padding:0 44px 0 0;color:#111113}
+.sl.fid .knob,.sl.fid.done .knob{left:auto;right:4px;background:var(--radc)}
+.spn{width:20px;height:20px;border-radius:50%;border:2px solid #111113;border-right-color:transparent;animation:spn .9s linear infinite;display:block}
+@keyframes spn{to{transform:rotate(360deg)}}
+.ntf.col.opn .act{display:flex}
+.ntf.col.opn .act button{flex:none;padding:0 34px}
+.sv2 .svq{font-size:14px;line-height:18px;color:#5E5E66;margin-top:2px}
