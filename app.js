@@ -64,7 +64,7 @@ SC.TB2 = () => lock('09:15', 'Cần anh duyệt', 'Mở sổ Cố Định 24 th�
 SC.HOME = (lan) => `<div class="scr hm"><div class="sky"><img src="assets/hero.png" alt=""></div>${sb()}
   <div class="hh"><div class="row"><button class="gl" data-act="toast" data-msg="Trang cá nhân nằm ngoài phạm vi bản demo này."><img src="assets/avatar.png" alt="Anh Minh"></button><button class="gl" data-act="toast" data-msg="Thông báo nằm ngoài phạm vi bản demo này.">${ICON.bell}</button></div>
   <h1 class="a">${greet().split(',')[0]}, <span style="color:#fff">${lan ? 'chị Lan' : 'anh Minh'}!</span></h1>
-  ${lan ? `<button class="vx a" data-act="toast" data-msg="Chạm mic ở ô Pivi để hỏi về 3 sổ này.">${IL('time', 16, '#0346B0')}3 sổ của chị đáo hạn trong tháng 5 <b>Xem${IL('chev', 15, '#0346B0')}</b></button>` : S.t1done ? `<button class="vx vxw a" data-act="go" data-to="C4">${ck('#111113')}Vừa mở sổ Học phí lớp 1 của Bin <b>${IL('chev', 18, '#0346B0')}</b></button>` : ''}
+  ${lan ? `<button class="vx vxw a" data-act="toast" data-msg="Chạm mic ở ô Pivi để hỏi về 3 sổ này.">${ck('#111113')}3 sổ của chị đáo hạn trong tháng 5 <b>${IL('chev', 18, '#0346B0')}</b></button>` : S.t1done ? `<button class="vx vxw a" data-act="go" data-to="C4">${ck('#111113')}Vừa mở sổ Học phí lớp 1 của Bin <b>${IL('chev', 18, '#0346B0')}</b></button>` : ''}
   <div class="a hin ${S.t1done || lan ? 'after' : ''}">${lan ? inp('Nhắn cho Pivi', 'T3-0').replace('data-act="mic"', 'data-act="go" data-to="T3-0"') : inp('Nhắn cho Pivi', 'C1')}</div></div>
   <div class="paper"><div class="bal a"><small>Tổng số dư ${ICON.eye}</small><div>${lan ? '420.000.000' : '128.450.000'} <span class="vnd">₫</span></div></div>
   <div class="acts a"><button class="y" data-act="go" data-to="TR">${ICON.send}Chuyển tiền</button><button data-act="toast" data-msg="Quét QR nằm ngoài phạm vi bản demo này.">${ICON.qr}QR</button></div>
@@ -282,6 +282,7 @@ const success = ({ l1, n, u = ' ₫', l3, card, sec = ['Chia sẻ', 'Chia sẻ b
   <div class="cust a">${card}</div>
   <div class="two a"><button data-act="toast" data-msg="${sec[1]}">${sec[0]}</button><button class="y" data-act="go" data-to="${xong}">Xong</button></div></div><div class="grow"></div>`;
 SC['HD-3'] = () => chat({ top: hdr('BACK', false, true), body: success({ l1: 'Thanh toán thành công', n: 1240000, u: ' đ', l3: 'Hoá đơn điện tháng 12 · EVN Hà Nội', card: `<div class="rows">${rows([['Mã khách hàng', 'PD13 •••• 482'], ['Thời gian', '19:32 · 20/12/2026'], ['Mã giao dịch', '81702']])}</div>` }) });
+SC['SP-4'] = () => chat({ top: hdr('BACK', false, true), body: success({ l1: 'Đã áp dụng gợi ý', n: '1 triệu', u: '/tháng', l3: 'Giảm chi mua sắm online', card: `<div class="rows">${rows([['Quỹ học của bé', 'Đạt mục tiêu sớm hơn 4 tháng'], ['Pivi ghi vào', 'Việc Pivi đã làm'], ['Tắt lại', 'Trong Cài đặt Pivi']])}</div>`, sec: ['Cài đặt Pivi', 'Anh tắt hoặc chỉnh lại gợi ý này trong Cài đặt Pivi.'] }) });
 SC.W7 = () => chat({ top: hdr('BACK', false, true), body: success({ l1: 'Chuyển tiền thành công', n: 2000000, u: ' đ', l3: 'cho Mẹ · Nguyễn Thị Hoa', card: `<div class="rows">${rows([['Tài khoản nhận', 'Vietcombank ··· 1234'], ['Thời gian', '20:15 · 20/12/2026'], ['Mã giao dịch', '81624']])}</div>` }) });
 
 /* Điều hướng */
@@ -657,7 +658,8 @@ function done(what, sl) {
     const host = sl.closest('.scr'); sl.outerHTML = busySl('Đang xác thực Face ID'); busy(2600, 'Face ID đang quét, chị chờ chút nhé.');
     later(() => S.scr === id && host.insertAdjacentHTML('beforeend', faceid()), 300); later(() => { host.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1450);
     later(() => { const f = host.querySelector('.sl.fid'); if (f) f.querySelector('.lab').textContent = lab; host.querySelector('.fid-ov')?.remove(); }, 2000); return later(() => S.scr === id && go(to), 2700); }
-  if (what === 'apply') return toast('Pivi áp dụng kế hoạch. Ghi vào "Pivi đã làm", anh tắt lại được trong Cài đặt Pivi.');
+  /* 24/12 (comment anh: trượt xong ngõ cụt) → báo đang áp dụng rồi sang màn thành công */
+  if (what === 'apply') { const id = S.scr; sl.outerHTML = busySl('Đang áp dụng…'); busy(1300, 'Pivi đang áp dụng, anh chờ chút nhé.'); return later(() => S.scr === id && go('SP-4'), 1300); }
   if (next) go(next);
 }
 /* chip → thành tin nhắn của khách, Pivi trả lời */
