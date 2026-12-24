@@ -1032,6 +1032,6 @@ fromHash(); fit();
 
 /* Chiều cao footer chat → --fth để nội dung cuộn xuống dưới lớp blur của ô nhập */
 (() => { const scr = document.getElementById('screen'); if (!scr) return; let q = 0;
-  const upd = () => { q = 0; scr.querySelectorAll('.chatwrap.chat').forEach(w => { const ft = w.querySelector(':scope>.ft'); if (ft) w.style.setProperty('--fth', ft.offsetHeight + 'px'); }); };
+  const upd = () => { q = 0; scr.querySelectorAll('.chatwrap.chat').forEach(w => { const ft = w.querySelector(':scope>.ft'); if (!ft) return; const h = ft.offsetHeight, old = +w.dataset.fth || h; w.dataset.fth = h; w.style.setProperty('--fth', h + 'px'); /* 25/12 (anh): ô nhập cao lên (voice) thì đẩy nội dung lên, không che */ const bd = w.querySelector(':scope>.bd'); if (bd && h > old) bd.scrollBy({ top: h - old, behavior: 'smooth' }); }); };
   new MutationObserver(() => { if (!q) q = requestAnimationFrame(upd); }).observe(scr, { childList: true, subtree: true }); upd(); })();
 
