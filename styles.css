@@ -943,3 +943,9 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .vpill::before{content:"";position:absolute;inset:-6px;border-radius:999px;background:rgba(255,199,9,.25);filter:blur(10px);z-index:-1;animation:breath 2.4s ease-in-out infinite}
 .vpill .vw{display:flex;align-items:center;gap:3px}.vpill .vw i{width:3px;border-radius:1.5px;background:#111113;animation:wave .9s ease-in-out infinite}
 .bk.live span{color:rgba(17,17,19,.35);transition:color .35s}.bk.live span.on{color:#111113}
+/* 24/12 anh: thẻ Vì sao bỏ nền đen → xanh thông tin; nút voice bỏ blur nền */
+.whyc{background:#EDF3FD;color:#111113;box-shadow:inset 0 0 0 1px #DCE6F7}
+.whyc .whd b{color:#0346B0}.whyc .whd button{color:#0346B0}
+.whyc p::before{background:#0346B0}
+.whyc small{color:rgba(3,70,176,.7)}
+.vpill::before{display:none}.vpill{box-shadow:none}
