@@ -87,7 +87,7 @@ const FLOWS = {
       { s: 'T1-5', t: 'Cần dữ liệu → Face ID', d: 'Để chọn tài khoản trích tiền, Pivi cần xem số dư. Face ID một lần, vừa đăng nhập vừa mở dữ liệu.', h: 'Face ID đang quét…' },
       { s: 'T1-5b', t: 'Xác nhận mở sổ', d: 'Số dư chỉ hiện đúng lúc cần: tài khoản nguồn và số dư sau khi mở sổ.', h: 'Kéo nút vàng sang phải để mở sổ.' },
       { s: 'T1-5c', t: 'Đang mở sổ', d: 'Trượt xong, Pivi báo đang làm ngay trong thẻ.', h: '' },
-      { s: 'T1-6', t: 'Hoàn thành', d: 'Mở sổ thành công. Thẻ cho thấy sổ Học phí lớp 1 của Bin sẽ thành bao nhiêu khi đáo hạn.', h: 'Bấm Xong.' },
+      { s: 'T1-6', t: 'Hoàn thành', d: 'Mở sổ thành công. Thẻ cho thấy sổ Học phí lớp 1 cho con sẽ thành bao nhiêu khi đáo hạn.', h: 'Bấm Xong.' },
       { s: 'T1-7', t: 'Back về Trang chủ', d: 'Xong việc, anh về Trang chủ. Pivi nhắc việc vừa xong ngay trên Trang chủ.', h: '' }
     ]
   },
@@ -117,7 +117,7 @@ const FLOWS = {
       { s: 'T3-3b', t: 'Chị xác nhận chi phí', d: 'Chị đã đăng nhập từ Trang chủ nên Pivi xem tài sản luôn, không hỏi Face ID ở đây.', h: '' },
       { s: 'T3-4', t: 'Đối chiếu tài sản', d: 'Ba sổ đáo hạn tháng 5, tổng 1,8 tỷ, đủ năm đầu.', h: '' },
       { s: 'T3-4b', t: 'Pivi đang tính', d: 'Pivi so lãi suất, kỳ hạn và tỷ giá AUD trước khi đề xuất.', h: '' },
-      { s: 'T3-5', t: 'Đề xuất sổ học phí', d: 'Gộp 3 sổ thành sổ học phí cho Mai: vừa giữ lãi, vừa mua AUD dần khi rẻ. 400 triệu còn lại về tài khoản.', h: 'Kéo "Trượt để mở sổ", rồi Face ID.' },
+      { s: 'T3-5', t: 'Đề xuất sổ học phí', d: 'Gộp 3 sổ thành sổ học phí du học: vừa giữ lãi, vừa mua AUD dần khi rẻ. 400 triệu còn lại về tài khoản.', h: 'Kéo "Trượt để mở sổ", rồi Face ID.' },
       { s: 'T3-7', t: 'Mở sổ thành công', d: 'Trượt rồi Face ID một lần là xong. Pivi nói rõ việc em sẽ theo dõi tiếp.', h: 'Bấm Xong.' },
       { s: 'T3-8', t: '18/9 · AUD rẻ, Pivi báo', d: 'Bốn tháng sau, tỷ giá AUD thấp hơn 2 tuần trước. Pivi gửi thông báo ra màn hình khoá.', h: 'Chạm thông báo.' },
       { s: 'T3-9', t: 'Chat mới, trượt để mua AUD', d: 'Mở từ thông báo là một đoạn chat mới. Pivi soạn sẵn lệnh mua 40.000 AUD từ sổ học phí.', h: 'Kéo "Trượt để mua AUD", rồi Face ID.' },
@@ -132,7 +132,7 @@ const FLOWS = {
       { s: 'W1', t: 'Widget mặc định', d: 'Bên trái là thẻ Pivi cuộn được (tối đa 3 thẻ), bên phải Chuyển tiền và Quét QR. Thẻ đầu chỉ có một nút "Hỏi Pivi".', h: 'Vuốt lên trong thẻ để xem thẻ Gợi ý và Nhắc việc, rồi bấm "Hỏi Pivi".' },
       { s: 'WA', t: 'Vào chat, bàn phím bật sẵn', d: 'Muốn nói thì bấm mic ngay trong chat.', h: 'Bấm nút mic ở ô nhập.' },
       { s: 'WB', t: 'Trong chat bấm mic: voice', d: 'Pivi nghe ngay trong màn chat, lời anh hiện thành bong bóng. Pivi trả lời bên trên trong khi vẫn nghe tiếp.', h: 'Chạm thanh "Pivi đang nghe" để gửi.' },
-      { s: 'W4b', t: 'Pivi hỏi lại khi chưa rõ người nhận', d: 'Có 2 người tên "Mẹ". Pivi chưa chuyển tiền cho tới khi anh chọn và xác nhận.', h: 'Chọn Nguyễn Thị Hoa.' },
+      { s: 'W4b', t: 'Pivi hỏi lại khi chưa rõ người nhận', d: 'Có 2 người tên "Mẹ". Pivi chưa chuyển tiền cho tới khi anh chọn và xác nhận.', h: 'Chọn tài khoản Vietcombank.' },
       { s: 'W5', t: 'Xác nhận', d: 'Pivi soạn sẵn giao dịch. Chỉ một thao tác: trượt để xác nhận. Muốn sửa thì nhắn cho Pivi.', h: 'Kéo nút vàng sang phải.' },
       { s: 'W6', t: 'Face ID', d: 'Trượt xong thì Face ID hiện một lần, vừa đăng nhập vừa xác nhận.', h: 'Face ID đang quét…' },
       { s: 'W7', t: 'Báo kết quả', d: 'Báo kết quả ngay trong chat, có mã giao dịch. Khách có thể hỏi tiếp hoặc bấm Xong để về màn chat mặc định.', h: '' }
