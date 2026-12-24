@@ -164,7 +164,7 @@ SC['T2-3'] = () => confirmT1(true);
 const progressCard = () => `<div class="cd p20 sh a" style="margin-top:16px"><div class="ph"><b>Học phí lớp 1 của Bin</b><span class="okb">Đang gửi</span></div>
   <div class="amt"><b>50 triệu</b><span>→ ≈ 51,67 triệu</span></div><div class="blocks">${Array.from({ length: 8 }, (_, i) => `<i class="${i < 1 ? 'f' : i === 1 ? 'h' : ''}" style="animation:rise .4s ${.3 + i * .03}s both"></i>`).join('')}</div>
   <div class="pf"><span>Tháng 1/8 · lãi 5,0%/năm</span><span>Đáo hạn 24/8/2027</span></div></div>`;
-SC['T1-6'] = () => chat({ top: hdr('HOMEBACK', false, true), body: success({ l1: 'Mở sổ thành công', n: 50000000, l3: 'Học phí lớp 1 của Bin · 8 tháng', card: progressCard(), sec: ['Xem sổ', 'Chi tiết sổ nằm ngoài phạm vi bản demo này.'] }) });
+SC['T1-6'] = () => chat({ top: hdr('HOMEBACK', false, true), body: success({ l1: 'Mở sổ thành công', n: 50000000, l3: 'Học phí lớp 1 của Bin · 8 tháng', card: `<div class="rows">${rows([['Nhận về khi đáo hạn', '≈ 51,67 triệu'], ['Tiền lãi', '≈ 1,67 triệu · 5,0%/năm'], ['Đáo hạn', '24/8/2027, trước kỳ nhập học']])}</div>`, sec: ['Xem sổ', 'Chi tiết sổ nằm ngoài phạm vi bản demo này.'] }) });
 
 /* T2 · nhóm EB, thiếu tiền trước ngày lương → ứng lương (Figma 927:10667, anh duyệt 24/12) */
 const T2 = { t: 'Ứng 9 triệu để bù khoản thiếu dự kiến 8,6 triệu.', c: [['Ứng lương 9 triệu', 'Phí ≈ 58 nghìn', 'Trả một lần khi lương về 5/5, em tự trích.', 1], ['Trả góp sao kê thẻ', 'Phí ≈ 136 nghìn', 'Chia 6,8 triệu thành 3 kỳ.', 0]] };
