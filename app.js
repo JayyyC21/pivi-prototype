@@ -83,18 +83,20 @@ function typeStep(del) {
   const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return;
   const T = WA_TXT;
   if (S.typing) return;
-  if (del) { q.value = ''; S.waDone = false; scrEl.querySelector('.scr:not(.leaving) .kb .go')?.classList.remove('hint'); if (guided()) guide(); return; }
+  if (del) { q.value = ''; fitQ(q); S.waDone = false; scrEl.querySelector('.scr:not(.leaving) .kb .go')?.classList.remove('hint'); if (guided()) guide(); return; }
   if (q.value === T) { const g = scrEl.querySelector('.scr:not(.leaving) .kb .go'); g && g.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' }); return; }
   S.typing = true; q.value = ''; let t = 0;
-  [...T].forEach((c, i) => { t += c === ' ' ? 80 : 45 + (i % 3) * 6; later(() => { if (!q.isConnected) return; q.value += c; pressKey(c); }, t); });
+  [...T].forEach((c, i) => { t += c === ' ' ? 80 : 45 + (i % 3) * 6; later(() => { if (!q.isConnected) return; q.value += c; fitQ(q); pressKey(c); }, t); });
   later(() => { S.typing = false; if (!q.isConnected) return; S.waDone = true; scrEl.querySelector('.scr:not(.leaving) .kb .go')?.classList.toggle('hint', !guided()); if (guided()) guide(); }, t + 120);
 }
-function sendNow(txt) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; q.value = txt; buzz(6); later(() => S.scr === 'WA' && sendQ(), 220); }
+/* Câu dài xuống dòng, ô nhập cao theo nội dung (comment anh: text dài bị cắt) */
+const fitQ = q => { q.style.height = 'auto'; q.style.height = q.scrollHeight + 'px'; };
+function sendNow(txt) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; q.value = txt; fitQ(q); buzz(6); later(() => S.scr === 'WA' && sendQ(), 220); }
 const kb = () => `<div class="kb">${['qwertyuiop', 'asdfghjkl'].map(r => `<div class="r">${[...r].map(k => `<button data-key="${k}">${k}</button>`).join('')}</div>`).join('')}
   <div class="r r3"><button class="fn" data-key="shift">⇧</button><span class="mid">${[...'zxcvbnm'].map(k => `<button data-key="${k}">${k}</button>`).join('')}</span><button class="fn" data-key="del">⌫</button></div>
   <div class="r r4"><button class="fn n123">123</button><button class="sp" data-key=" ">dấu cách</button><button class="go" data-act="send">Gửi</button></div></div>`;
 SC.WA = () => `<div class="scr chat"><div class="chatwrap chat">${sb()}${hdr()}<div class="bd">${eb(greet(), 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div></div>
-  <div class="ft" style="padding-bottom:12px">${S.flow === 'free' ? `<div class="chips tryq">${TRYQ.map(([l, q]) => `<button class="chip" data-act="qtry" data-q="${q}">${l}</button>`).join('')}</div>` : ''}<div class="in focus"><img src="assets/pivi-mascot.png" alt=""><input id="q" autocomplete="off" inputmode="none" enterkeyhint="send" placeholder="Anh cần Pivi giúp gì?" aria-label="Nhập câu hỏi"><button class="mic" data-act="mic" aria-label="Nói">${ICON.wave}</button></div></div>${kb()}</div>${hi()}</div>`;
+  <div class="ft" style="padding-bottom:12px">${S.flow === 'free' ? `<div class="chips tryq">${TRYQ.map(([l, q]) => `<button class="chip" data-act="qtry" data-q="${q}">${l}</button>`).join('')}</div>` : ''}<div class="in focus"><img src="assets/pivi-mascot.png" alt=""><textarea id="q" rows="1" autocomplete="off" inputmode="none" enterkeyhint="send" placeholder="Anh cần Pivi giúp gì?" aria-label="Nhập câu hỏi"></textarea><button class="mic" data-act="mic" aria-label="Nói">${ICON.wave}</button></div></div>${kb()}</div>${hi()}</div>`;
 SC.WB = () => { S.voice = true; return chat({ body: `<div class="msgs"><div class="bk live" id="vt">${'Chuyển cho mẹ 2 triệu'.split(' ').map(w => `<span>${w} </span>`).join('')}</div></div>` }); };
 
 /* C1 · vào từ lối chung */
@@ -638,7 +640,7 @@ function bindScreen(root) {
   });
   c1Bind(root);
   const q = root.querySelector('#q');
-  if (q) { q.addEventListener('keydown', e => { if (e.key === 'Enter') sendQ(); }); later(() => q.focus({ preventScroll: true }), 300); }
+  if (q) { q.addEventListener('input', () => fitQ(q)); q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendQ(); } }); later(() => q.focus({ preventScroll: true }), 300); }
   const pages = root.querySelector('#wpages');
   if (pages) pages.addEventListener('scroll', () => { const i = Math.round(pages.scrollTop / pages.clientHeight); root.querySelectorAll('.vd i').forEach((d, j) => d.classList.toggle('on', i === j)); }, { passive: true });
   const car = root.querySelector('#car');

@@ -991,3 +991,9 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .why3b p{margin:0 0 6px;font-size:13px;line-height:17px}.why3b small{display:block;font-size:12px;line-height:15px;color:#0346B0}
 @media (prefers-reduced-motion:reduce){.vorb .h1,.vorb .h2,.vorb .vw i{animation:none!important}}
 .acc .ak{font-size:12px;line-height:16px}.acc .avl{font-size:14px;line-height:18px}.acc .av{column-gap:10px}
+/* 24/12 comment anh: câu dài trong ô nhập xuống dòng, không bị cắt */
+.in.focus{height:auto;min-height:52px;padding-top:15px;padding-bottom:15px;align-items:flex-end}
+.in.focus>img{margin-bottom:-1px}
+.in.focus .mic{margin:-7px 0 -8px}
+.in textarea{flex:1;min-width:0;border:0;background:none;font:16px/22px var(--ui);color:#111113;outline:none;padding:0 0 0 3px;caret-color:#2F7BF6;resize:none;overflow:hidden;height:22px;max-height:88px;display:block}
+.in textarea::placeholder{color:#5F5F66}
