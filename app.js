@@ -726,7 +726,8 @@ scrEl.addEventListener('click', e => {
   if (a === 'why3') { el.classList.toggle('open'); buzz(4); return; }
   if (a === 'vsend') { if (S.scr === 'WB') return go('W5'); return toast('Pivi đang nghe. Anh cứ nói tiếp, hoặc chạm các thẻ để chọn.'); }
   switch (a) {
-    case 'go': if (S.drawer && to === 'C5' && /^C(1|5[a-z]?)$/.test(S.scr)) return closeDrawer(); /* 25/12 (anh): đang ở màn Pivi mặc định thì chạm "Pivi · việc cần duyệt" chỉ đóng menu */
+    case 'go': if (S.drawer && to === 'C5' && el.closest('.pvc')) { if (/^C(1|5[a-z]?)$/.test(S.scr)) closeDrawer(); return; } /* ở màn khác: demo không cho chạm */
+      if (S.drawer && to === 'C5' && /^C(1|5[a-z]?)$/.test(S.scr)) return closeDrawer(); /* 25/12 (anh): đang ở màn Pivi mặc định thì chạm "Pivi · việc cần duyệt" chỉ đóng menu */
       if (S.drawer) closeDrawer(); if (S.scr === 'T1-6') S.t1done = true; return go(to);
     case 'input': return go(to || 'WA');
     case 'send': return sendQ();
