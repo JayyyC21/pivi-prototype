@@ -1069,3 +1069,7 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .ft .in.vdock .vtx{color:#111113}
 .in.vdock .vtx span.w{color:#111113}
 .acts2 .tiers{display:grid!important;grid-template-columns:auto 1fr;column-gap:10px;row-gap:6px}.acts2 .tiers em{font-style:normal;font-weight:600;color:#0346B0;white-space:nowrap}.acts2 .tiers>span{display:block;margin:0}
+/* T3 dùng ô voice chung: chữ đang nghe chạy (từ mới mờ), Pivi nói / đang tính thì sóng đứng yên */
+.in.vdock .vtx.said span{opacity:0;color:#111113;transition:opacity .3s}.in.vdock .vtx.said span.on{opacity:.35}.in.vdock .vtx.said span.ok{opacity:1}
+.in.vdock.speak .vmid .vw i,.in.vdock.idle .vmid .vw i{animation:none;opacity:.35}
+.vft .in.vdock{margin:0}

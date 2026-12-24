@@ -192,7 +192,9 @@ const XI = '<svg viewBox="0 0 22 22" fill="none" stroke="#111113" stroke-width="
 /* Quả cầu voice luôn vàng: nghe = quầng vàng nhạt nở/mờ bên dưới; Pivi nói = cầu đứng yên, chỉ sóng bên trong chạy */
 const vorb = (st, to) => `<button class="vorb ${st}" data-st="${st}" ${to ? `data-act="go" data-to="${to}"` : 'data-act="vorb"'} aria-label="${to ? 'Chạm để gửi' : 'Nói với Pivi'}"><i class="h1"></i><i class="h2"></i><span class="vw">${[10, 18, 26, 18, 10].map((h, i) => `<i style="height:${h}px;animation-delay:${i * .12}s"></i>`).join('')}</span></button>`;
 /* Chữ chạy theo giọng nói: từ mới mờ 35%, nghe chắc thì đậm; chạm cầu để gửi thì thành bong bóng vàng */
-const vft = (st = 'idle', to, said) => `<div class="ft vft">${said ? `<div class="vtr">${said.split(' ').map(w => `<span>${w} </span>`).join('')}</div>` : ''}<div class="vctl"><button class="gl vk" data-act="toast" data-msg="Trong bản demo, chị Lan nói với Pivi bằng giọng.">${ICON.keyboard}</button>${vorb(st, to)}<button class="gl vk" data-act="BACK" aria-label="Đóng">${XI}</button></div></div>`;
+/* 25/12 1h05 (anh): T3 dùng chung ô voice kiểu Claude với luồng tự trải nghiệm (khung glass, chữ đang nghe ở trên, hàng huỷ · sóng · dừng · gửi) */
+const vft = (st = 'idle', to, said) => { const tx = said ? said.split(' ').map(w => `<span class="w">${w} </span>`).join('') : st === 'listen' ? '<span>Đang nghe…</span>' : st === 'speak' ? '<span>Pivi đang trả lời…</span>' : '<span>Pivi đang tính…</span>';
+  return `<div class="ft vft"><div class="in vdock ${st}" data-st="${st}"><p class="vtx${said ? ' said' : ''}">${tx}</p><div class="vrow"><button class="vk vcl" data-act="BACK" aria-label="Đóng"><svg viewBox="0 0 22 22" fill="none" stroke="#56565E" stroke-width="1.6" stroke-linecap="round"><path d="M6.5 6.5l9 9M15.5 6.5l-9 9"/></svg></button><span class="vmid" aria-hidden="true"><span class="vw">${VBARS.map((h, i) => `<i style="--h:${h}px;animation-delay:${(i * .07) % 1.1}s"></i>`).join('')}</span></span><button class="vk vst" data-act="vorb" aria-label="Dừng"><i></i></button><button class="vgo" ${to ? `data-act="go" data-to="${to}"` : 'data-act="vorb"'} aria-label="Chạm để gửi"><svg viewBox="0 0 20 20" fill="none" stroke="#111113" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5V4.5M5.5 9l4.5-4.5L14.5 9"/></svg></button></div></div></div>`; };
 const tth = (t, tag) => `<div class="tth"><h4>${t}</h4><span>${tag}</span></div>`;
 const dgs = r => r.map(x => `<div class="dg"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
 const T3C = {
@@ -512,14 +514,14 @@ function autoplay(id, prev) {
 function t3play(id) {
   const host = scrEl.querySelector(':scope > .scr:not(.leaving)'); if (!host || !/^T3-/.test(id)) return;
   const left = () => Math.max(0, (S.seqEnd || 0) - performance.now());
-  const o = host.querySelector('.vorb');
+  const o = host.querySelector('.vorb') || host.querySelector('.vft .vdock');
   if (o && left() > 0 && o.dataset.st !== 'speak') { o.classList.replace(o.dataset.st, 'speak'); later(() => o.classList.replace('speak', o.dataset.st), left()); }
-  const vt = host.querySelector('.vtr');
+  const vt = host.querySelector('.vtr') || host.querySelector('.vtx.said');
   if (vt) { const W = [...vt.querySelectorAll('span')], d0 = left() + (id === 'T3-1' ? 300 : 700), st = 300;
     W.forEach((w, i) => { later(() => w.classList.add('on'), d0 + i * st); later(() => w.classList.add('ok'), d0 + (i + 2) * st); });
     later(() => { W.forEach(w => w.classList.add('ok')); S.vtrDone = true; guide(); }, d0 + (W.length + 1) * st); }
   const auto = { 'T3-0': [1500, 'T3-1'], 'T3-2': [1100, 'T3-3'], 'T3-3b': [900, 'T3-4'], 'T3-4': [1700, 'T3-4b'], 'T3-4b': [2600, 'T3-5'] }[id];
-  if (auto) { const ms = left() + auto[0]; busy(ms, id === 'T3-4b' ? 'Pivi đang tính, chị chờ chút nhé.' : 'Pivi đang nói, chị chờ chút nhé.', '.vorb,.knob'); later(() => S.scr === id && go(auto[1]), ms); }
+  if (auto) { const ms = left() + auto[0]; busy(ms, id === 'T3-4b' ? 'Pivi đang tính, chị chờ chút nhé.' : 'Pivi đang nói, chị chờ chút nhé.', '.vorb,.vgo,.knob'); later(() => S.scr === id && go(auto[1]), ms); }
 
 }
 /* ---------- Trạng thái của Pivi khi đang xử lý (Figma 1100:13478, anh duyệt 23/12) ----------
@@ -726,7 +728,7 @@ scrEl.addEventListener('click', e => {
   if (a === 'mic') { e.stopPropagation(); const h = scrEl.querySelector('.scr:not(.leaving)'); const f = h && h.querySelector('.chatwrap.chat>.ft'); if (S.scr !== 'WA' && f && h.querySelector('.bd .msgs') && f.querySelector('.in')) { S.voice = true; f.querySelector('.in').outerHTML = vdock(); buzz(6); return; } return go('WB'); }
   if (a === 'vkb') { S.voice = false; return go('WA'); }
   if (a === 'vend') { S.voice = false; const d = el.closest('.vdock'); if (d) d.outerHTML = inp(); return; }
-  if (a === 'vorb') { buzz(6); return toast('Pivi đang nghe, chị cứ nói nhé.'); }
+  if (a === 'vorb') { buzz(6); return toast(S.scr && /^T3-/.test(S.scr) ? 'Pivi đang nghe, chị cứ nói nhé.' : 'Pivi đang nghe, anh cứ nói nhé.'); }
   if (a === 'why3') { el.classList.toggle('open'); buzz(4); return; }
   if (a === 'vstop') { const d = el.closest('.vdock'); if (d) { d.classList.add('stopped'); d.querySelectorAll('.vtx .w').forEach(w => w.classList.add('on', 'ok')); } return; }
   if (a === 'vsend') { if (S.scr === 'WB') { S.voice = false; return go('W5'); } return toast('Pivi đang nghe. Anh cứ nói tiếp, hoặc chạm các thẻ để chọn.'); }
@@ -818,7 +820,7 @@ function guide() {
   const wait = Math.max(id === 'WA' && S.waDone ? 0 : 650, (S.seqEnd || 0) - performance.now() + 250);
   later(() => {
     if (S.scr !== id || S.rep) return;
-    if (scrEl.querySelector(':scope > .scr:not(.leaving) .vtr') && !S.vtrDone) return;
+    if (scrEl.querySelector(':scope > .scr:not(.leaving) .vtr, :scope > .scr:not(.leaving) .vtx.said') && !S.vtrDone) return;
     const t = guideTarget();
     if (t) { t.classList.add('guide'); S.gt = t; guideTip(t); return; }
     if (!AUTO.has(id) && !(id === 'C3' && !S.drawer)) later(() => { if (S.scr === id && !S.drawer) { toast('Một lúc sau…', () => S.scr === id && step(1)); } }, 2600);
