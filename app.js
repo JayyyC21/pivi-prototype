@@ -25,7 +25,7 @@ const chips = (a, cls = '') => a.length ? `<div class="chips">${a.map(c => c[1] 
 const VBARS = [3,6,10,6,3,8,14,18,12,6,3,3,10,16,20,14,8,4,3,6,12,18,10,5,3,3,8,14,9,4,3,3,6,10,16,8];
 const vdock = () => { const wb = S.scr === 'WB';
   const tx = wb ? 'Chuyển cho mẹ 2 triệu'.split(' ').map(w => `<span class="w">${w} </span>`).join('') : 'Anh cứ nói, <span>Pivi đang nghe…</span>';
-  return `<div class="in vdock${wb ? ' live' : ''}"><p class="vtx">${tx}</p><div class="vrow"><button class="vk vcl" data-act="vend" aria-label="Huỷ"><svg viewBox="0 0 22 22" fill="none" stroke="#56565E" stroke-width="1.6" stroke-linecap="round"><path d="M6.5 6.5l9 9M15.5 6.5l-9 9"/></svg></button><span class="vmid" aria-hidden="true"><span class="vw">${VBARS.map((h, i) => `<i style="--h:${h}px;animation-delay:${(i * .07) % 1.1}s"></i>`).join('')}</span></span><button class="vk vst" data-act="${S.scr === 'WB' ? 'vstop' : 'vend'}" aria-label="Dừng nghe"><i></i></button><button class="vgo" data-act="vsend" aria-label="Chạm để gửi"><svg viewBox="0 0 20 20" fill="none" stroke="#111113" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5V4.5M5.5 9l4.5-4.5L14.5 9"/></svg></button></div></div>`; };
+  return `<div class="in vdock${wb ? ' live' : ''}"><p class="vtx">${tx}</p><div class="vrow"><button class="vk vcl" data-act="vend" aria-label="Huỷ"><svg viewBox="0 0 22 22" fill="none" stroke="#56565E" stroke-width="1.6" stroke-linecap="round"><path d="M6.5 6.5l9 9M15.5 6.5l-9 9"/></svg></button><span class="vmid" aria-hidden="true"><span class="vw">${VBARS.map((h, i) => `<i style="--h:${h}px;animation-delay:${(i * .07) % 1.1}s"></i>`).join('')}</span></span><button class="vk vst" data-act="${S.scr === 'WB' ? 'vstop' : 'vend'}" aria-label="Dừng nghe"><i></i><svg class="vmic" viewBox="0 0 24 24" fill="none" stroke="#111113" stroke-width="1.6" stroke-linecap="round"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5"/></svg></button><button class="vgo" data-act="vsend" aria-label="Chạm để gửi"><svg viewBox="0 0 20 20" fill="none" stroke="#111113" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5V4.5M5.5 9l4.5-4.5L14.5 9"/></svg></button></div></div>`; };
 const foot = (ph, ch = [], chcls) => `<div class="ft">${chips(ch, chcls)}${S.voice ? vdock() : inp(ph)}</div>`;
 const note = t => `<div class="nt a">${IL('info', 16, '#6B6B73')}${t}</div>`;
 const arrowR = '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111113" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10h13M11.5 5l5 5-5 5"/></svg>';
@@ -89,23 +89,26 @@ function typeStep(del) {
   const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return;
   const T = WA_TXT;
   if (S.typing) return;
-  if (del) { q.value = ''; fitQ(q); S.waDone = false; scrEl.querySelector('.scr:not(.leaving) .kb .go')?.classList.remove('hint'); if (guided()) guide(); return; }
-  if (q.value === T) { const g = scrEl.querySelector('.scr:not(.leaving) .kb .go'); g && g.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' }); return; }
+  if (del) { q.value = ''; fitQ(q); S.waDone = false; scrEl.querySelector('.scr:not(.leaving) .in .qgo')?.classList.remove('hint'); if (guided()) guide(); return; }
+  if (q.value === T) { const g = scrEl.querySelector('.scr:not(.leaving) .in .qgo'); g && g.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], { duration: 300, easing: 'ease-out' }); return; }
   S.typing = true; q.value = ''; let t = 0;
   [...T].forEach((c, i) => { t += c === ' ' ? 80 : 45 + (i % 3) * 6; later(() => { if (!q.isConnected) return; q.value += c; fitQ(q); pressKey(c); }, t); });
-  later(() => { S.typing = false; if (!q.isConnected) return; S.waDone = true; scrEl.querySelector('.scr:not(.leaving) .kb .go')?.classList.toggle('hint', !guided()); if (guided()) guide(); }, t + 120);
+  later(() => { S.typing = false; if (!q.isConnected) return; S.waDone = true; scrEl.querySelector('.scr:not(.leaving) .in .qgo')?.classList.toggle('hint', !guided()); if (guided()) guide(); }, t + 120);
 }
 /* Câu dài xuống dòng, ô nhập cao theo nội dung (comment anh: text dài bị cắt) */
 /* 24/12 (anh): gõ dài thì chữ lên hàng trên, mascot + nút xuống hàng dưới như Claude */
-const fitQ = q => { const box = q.closest('.in'); box?.classList.remove('multi'); q.style.height = 'auto';
+const fitQ = q => { const box = q.closest('.in'); box?.classList.remove('multi'); box?.classList.toggle('has', !!q.value.trim()); q.style.height = 'auto';
   if (box && q.value && q.scrollHeight > 30) { box.classList.add('multi'); q.style.height = 'auto'; }
   q.style.height = q.scrollHeight + 'px'; };
 function sendNow(txt) { const q = scrEl.querySelector('.scr:not(.leaving) #q'); if (!q) return; q.value = txt; fitQ(q); buzz(6); later(() => S.scr === 'WA' && sendQ(), 220); }
-const kb = () => `<div class="kb">${['qwertyuiop', 'asdfghjkl'].map(r => `<div class="r">${[...r].map(k => `<button data-key="${k}">${k}</button>`).join('')}</div>`).join('')}
-  <div class="r r3"><button class="fn" data-key="shift">⇧</button><span class="mid">${[...'zxcvbnm'].map(k => `<button data-key="${k}">${k}</button>`).join('')}</span><button class="fn" data-key="del">⌫</button></div>
-  <div class="r r4"><button class="fn n123">123</button><button class="sp" data-key=" ">dấu cách</button><button class="go" data-act="send">Gửi</button></div></div>`;
+/* 25/12 (anh): bàn phím kiểu iOS 27; phím cuối là xuống dòng (⏎), nút gửi nằm trong ô nhập */
+const KBI = { shift: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111113" stroke-width="1.7" stroke-linejoin="round"><path d="M12 4l8 8.5h-4.5V20h-7v-7.5H4z"/></svg>', del: '<svg viewBox="0 0 26 20" width="25" height="19" fill="none" stroke="#111113" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M8.5 2.5H23v15H8.5L2 10z"/><path d="M12.5 6.5l6 7M18.5 6.5l-6 7"/></svg>', ret: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111113" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5v6.5a2 2 0 0 1-2 2H5"/><path d="M9 9.5l-4 4 4 4"/></svg>', emo: '<svg viewBox="0 0 24 24" width="24" height="24" fill="#111113"><circle cx="12" cy="12" r="9.5"/><circle cx="8.8" cy="10" r="1.3" fill="#fff"/><circle cx="15.2" cy="10" r="1.3" fill="#fff"/><path d="M7.5 13.6c1 2 2.6 3 4.5 3s3.5-1 4.5-3z" fill="#fff"/></svg>', globe: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#111113" stroke-width="1.5"><circle cx="12" cy="12" r="9.3"/><path d="M2.7 12h18.6M12 2.7c-3.2 3.4-3.2 15.2 0 18.6M12 2.7c3.2 3.4 3.2 15.2 0 18.6M4.5 6.8h15M4.5 17.2h15"/></svg>', mic: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#111113" stroke-width="1.6" stroke-linecap="round"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></svg>' };
+const kb = () => `<div class="kb k27">${['qwertyuiop', 'asdfghjkl'].map(r => `<div class="r">${[...r].map(k => `<button data-key="${k}">${k}</button>`).join('')}</div>`).join('')}
+  <div class="r r3"><button class="fn" data-key="shift" aria-label="Shift">${KBI.shift}</button><span class="mid">${[...'zxcvbnm'].map(k => `<button data-key="${k}">${k}</button>`).join('')}</span><button class="fn" data-key="del" aria-label="Xoá">${KBI.del}</button></div>
+  <div class="r r4"><button class="fn n123">123</button><button class="fn emo" data-key="emo" aria-label="Emoji">${KBI.emo}</button><button class="sp" data-key=" " aria-label="Dấu cách"><i>VI</i></button><button class="fn ret" data-key="enter" aria-label="Xuống dòng">${KBI.ret}</button></div>
+  <div class="kbar"><span>${KBI.globe}</span><span>${KBI.mic}</span></div></div>`;
 SC.WA = () => `<div class="scr chat"><div class="chatwrap chat">${sb()}${hdr()}<div class="bd">${eb(greet(), 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div></div>
-  <div class="ft" style="padding-bottom:12px">${S.flow === 'free' ? `<div class="chips tryq">${TRYQ.map(([l, q]) => `<button class="chip" data-act="qtry" data-q="${q}">${l}</button>`).join('')}</div>` : ''}<div class="in focus"><img src="assets/pivi-mascot.png" alt=""><textarea id="q" rows="1" autocomplete="off" inputmode="none" enterkeyhint="send" placeholder="Anh cần Pivi giúp gì?" aria-label="Nhập câu hỏi"></textarea><button class="mic" data-act="mic" aria-label="Nói">${ICON.wave}</button></div></div>${kb()}</div>${hi()}</div>`;
+  <div class="ft" style="padding-bottom:12px">${S.flow === 'free' ? `<div class="chips tryq">${TRYQ.map(([l, q]) => `<button class="chip" data-act="qtry" data-q="${q}">${l}</button>`).join('')}</div>` : ''}<div class="in focus"><img src="assets/pivi-mascot.png" alt=""><textarea id="q" rows="1" autocomplete="off" inputmode="none" enterkeyhint="send" placeholder="Anh cần Pivi giúp gì?" aria-label="Nhập câu hỏi"></textarea><button class="mic" data-act="mic" aria-label="Nói">${ICON.wave}</button><button class="qgo" data-act="send" aria-label="Gửi"><svg viewBox="0 0 20 20" fill="none" stroke="#111113" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5V4.5M5.5 9l4.5-4.5L14.5 9"/></svg></button></div></div>${kb()}</div>${hi()}</div>`;
 SC.WB = () => { S.voice = true; return chat({ body: `<div class="grow"></div>` }); }; /* 25/12 (anh): khi voice, chữ chạy trong ô nhập; chỉ khi gửi mới thành bong bóng (W5) */
 
 /* C1 · vào từ lối chung */
@@ -717,7 +720,7 @@ function noAct(e) {
 scrEl.addEventListener('click', e => {
   if (isBusy() && e.target.closest(S.busySel) && !e.target.closest('[data-act=BACK],[data-act=bal],[data-act=HOMEBACK]')) { e.stopPropagation(); e.preventDefault(); return busyToast(); }
   const key = e.target.closest('[data-key]');
-  if (key) { const k = key.dataset.key; if (k === 'shift') return toast('Bàn phím demo chỉ có chữ thường.'); buzz(3); return typeStep(k === 'del'); }
+  if (key) { const k = key.dataset.key; if (k === 'shift') return toast('Bàn phím demo chỉ có chữ thường.'); if (k === 'enter' || k === 'emo') { buzz(3); key.classList.add('kp'); setTimeout(() => key.classList.remove('kp'), 110); return; } buzz(3); return typeStep(k === 'del'); }
   if (e.target.closest('.n123')) return toast('Bàn phím demo chỉ có chữ cái.');
   const el = e.target.closest('[data-act]'); if (!el) return noAct(e);
   S.navDrawer = !!el.closest('.drw');
@@ -730,7 +733,9 @@ scrEl.addEventListener('click', e => {
   if (a === 'vend') { S.voice = false; const d = el.closest('.vdock'); if (d) d.outerHTML = inp(); return; }
   if (a === 'vorb') { buzz(6); return toast(S.scr && /^T3-/.test(S.scr) ? 'Pivi đang nghe, chị cứ nói nhé.' : 'Pivi đang nghe, anh cứ nói nhé.'); }
   if (a === 'why3') { el.classList.toggle('open'); buzz(4); return; }
-  if (a === 'vstop') { const d = el.closest('.vdock'); if (d) { d.classList.add('stopped'); d.querySelectorAll('.vtx .w').forEach(w => w.classList.add('on', 'ok')); } return; }
+  /* 25/12 (anh): dừng thì nút dừng thành mic, chữ đã nói thành như vừa gõ xong; gửi luôn được, chạm mic để nói tiếp */
+  if (a === 'vstop') { const d = el.closest('.vdock'); if (d) { d.classList.add('stopped'); d.querySelectorAll('.vtx .w').forEach(w => w.classList.add('on', 'ok')); el.dataset.act = 'vresume'; el.setAttribute('aria-label', 'Nói tiếp'); } buzz(6); return; }
+  if (a === 'vresume') { const d = el.closest('.vdock'); if (d) { d.classList.remove('stopped'); el.dataset.act = 'vstop'; el.setAttribute('aria-label', 'Dừng'); } buzz(6); return; }
   if (a === 'vsend') { if (S.scr === 'WB') { S.voice = false; return go('W5'); } return toast('Pivi đang nghe. Anh cứ nói tiếp, hoặc chạm các thẻ để chọn.'); }
   switch (a) {
     case 'go': if (S.drawer && to === 'C5' && el.closest('.pvc')) { if (/^C(1|5[a-z]?)$/.test(S.scr)) closeDrawer(); return; } /* ở màn khác: demo không cho chạm */
