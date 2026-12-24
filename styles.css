@@ -1074,3 +1074,4 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .in.vdock.speak .vmid .vw i,.in.vdock.idle .vmid .vw i{animation:none;opacity:.35}
 .vft .in.vdock{margin:0}
 .acts2 .tiers>span small{display:block;font-size:13px;line-height:18px;color:#6B6B72;margin-top:1px}.acts2 .tiers>span{color:#111113;font-weight:500}
+.chip.off{pointer-events:none;cursor:default}

@@ -20,7 +20,7 @@ const eb = (t, small) => `<div class="eb ${small ? 's' : ''} a">${spk(small ? 12
 const t36 = (t, st = true) => `<div class="t36 ${st ? 'st' : 'a'}">${t}</div>`;
 const srcp = t => `<div class="srcp a">${IL('info', 14, '#6B6B72')}${t}</div>`;
 const inp = (ph = 'Nhắn cho Pivi', to = 'WA') => `<button class="in" data-act="input" data-to="${to}"><img src="assets/pivi-mascot.png" alt=""><span class="t">${ph}</span><span class="mic" data-act="mic" role="button" aria-label="Nói">${ICON.wave}</span></button>`;
-const chips = (a, cls = '') => a.length ? `<div class="chips">${a.map(c => `<button class="chip ${cls}" data-act="${c[1] || 'noop'}" ${c[2] ? `data-to="${c[2]}"` : ''} ${c[3] ? `data-msg="${c[3]}"` : ''}>${c[0]}</button>`).join('')}</div>` : '';
+const chips = (a, cls = '') => a.length ? `<div class="chips">${a.map(c => c[1] === 'chipmsg' || !c[1] ? `<span class="chip off ${cls}">${c[0]}</span>` : `<button class="chip ${cls}" data-act="${c[1] || 'noop'}" ${c[2] ? `data-to="${c[2]}"` : ''} ${c[3] ? `data-msg="${c[3]}"` : ''}>${c[0]}</button>`).join('')}</div>` : '';
 /* 25/12 0h45 (anh, ảnh app Claude): ô nhập khi voice = khung mở rộng, chữ đang nghe ở trên (từ mới mờ), hàng dưới: đóng · sóng chấm · dừng · gửi */
 const VBARS = [3,6,10,6,3,8,14,18,12,6,3,3,10,16,20,14,8,4,3,6,12,18,10,5,3,3,8,14,9,4,3,3,6,10,16,8];
 const vdock = () => { const wb = S.scr === 'WB';
