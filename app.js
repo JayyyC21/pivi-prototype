@@ -204,7 +204,7 @@ SC['T3-4'] = () => chat({ body: `<div class="msgs">${seqB('p', 'Ba sổ đáo h�
 SC['T3-4b'] = () => chat({ body: `<div class="msgs"><div class="status q"><i class="sdot"></i><span class="shim">Đang so lãi suất, kỳ hạn và tỷ giá AUD</span></div></div>`, ft: vft('idle') });
 SC['T3-5'] = () => chat({ body: `<div class="msgs"><div class="dlw q">${dln('Đã so lãi suất, kỳ hạn và tỷ giá AUD · 4 giây', ['Xem 3 sổ đáo hạn tháng 5', 'So lãi suất các kỳ hạn tới 2/2028', 'Xem tỷ giá AUD 3 tháng gần nhất', 'Soạn sổ học phí cho Mai'])}</div>${seqB('p', 'Em gộp 3 sổ thành sổ học phí cho Mai, vừa giữ lãi, vừa mua AUD dần khi rẻ:', 1)}${T3C.plan}</div>`, ft: vft('idle') });
 SC['T3-7'] = () => chat({ top: hdr('HOMEBACK', false, true), body: success({ l1: 'Đã mở sổ học phí cho Mai', n: '1,4 tỷ', u: '', l3: '400 triệu còn lại đã về tài khoản', card: `<div class="rows">${rows([['Từ hôm nay', 'Sổ giữ lãi, em theo dõi AUD'], ['Khi AUD rẻ', 'Em báo chị mua kỳ 1'], ['2/2028', 'Đủ năm đầu của Mai']])}</div>`, sec: ['Xem sổ', 'Chi tiết sổ nằm ngoài phạm vi bản demo này.'], xong: 'T3-8' }) });
-SC['T3-9'] = () => chat({ body: `<div class="msgs">${seqB('p', 'Tỷ giá AUD thấp hơn 2 tuần trước. Chị xem lại rồi trượt để mua 40.000 AUD nhé.', 1)}${T3C.aud}</div>`, ft: vft('idle') });
+SC['T3-9'] = () => chat({ body: `<div class="msgs">${seqB('p', 'Tỷ giá AUD thấp hơn 2 tuần trước. Chị xem lại rồi trượt để mua 40.000 AUD nhé.', 1)}${T3C.aud}</div>`, ft: foot() }); /* 24/12 (comment anh): vào từ thông báo nên mặc định là thanh chat, không phải điều khiển voice */
 SC['T3-10'] = () => chat({ top: hdr('HOMEBACK', false, true), body: success({ l1: 'Đã mua ngoại tệ cho kỳ 1', n: 40000, u: ' AUD', l3: 'Vào tài khoản ngoại tệ · rẻ hơn ~10 triệu', card: `<div class="rows">${rows([['Hôm nay', 'Rút từ sổ học phí của Mai'], ['Phần còn lại', 'Vẫn giữ lãi trong sổ'], ['Kỳ 2', 'Em báo chị khi AUD rẻ']])}</div>`, sec: ['Xem tài khoản', 'Tài khoản ngoại tệ nằm ngoài phạm vi bản demo này.'], xong: 'T3-H' }) });
 /* Phân tích chi tiêu (bản cũ, giữ cho Tự trải nghiệm: "tháng này tiêu vào đâu") */
 const seqB = (k, t, type) => `<div class="${k === 'k' ? 'bk' : 'bp'} q" ${type ? 'data-type="1"' : ''}>${t}</div>`;
@@ -506,11 +506,9 @@ function t3play(id) {
   if (vt) { const W = [...vt.querySelectorAll('span')], d0 = left() + (id === 'T3-1' ? 300 : 700), st = 300;
     W.forEach((w, i) => { later(() => w.classList.add('on'), d0 + i * st); later(() => w.classList.add('ok'), d0 + (i + 2) * st); });
     later(() => { W.forEach(w => w.classList.add('ok')); S.vtrDone = true; guide(); }, d0 + (W.length + 1) * st); }
-  const auto = { 'T3-0': [1500, 'T3-1'], 'T3-2': [1100, 'T3-3'], 'T3-4': [1700, 'T3-4b'], 'T3-4b': [2600, 'T3-5'] }[id];
+  const auto = { 'T3-0': [1500, 'T3-1'], 'T3-2': [1100, 'T3-3'], 'T3-3b': [900, 'T3-4'], 'T3-4': [1700, 'T3-4b'], 'T3-4b': [2600, 'T3-5'] }[id];
   if (auto) { const ms = left() + auto[0]; busy(ms, id === 'T3-4b' ? 'Pivi đang tính, chị chờ chút nhé.' : 'Pivi đang nói, chị chờ chút nhé.', '.vorb,.knob'); later(() => S.scr === id && go(auto[1]), ms); }
-  if (id === 'T3-3b') { const ms = left() + 300; busy(ms + 1900, 'Face ID đang quét, chị chờ chút nhé.', '.vorb,.knob');
-    later(() => { if (S.scr !== id) return; host.insertAdjacentHTML('beforeend', faceid()); }, ms);
-    later(() => { host.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, ms + 1150); later(() => S.scr === id && go('T3-4'), ms + 1800); }
+
 }
 /* ---------- Trạng thái của Pivi khi đang xử lý (Figma 1100:13478, anh duyệt 23/12) ----------
    0–300ms chưa hiện gì · 300ms–1,5s Đang nghĩ (mascot + 3 chấm) · Đang trả lời: chữ hiện dần ~35ms/từ, chấm vàng cuối dòng, thẻ hiện khung mờ rồi đổ nội dung
@@ -649,7 +647,10 @@ function bindScreen(root) {
 function done(what, sl) {
   const next = { 'T2-2': 'T2-3', W5: 'W6', 'HD-1': 'HD-2', 'T1-5b': 'T1-5c' }[S.scr];
   if (what === 't3open' || what === 't3buy') { const lab = what === 't3open' ? 'Đang mở sổ…' : 'Đang mua AUD…', to = what === 't3open' ? 'T3-7' : 'T3-10', id = S.scr;
-    sl.outerHTML = `<div class="sl fid done"><span class="lab">${lab}</span><div class="knob">${arrowR}</div></div>`; busy(1400, 'Pivi đang làm, chị chờ chút nhé.'); return later(() => S.scr === id && go(to), 1400); }
+    /* 24/12 (comment anh): chị đã đăng nhập từ Trang chủ, Face ID chỉ hiện SAU bước trượt để duyệt giao dịch */
+    const host = sl.closest('.scr'); sl.outerHTML = `<div class="sl fid"><span class="lab">Đang mở Face ID…</span><div class="knob">${arrowR}</div></div>`; busy(2600, 'Face ID đang quét, chị chờ chút nhé.');
+    later(() => S.scr === id && host.insertAdjacentHTML('beforeend', faceid()), 300); later(() => { host.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1450);
+    later(() => { const f = host.querySelector('.sl.fid'); if (f) { f.classList.add('done'); f.querySelector('.lab').textContent = lab; } host.querySelector('.fid-ov')?.remove(); }, 2000); return later(() => S.scr === id && go(to), 2700); }
   if (what === 'apply') return toast('Pivi áp dụng kế hoạch. Ghi vào "Pivi đã làm", anh tắt lại được trong Cài đặt Pivi.');
   if (next) go(next);
 }

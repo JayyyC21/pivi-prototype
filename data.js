@@ -114,13 +114,13 @@ const FLOWS = {
       { s: 'T3-1', t: 'Chị Lan nói nhu cầu', d: 'Chữ chạy theo giọng nói để chị thấy Pivi nghe đúng. Chị chỉ nói nhu cầu chung, không đưa con số.', h: 'Chạm quả cầu vàng để gửi.' },
       { s: 'T3-2', t: 'Pivi đi tìm chi phí', d: 'Lời chị thành bong bóng vàng. Pivi chưa cần Face ID vì chưa xem tài sản.', h: '' },
       { s: 'T3-3', t: 'Pivi tra chi phí du học Úc', d: 'Pivi tự tra chi phí năm đầu (có nguồn) rồi hỏi lại chị con số đã sát chưa.', h: 'Chạm quả cầu để gửi câu trả lời.' },
-      { s: 'T3-3b', t: 'Chị xác nhận, Face ID', d: 'Chị xác nhận chi phí rồi Pivi mới xin Face ID để xem tài sản.', h: 'Face ID đang quét…' },
+      { s: 'T3-3b', t: 'Chị xác nhận chi phí', d: 'Chị đã đăng nhập từ Trang chủ nên Pivi xem tài sản luôn, không hỏi Face ID ở đây.', h: '' },
       { s: 'T3-4', t: 'Đối chiếu tài sản', d: 'Ba sổ đáo hạn tháng 5, tổng 1,8 tỷ, đủ năm đầu.', h: '' },
       { s: 'T3-4b', t: 'Pivi đang tính', d: 'Pivi so lãi suất, kỳ hạn và tỷ giá AUD trước khi đề xuất.', h: '' },
-      { s: 'T3-5', t: 'Đề xuất sổ học phí', d: 'Gộp 3 sổ thành sổ học phí cho Mai: vừa giữ lãi, vừa mua AUD dần khi rẻ. 400 triệu còn lại về tài khoản.', h: 'Kéo "Trượt để mở sổ".' },
-      { s: 'T3-7', t: 'Mở sổ thành công', d: 'Đã Face ID ở bước trước nên trượt là xong. Pivi nói rõ việc em sẽ theo dõi tiếp.', h: 'Bấm Xong.' },
+      { s: 'T3-5', t: 'Đề xuất sổ học phí', d: 'Gộp 3 sổ thành sổ học phí cho Mai: vừa giữ lãi, vừa mua AUD dần khi rẻ. 400 triệu còn lại về tài khoản.', h: 'Kéo "Trượt để mở sổ", rồi Face ID.' },
+      { s: 'T3-7', t: 'Mở sổ thành công', d: 'Trượt rồi Face ID một lần là xong. Pivi nói rõ việc em sẽ theo dõi tiếp.', h: 'Bấm Xong.' },
       { s: 'T3-8', t: '18/9 · AUD rẻ, Pivi báo', d: 'Bốn tháng sau, tỷ giá AUD thấp hơn 2 tuần trước. Pivi gửi thông báo ra màn hình khoá.', h: 'Chạm thông báo.' },
-      { s: 'T3-9', t: 'Chat mới, trượt để mua AUD', d: 'Mở từ thông báo là một đoạn chat mới. Pivi soạn sẵn lệnh mua 40.000 AUD từ sổ học phí.', h: 'Kéo "Trượt để mua AUD".' },
+      { s: 'T3-9', t: 'Chat mới, trượt để mua AUD', d: 'Mở từ thông báo là một đoạn chat mới. Pivi soạn sẵn lệnh mua 40.000 AUD từ sổ học phí.', h: 'Kéo "Trượt để mua AUD", rồi Face ID.' },
       { s: 'T3-10', t: 'Mua ngoại tệ thành công', d: 'AUD vào tài khoản ngoại tệ, phần còn lại vẫn giữ lãi trong sổ.', h: '' }
     ]
   },
