@@ -160,12 +160,12 @@ function accClose() { const sh = scrEl.querySelector('.acsh'); if (!sh) return; 
 const saveCard = (done) => `<div class="cd a kh sv2"><h4>Học phí lớp 1 cho con · 8 tháng</h4><div class="svn">50.000.000 ₫</div><i class="ke"></i>
   <div class="dg"><span>Lãi</span><b>5,0%/năm · cuối kỳ</b></div><div class="dg"><span>Đáo hạn</span><b>24/08/2027 · về tài khoản</b></div>
   ${acc({ amt: 50000000, aft: ['Số dư sau khi mở', '12.450.000 ₫'] })}
-  ${done ? busySl('Đang mở sổ…') : slider('Trượt để mở sổ', 'go5c')}<div class="khn">Kiểm tra số tiền, kỳ hạn và tài khoản nguồn.</div></div>`;
+  ${done ? busySl('Đang mở sổ…') : slider('Trượt để mở sổ', 'go5c')}</div>`;
 SC['T1-5b'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Để chọn tài khoản trích tiền, em cần anh xác thực.')}${qP('Anh xem lại giúp em nhé.')}</div>`, dock: saveCard(false) });
 SC['T1-5c'] = () => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Mở sổ 50 triệu')}${qP('Để chọn tài khoản trích tiền, em cần anh xác thực.')}${qP('Anh xem lại giúp em nhé.')}</div>`, dock: saveCard(true) });
 
 const WAITN = 'Chưa có kết quả. Không gửi lại yêu cầu.', WAITP = 'Pivi đang xác thực. Anh chưa cần thao tác lại.';
-const confirmCard = (title, r, fid, src = '', lab = 'Trượt để xác nhận') => `<div class="cd a"><h4>${title}</h4>${rows(r)}${src}${slider(lab, 'fid', fid)}</div>${note(fid ? WAITN : 'Pivi có thể nhầm, anh kiểm tra trước khi trượt.')}`;
+const confirmCard = (title, r, fid, src = '', lab = 'Trượt để xác nhận') => `<div class="cd a"><h4>${title}</h4>${rows(r)}${src}${slider(lab, 'fid', fid)}</div>${(fid ? note(WAITN) : '')}`;
 const confirmT1 = fid => chat({ body: `<div class="msgs">${qK('Ứng 9 triệu')}${qP('Em đề xuất 9 triệu, dư một ít cho chi tiêu tới ngày lương.')}</div>`,
   dock: confirmCard('Ứng lương', [['Số tiền', '9.000.000 ₫'], ['Trả ngày', '05/05 · tự trích khi lương về'], ['Tổng trả', '9.058.000 ₫']], fid, acc({ label: 'Nhận vào tài khoản', aft: ['Số dư sau khi nhận', '12.200.000 ₫'] }), 'Trượt để ứng lương'), ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid() : '' });
 SC['T2-2'] = () => confirmT1(false);
@@ -202,9 +202,9 @@ const T3C = {
   so: `<div class="cd kh sv2 q">${tth('Sổ sắp đáo hạn', '3 sổ')}<div class="svn">1,8 tỷ</div><i class="ke"></i>${dgs([['Sổ 1 · đáo hạn 12/5', '600 triệu'], ['Sổ 2 · đáo hạn 20/5', '700 triệu'], ['Sổ 3 · đáo hạn 28/5', '500 triệu']])}<div class="khn">Tiền gửi tại PVcomBank · cập nhật 10/5</div></div>`,
   plan: `<div class="cd kh sv2 q">${tth('Sổ học phí du học cho con', 'Đề xuất')}<div class="svn">1,4 tỷ</div><i class="ke"></i>${dgs([['Nguồn', 'Gộp từ 3 sổ đáo hạn'], ['Mua ngoại tệ', 'Rút dần khi AUD rẻ'], ['Còn lại về tài khoản', '400 triệu']])}
     <button class="why3" data-act="why3">Vì sao em gợi ý${IL('chev', 14, '#0346B0')}</button><div class="why3b"><p>Sổ giữ lãi tới khi cần, tiền không nằm không.</p><p>AUD lên xuống theo tuần, mua dần khi rẻ thay vì đổi hết một lần.</p><p>400 triệu dư về tài khoản để chị chi tiêu linh hoạt.</p><small>Nguồn: tiền gửi tại PVcomBank, tỷ giá AUD 3 tháng gần nhất</small></div>
-    ${slider('Trượt để mở sổ', 't3open')}<div class="khn">Kiểm tra số tiền và nguồn tiền.</div></div>`,
+    ${slider('Trượt để mở sổ', 't3open')}</div>`,
   aud: `<div class="cd kh sv2 q">${tth('Mua AUD cho kỳ 1', 'Tỷ giá giảm')}<div class="svn">40.000 AUD</div><div class="svq">≈ 710.000.000 ₫</div><i class="ke"></i>${dgs([['Rút từ', 'Sổ học phí du học'], ['Chuyển vào', 'Tài khoản ngoại tệ'], ['So với 2 tuần trước', 'Thấp hơn ≈ 10 triệu']])}
-    ${slider('Trượt để mua AUD', 't3buy')}<div class="khn">Kiểm tra số tiền, tỷ giá và tài khoản nhận.</div></div>`
+    ${slider('Trượt để mua AUD', 't3buy')}</div>`
 };
 SC['T3-0'] = () => chat({ body: `<div class="grow"></div>`, ft: vft('listen') });
 SC['T3-1'] = () => chat({ body: `<div class="grow"></div>`, ft: vft('listen', 'T3-2', T3Q) });
@@ -264,7 +264,7 @@ SC.W4b = () => chat({ top: hdrNB(), body: `<div class="msgs">${seqB('k', 'Chuy�
 const trCard = fid => `<div class="cd a kh sv2"><h4>Chuyển tiền cho Mẹ</h4><div class="svn">2.000.000 ₫</div><i class="ke"></i>
   <div class="dg"><span>Người nhận</span><b>Mẹ</b></div><div class="dg"><span>Số tài khoản</span><b>1204 2222 1234</b></div><div class="dg"><span>Ngân hàng</span><b>Vietcombank</b></div><div class="dg"><span>Phí</span><b>0 ₫</b></div>
   ${acc({ amt: 2000000 })}
-  ${slider('Trượt để xác nhận', 'fid', fid)}</div>${note(fid ? WAITN : 'Pivi có thể nhầm, anh kiểm tra trước khi trượt.')}`;
+  ${slider('Trượt để xác nhận', 'fid', fid)}</div>${(fid ? note(WAITN) : '')}`;
 /* W5: nối tiếp TR2 (bong bóng "2 triệu") hoặc vào thẳng khi khách gõ/nói đủ "chuyển cho mẹ 2 triệu" */
 const confirmW = fid => { if (!fid) S.trQ = S.prev === 'TR2' ? '2 triệu' : S.prev === 'W6' && S.trQ ? S.trQ : 'Chuyển cho mẹ 2 triệu';
   return chat({ top: hdrNB(), body: `<div class="msgs">${qK(S.trQ || 'Chuyển cho mẹ 2 triệu')}${qP(fid ? WAITP : 'Pivi soạn sẵn rồi, anh xem lại rồi trượt để chuyển nhé.')}</div>`, dock: trCard(fid), ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid() : '' }); };
@@ -273,7 +273,7 @@ SC.W6 = () => confirmW(true);
 /* Hoá đơn: từ Trang Pivi (việc cần duyệt) → xem lại, trượt → Face ID → thành công */
 const billCard = fid => `<div class="cd a kh sv2"><h4>Hoá đơn điện tháng 12</h4><div class="svn">1.240.000 đ</div><i class="ke"></i>
   ${dgs([['Nhà cung cấp', 'EVN Hà Nội'], ['Mã khách hàng', 'PD13 •••• 482'], ['Kỳ', '11/2026 · hạn 20/12'], ['Phí', '0 ₫']])}
-  ${acc({ amt: 1240000 })}${slider('Trượt để thanh toán', 'fid', fid)}</div>${note(fid ? WAITN : 'Pivi có thể nhầm, anh kiểm tra trước khi trượt.')}`;
+  ${acc({ amt: 1240000 })}${slider('Trượt để thanh toán', 'fid', fid)}</div>${(fid ? note(WAITN) : '')}`;
 const confirmHD = fid => chat({ top: hdrNB(), body: `<div class="msgs">${qK('Duyệt hoá đơn điện tháng 12')}${qP(fid ? WAITP : 'Pivi điền sẵn từ hoá đơn, anh xem lại rồi trượt để thanh toán nhé.')}</div>`, dock: billCard(fid), ft: foot('Muốn sửa gì, anh nhắn cho Pivi'), extra: fid ? faceid() : '' });
 SC['HD-1'] = () => confirmHD(false);
 SC['HD-2'] = () => confirmHD(true);
