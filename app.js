@@ -55,7 +55,7 @@ const widget = () => `<div class="wg a">
   <div class="tiles"><button class="tile" data-act="go" data-to="TR"><span>${ICON.send}</span>Chuyển tiền</button><button class="tile" data-act="toast" data-msg="Quét QR nằm ngoài phạm vi bản demo này."><span>${ICON.qr}</span>Quét QR</button></div>
 </div>`;
 /* 28/12 (anh): màn hình máy có thêm icon app PVConnect, chạm là vào thẳng Trang chủ */
-SC.HS = () => `<div class="scr wall">${sb(1)}${widget()}<div class="wgl">PVConnect</div><div class="apps a"><button class="appic" data-act="go" data-to="HOME" aria-label="Mở app PVConnect"><img src="assets/pvconnect-app.png" alt=""><span>PVConnect</span></button></div>${hi()}</div>`;
+SC.HS = () => `<div class="scr wall">${sb(1)}${widget()}<div class="wgl">PVConnect</div><div class="apps a"><button class="appic" data-act="appopen" data-to="HOME" aria-label="Mở app PVConnect"><img src="assets/pvconnect-app.png" alt=""><span>PVConnect</span></button></div>${hi()}</div>`;
 SC.W1 = SC.HS;
 
 const lock = (time, title, text, btns, day = 'Thứ Hai, 25 tháng 11', open = false) => `<div class="scr wall">${sb(1)}<div class="lock"><p>${day}</p><h2>${time}</h2></div>
@@ -73,7 +73,7 @@ SC.HOME = (lan) => `<div class="scr hm"><div class="sky"><img src="assets/hero.p
   <h1 class="a">${greet().split(',')[0]}, <span style="color:#fff">${lan ? 'chị Lan' : 'anh Minh'}!</span></h1>
   ${lan ? `<button class="vx vxw a" data-act="toast" data-msg="Chạm mic ở ô Pivi để hỏi về 3 sổ này.">${ck('#111113')}3 sổ của chị đáo hạn trong tháng 5 <b>${IL('chev', 18, '#0346B0')}</b></button>` : S.t1done ? `<button class="vx vxw a" data-act="go" data-to="C4">${ck('#111113')}Vừa mở sổ Học phí lớp 1 cho con <b>${IL('chev', 18, '#0346B0')}</b></button>` : ''}
   <div class="a hin ${S.t1done || lan ? 'after' : ''}">${lan ? inp('Nhắn cho Pivi', 'T3-0').replace('data-act="mic"', 'data-act="go" data-to="T3-0"') : inp('Nhắn cho Pivi', 'C1')}</div></div>
-  <div class="paper"><div class="bal a"><small>Tổng số dư ${ICON.eye}</small><div>${lan ? '420.000.000' : '128.450.000'} <span class="vnd">₫</span></div></div>
+  <div class="paper"><div class="bal a${S.balLock ? ' lk' : ''}"><small>Tổng số dư ${ICON.eye}</small><div><span class="num">${lan ? '420.000.000' : '128.450.000'} <span class="vnd">₫</span></span><span class="msk" aria-label="Số dư đang ẩn">${'<i></i>'.repeat(7)}</span></div></div>
   <div class="acts a"><button class="y" data-act="go" data-to="TR">${ICON.send}Chuyển tiền</button><button data-act="toast" data-msg="Quét QR nằm ngoài phạm vi bản demo này.">${ICON.qr}QR</button></div>
   <div class="cap a">Dịch vụ</div><div class="svc a">${lan ? '<span>Hoá đơn</span>' : '<span data-act="go" data-to="HD-1">Hoá đơn</span>'}<span>Nạp ĐT</span><span>Tiết kiệm</span><span>Tất cả</span></div>
   <div class="cap a">Dành cho bạn</div><div class="promo a"><i class="p3"></i><i class="p2"></i><button class="p1" data-act="toast" data-msg="Ưu đãi nằm ngoài phạm vi bản demo này."><small>PV OIL · ưu đãi</small><b>Hoàn 5% khi đổ xăng bằng thẻ PVConnect</b><span>Đến 31/12/2026</span></button></div></div>
@@ -508,6 +508,9 @@ function autoplay(id, prev) {
   if (['T1-5', 'T1-5c', 'T2-3', 'W6', 'HD-2'].includes(id)) busy(1e7, id === 'T1-5c' ? 'Pivi đang mở sổ, anh chờ chút nhé.' : 'Face ID đang quét, anh chờ chút nhé.');
   const nx = { 'T1-5': 'T1-5b', W6: 'W7', 'HD-2': 'HD-3', 'T2-3': 'T2-4' }[id];
   if (nx) { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => go(nx), 1800); }
+  if (id === 'HOME' && S.balLock) { const h = scrEl.querySelector('.scr:not(.leaving)'); busy(2400, 'Face ID đang quét, anh chờ chút nhé.');
+    later(() => S.scr === 'HOME' && h.insertAdjacentHTML('beforeend', faceid()), 450); later(() => { h.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1600);
+    later(() => { S.balLock = false; h.querySelector('.fid-ov')?.classList.add('out'); h.querySelector('.bal')?.classList.remove('lk'); }, 2150); later(() => h.querySelector('.fid-ov')?.remove(), 2450); }
   if (id === 'D2') later(() => S.scr === 'D2' && go('D3'), 1600);
   if (id === 'T1-5c') later(() => S.scr === 'T1-5c' && go('T1-6'), 1600);
   t3play(id);
@@ -781,6 +784,8 @@ scrEl.addEventListener('click', e => {
     case 'accchg': return accSheet(el.closest('.acc'));
     case 'acclose': return accClose();
     case 'accpick': { const b = S.accB, i = +el.dataset.i; if (b) { b.dataset.sel = i; b.querySelector('.av').innerHTML = accRow(i, +b.dataset.amt, b.dataset.aft && b.dataset.aft.split('|')) + ``; b.querySelector('.av').animate([{ opacity: .3 }, { opacity: 1 }], { duration: 260 }); } el.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === el)); buzz(6); setTimeout(accClose, 180); return; }
+    /* 28/12 (anh): mở app từ icon → số dư ẩn, Face ID hiện ngay rồi mới lộ số */
+    case 'appopen': S.balLock = true; go('HOME'); return;
     case 'stoprep': e.stopPropagation(); e.preventDefault(); return;
     case 'contrep': return contReply();
     case 'dln': el.classList.toggle('open'); return;

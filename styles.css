@@ -1125,3 +1125,12 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .wall .appic img{width:62px;height:62px;border-radius:15px;display:block;box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .wall .appic span{font-size:12px;line-height:14px;font-weight:500;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
 .wall .appic:active img{transform:scale(.92);filter:brightness(.92)}
+/* 28/12: số dư ẩn khi vừa mở app, Face ID xong mới hiện */
+.bal div{position:relative}
+.bal .num{display:inline-block;transition:opacity .45s ease,filter .45s ease,transform .45s var(--spring)}
+.bal .msk{position:absolute;left:0;top:50%;display:flex;gap:9px;transform:translateY(-50%);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.bal .msk i{width:12px;height:12px;border-radius:50%;background:#111113}
+.bal.lk .num{opacity:0;filter:blur(8px);transform:translateY(4px)}
+.bal.lk .msk{opacity:1}
+.fid-ov.out{animation:fidout .3s ease forwards}
+@keyframes fidout{to{opacity:0}}
