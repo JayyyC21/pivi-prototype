@@ -508,9 +508,9 @@ function autoplay(id, prev) {
   if (['T1-5', 'T1-5c', 'T2-3', 'W6', 'HD-2'].includes(id)) busy(1e7, id === 'T1-5c' ? 'Pivi đang mở sổ, anh chờ chút nhé.' : 'Face ID đang quét, anh chờ chút nhé.');
   const nx = { 'T1-5': 'T1-5b', W6: 'W7', 'HD-2': 'HD-3', 'T2-3': 'T2-4' }[id];
   if (nx) { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => go(nx), 1800); }
-  if (id === 'HOME' && S.balLock) { const h = scrEl.querySelector('.scr:not(.leaving)'); busy(3900, 'Face ID đang quét, anh chờ chút nhé.');
-    later(() => S.scr === 'HOME' && h.insertAdjacentHTML('beforeend', faceid()), 2000); later(() => { h.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 3150);
-    later(() => { S.balLock = false; h.querySelector('.fid-ov')?.classList.add('out'); h.querySelector('.bal')?.classList.remove('lk'); }, 3700); later(() => h.querySelector('.fid-ov')?.remove(), 4000); }
+  if (id === 'HOME' && S.balLock) { const h = scrEl.querySelector('.scr:not(.leaving)'); busy(3400, 'Face ID đang quét, anh chờ chút nhé.');
+    later(() => S.scr === 'HOME' && h.insertAdjacentHTML('beforeend', faceid()), 1500); later(() => { h.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 2650);
+    later(() => { S.balLock = false; h.querySelector('.fid-ov')?.classList.add('out'); h.querySelector('.bal')?.classList.remove('lk'); }, 3200); later(() => h.querySelector('.fid-ov')?.remove(), 3500); }
   if (id === 'D2') later(() => S.scr === 'D2' && go('D3'), 1600);
   if (id === 'T1-5c') later(() => S.scr === 'T1-5c' && go('T1-6'), 1600);
   t3play(id);
