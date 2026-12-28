@@ -118,7 +118,7 @@ SC.WB = () => { S.voice = true; return chat({ body: `${eb(greet(), 1)}${t36('Anh
 
 /* C1 · vào từ lối chung */
 const SUG = [['send', 'Gửi góp 2 triệu cho quỹ học', 'Lương tháng 12 đã về', 'C5b'], ['paper', 'Hoá đơn điện tháng 12', '1.240.000 đ · hạn 20/12', 'C5c'], ['chart', 'Chi tiêu tuần này', 'Ăn uống tăng 18% so với tuần trước', 'T3-2']];
-SC.C1 = () => chat({ top: hdr('BACK', true), extra: `<button class="c1n" data-act="c1new" aria-label="Về tin mới nhất"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>`, body: `<div class="c1t">${C1H()}<div class="c1m"><div class="c1hint">↑ Hội thoại trước</div>${eb(greet(), 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div><div style="margin-bottom:8px">${bento(DAYB, DUYET)}</div></div></div>` });
+SC.C1 = () => chat({ top: hdr('BACK', true).replace('<span class="sp"></span>', '<span class="sp c1sp"><span class="c1up" aria-hidden="true">↑ Hội thoại trước</span></span>'), extra: `<button class="c1n" data-act="c1new" aria-label="Về tin mới nhất"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>`, body: `<div class="c1t">${C1H()}<div class="c1m">${eb(greet(), 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div><div style="margin-bottom:8px">${bento(DAYB, DUYET)}</div></div></div>` });
 SC.C3 = SC.C1;
 /* Lịch sử hội thoại nằm phía trên big title: cuộn lên để xem, nút "Mới nhất" đưa về big title */
 const C1H = () => `<div class="c1h"><div class="c1hs">${[
@@ -637,7 +637,7 @@ function c1Bind(root) {
   const H = () => bd.clientHeight;
   const atBot = () => h.scrollTop + h.clientHeight >= h.scrollHeight - 2;
   const fit = () => { t.style.setProperty('--ph', H() + 'px'); t.style.transform = `translateY(${up ? 0 : -H()}px)`; };
-  const set = v => { if (v === up || Date.now() < lock) return; up = v; lock = Date.now() + 700; if (v) { h.scrollTop = h.scrollHeight; botAt = Date.now() + 700; } fit(); nb.classList.toggle('on', up); };
+  const set = v => { if (v === up || Date.now() < lock) return; up = v; lock = Date.now() + 700; if (v) { h.scrollTop = h.scrollHeight; botAt = Date.now() + 700; } fit(); nb.classList.toggle('on', up); root.querySelector('.c1up')?.classList.toggle('off', up); };
   t.style.transition = 'none'; fit(); requestAnimationFrame(() => { fit(); h.scrollTop = h.scrollHeight; requestAnimationFrame(() => t.style.transition = ''); });
   h.addEventListener('scroll', () => { if (atBot()) { if (!botAt) botAt = Date.now(); } else botAt = 0; }, { passive: true });
   const leaveOk = () => atBot() && botAt && Date.now() - botAt > 350;
