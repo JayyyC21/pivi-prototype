@@ -264,7 +264,7 @@ SC.TR = () => chat({ top: hdrNB(), body: `${eb('Chuyển tiền')}${t36('Anh mu�
   ${rpick()}<div class="grow"></div>`, ft: foot('Gõ hoặc nói: chuyển cho ai, bao nhiêu') });
 /* TR2 · đã chọn Mẹ, Pivi hỏi số tiền (chip gợi ý, không hiện số dư) */
 const TRX = 'Trong bản demo, anh chọn 2 triệu để đi tiếp.';
-SC.TR2 = () => chat({ top: hdrNB(), body: `<div class="msgs">${qP('Anh muốn chuyển tiền tới đâu?')}${qK('Mẹ')}${qP('Anh muốn chuyển bao nhiêu cho Mẹ? Chọn nhanh bên dưới, hoặc nhập số khác nhé.')}</div><div class="grow"></div>`, ft: foot('Hoặc nhập số tiền khác', [['2 triệu · như mọi tháng', 'go', 'W5'], ['1 triệu', 'toast', '', TRX], ['3 triệu', 'toast', '', TRX]]) });
+SC.TR2 = () => chat({ top: hdrNB(), body: `<div class="msgs">${qP('Anh muốn chuyển tiền tới đâu?')}${qK('Mẹ')}${qP('Anh muốn chuyển bao nhiêu cho Mẹ?')}</div><div class="grow"></div>`, ft: foot('Hoặc nhập số tiền khác', [['2 triệu', 'go', 'W5'], ['1 triệu', 'toast', '', TRX]]) }); /* 29/12 (anh): chip chỉ là số theo thói quen, không ghi giải thích */
 SC.W4b = () => chat({ top: hdrNB(), body: `<div class="msgs">${seqB('k', 'Chuyển cho mẹ 2 triệu')}${seqB('p', 'Anh có 2 người nhận tên "Mẹ". Anh muốn chuyển cho ai?', 1)}</div>
   ${rcpt('Có 2 người nhận tên Mẹ', [{ n: 'Mẹ · Vietcombank', b: 'vcb', s: '1204 2222 1234', to: 'W5' }, { n: 'Mẹ · Agribank', b: 'agribank', s: '1204 2222 5678', msg: 'Trong bản demo, anh chọn tài khoản Vietcombank để đi tiếp.' }], 'q tight')}
   <div class="q" style="font-size:12px;line-height:15.6px;color:#6B6B72;margin:10px 0 0 4px">Pivi chưa chuyển tiền cho tới khi anh chọn và xác nhận.</div><div class="grow"></div>`, ft: foot('Chuyển tới người khác?') });
