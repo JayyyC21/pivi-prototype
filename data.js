@@ -163,7 +163,7 @@ const FLOWS = {
       { s: 'HS', t: 'Màn hình chính', d: 'Bấm "Hỏi Pivi" hoặc mở app PVConnect.', h: '' },
       { s: 'TR', t: 'Chuyển tiền', d: 'Chọn người nhận, chọn số tiền, trượt để chuyển.', h: 'Chọn Mẹ, rồi 2 triệu.' },
       { s: 'C5c', t: 'Thanh toán hoá đơn', d: 'Pivi điền sẵn hoá đơn điện, anh trượt để trả.', h: 'Bấm "Duyệt hoá đơn điện".' },
-      { s: 'C1', t: 'Phân tích chi tiêu', d: 'Pivi chỉ ra vì sao chi tiêu tăng và đề xuất cách giảm.', h: 'Bấm "Ăn uống tăng 18%".' },
+      { s: 'C1', t: 'Tiêu được bao nhiêu tới lương', d: 'Pivi tính số tiền còn tiêu được mỗi ngày tới lương và nhắc anh giữ mức.', h: 'Bấm "Còn 4,8 triệu tới lương".' },
       { s: 'C3', t: 'Việc Pivi đang làm', d: 'Xem Pivi đang làm gì và làm tiếp việc dở.', h: 'Mở "Việc Pivi đang làm".' },
       { s: 'C4', t: 'Lịch sử giao dịch', d: 'Các việc đã xong, xếp theo dịch vụ.', h: '' },
       { s: 'C7', t: 'Cài đặt Pivi', d: 'Pivi nhớ gì và mức tự động.', h: '' }
