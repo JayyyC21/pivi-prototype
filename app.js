@@ -66,8 +66,8 @@ SC['T3-8'] = () => lock('09:05', 'Pivi', 'Tỷ giá AUD thấp hơn 2 tuần tr�
 SC.TB2 = () => lock('09:15', 'Cần anh duyệt', 'Mở sổ Cố Định 24 tháng cho con, 50.000.000 ₫. Anh duyệt là Pivi mở ngay.', [['Để sau', 'toast', '', 'Pivi giữ nguyên thông tin đã điền và nhắc lại sau.'], ['Xem và duyệt', 'go', 'T1-5', '', 1]]);
 
 /* Trang chủ (Homepage concept / T1-7) */
-/* 25/12 (anh): chấm sáng nhỏ trên nền vàng chuyển động rất nhẹ (Figma là PNG tĩnh nên làm bằng code) */
-const SPARK = `<div class="spark" aria-hidden="true">${[[45,15,3,6.8,0.4],[72,12,3,6.5,5.5],[31,8,2,6.0,0.4],[15,41,3,4.7,3.4],[32,46,4,7.8,3.5],[54,9,2,4.7,5.2],[41,32,2,6.4,3.4],[75,58,2,4.9,3.4],[28,29,2,6.4,0.4],[11,45,2,6.2,3.2],[44,35,4,7.7,2.2],[35,56,2,6.9,1.5],[77,25,4,6.2,2.1],[61,24,4,7.9,0.7],[57,16,3,5.0,2.9],[9,48,2,7.2,3.4]].map(([x, y, s, d, dl]) => `<i style="left:${x}%;top:${y}%;--s:${s}px;--d:${d}s;--dl:-${dl}s"></i>`).join('')}</div>`;
+/* 29/12 (anh): bỏ chấm sáng (cả lớp chấm trong ảnh Figma), thay bằng ánh sáng lướt rất nhẹ trên khối kính + quầng sáng thở chậm */
+const SPARK = `<div class="glow" aria-hidden="true"></div><div class="sheen" aria-hidden="true"></div>`;
 SC.HOME = (lan) => `<div class="scr hm"><div class="sky"><img src="assets/hero.png" alt="">${SPARK}</div>${sb()}
   <div class="hh"><div class="row"><button class="gl" data-act="toast" data-msg="Trang cá nhân nằm ngoài phạm vi bản demo này."><img src="assets/avatar.png" alt="Anh Minh"></button><button class="gl" data-act="toast" data-msg="Thông báo nằm ngoài phạm vi bản demo này.">${ICON.bell}</button></div>
   <h1 class="a">${greet().split(',')[0]}, <span style="color:#fff">${lan ? 'chị Lan' : 'anh Minh'}!</span></h1>
@@ -508,9 +508,9 @@ function autoplay(id, prev) {
   if (['T1-5', 'T1-5c', 'T2-3', 'W6', 'HD-2'].includes(id)) busy(1e7, id === 'T1-5c' ? 'Pivi đang mở sổ, anh chờ chút nhé.' : 'Face ID đang quét, anh chờ chút nhé.');
   const nx = { 'T1-5': 'T1-5b', W6: 'W7', 'HD-2': 'HD-3', 'T2-3': 'T2-4' }[id];
   if (nx) { later(() => { scrEl.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1150); later(() => go(nx), 1800); }
-  if (id === 'HOME' && S.balLock) { const h = scrEl.querySelector('.scr:not(.leaving)'); busy(2400, 'Face ID đang quét, anh chờ chút nhé.');
-    later(() => S.scr === 'HOME' && h.insertAdjacentHTML('beforeend', faceid()), 450); later(() => { h.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1600);
-    later(() => { S.balLock = false; h.querySelector('.fid-ov')?.classList.add('out'); h.querySelector('.bal')?.classList.remove('lk'); }, 2150); later(() => h.querySelector('.fid-ov')?.remove(), 2450); }
+  if (id === 'HOME' && S.balLock) { const h = scrEl.querySelector('.scr:not(.leaving)'); busy(3900, 'Face ID đang quét, anh chờ chút nhé.');
+    later(() => S.scr === 'HOME' && h.insertAdjacentHTML('beforeend', faceid()), 2000); later(() => { h.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 3150);
+    later(() => { S.balLock = false; h.querySelector('.fid-ov')?.classList.add('out'); h.querySelector('.bal')?.classList.remove('lk'); }, 3700); later(() => h.querySelector('.fid-ov')?.remove(), 4000); }
   if (id === 'D2') later(() => S.scr === 'D2' && go('D3'), 1600);
   if (id === 'T1-5c') later(() => S.scr === 'T1-5c' && go('T1-6'), 1600);
   t3play(id);

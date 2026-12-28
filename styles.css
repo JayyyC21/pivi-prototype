@@ -39,7 +39,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .card.glass{background:rgba(255,255,255,.55);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9)}
 .cover-phone{grid-column:2;grid-row:1/3;display:grid;place-items:center}
 .cover-phone .mini{width:min(380px,80%);aspect-ratio:440/956;border-radius:56px;background:#111;padding:12px;box-shadow:0 40px 80px rgba(60,40,0,.25)}
-.cover-phone .mini::after{content:"";display:block;width:100%;height:100%;border-radius:46px;background:url(assets/home-figma.png?v=1798137042) top/100% auto no-repeat #fff}
+.cover-phone .mini::after{content:"";display:block;width:100%;height:100%;border-radius:46px;background:url(assets/home-figma.png?v=1798480024) top/100% auto no-repeat #fff}
 
 /* stage */
 #stage{display:grid;grid-template-columns:300px minmax(0,1fr) 280px;grid-template-rows:1fr auto;gap:0 24px;padding:4px 28px 16px;min-height:0}
@@ -1114,11 +1114,12 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .in.vdock.stopped .vst .vmic{display:grid;place-items:center}
 .in.vdock .vst .vmic{color:#111113}
 .mic.stop .sq{display:block;width:12px;height:12px;border-radius:3px;background:#111113}.mic.stop{cursor:default}
-.sky .spark{position:absolute;inset:0;pointer-events:none}
-.sky .spark i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;box-shadow:0 0 6px 1px rgba(255,255,255,.8);opacity:.15;animation:spk var(--d) ease-in-out var(--dl) infinite}
-@keyframes spk{0%,100%{opacity:.15;transform:translate(0,0) scale(.7)}50%{opacity:.85;transform:translate(3px,-5px) scale(1)}}
-@media (prefers-reduced-motion:reduce){.sky .spark i{animation:none;opacity:.5}}
-.sky .spark{left:0;top:0;width:100%;height:100%;bottom:auto;right:auto}
+/* 29/12: nền header chỉ có 1 chuyển động nhẹ: quầng sáng thở chậm sau khối kính + vệt sáng lướt qua mép kính mỗi ~11 giây */
+.sky .glow{position:absolute;right:-60px;top:10px;width:300px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));opacity:0;animation:skyGlow 9s ease-in-out infinite alternate;pointer-events:none}
+.sky .sheen{position:absolute;right:0;top:0;width:100%;aspect-ratio:780/760;pointer-events:none;-webkit-mask:url(assets/hero-glass.png) top right/100% auto no-repeat;mask:url(assets/hero-glass.png) top right/100% auto no-repeat;background:linear-gradient(115deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 58%) no-repeat;background-size:300% 100%;background-position:120% 0;animation:skySheen 11s cubic-bezier(.45,0,.25,1) 1.2s infinite}
+@keyframes skyGlow{from{opacity:.05}to{opacity:.35}}
+@keyframes skySheen{0%{background-position:120% 0}26%,100%{background-position:-20% 0}}
+@media (prefers-reduced-motion:reduce){.sky .glow,.sky .sheen{animation:none}}
 /* 28/12: icon app PVConnect trên màn hình máy */
 .wall .apps{zoom:var(--wz,1);position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);margin:22px 16px 0;justify-items:center}
 .wall .appic{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;width:72px}
