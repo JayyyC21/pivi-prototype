@@ -118,7 +118,7 @@ SC.WB = () => { S.voice = true; return chat({ body: `${eb(greet(), 1)}${t36('Anh
 
 /* C1 · vào từ lối chung */
 const SUG = [['send', 'Gửi góp 2 triệu cho quỹ học', 'Lương tháng 12 đã về', 'C5b'], ['paper', 'Hoá đơn điện tháng 12', '1.240.000 đ · hạn 20/12', 'C5c'], ['chart', 'Chi tiêu tuần này', 'Ăn uống tăng 18% so với tuần trước', 'T3-2']];
-SC.C1 = () => chat({ top: hdr('BACK', true).replace('<span class="sp"></span>', '<span class="sp c1sp"><span class="c1up" aria-hidden="true">↑ Hội thoại trước</span></span>'), extra: `<button class="c1n" data-act="c1new" aria-label="Về tin mới nhất"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>`, body: `<div class="c1t">${C1H()}<div class="c1m">${eb(greet(), 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div><div style="margin-bottom:8px">${bento(DAYB, DUYET)}</div></div></div>` });
+SC.C1 = () => chat({ top: hdr('BACK', true).replace('<span class="sp"></span>', '<span class="sp c1sp"><button class="c1up" aria-label="Cuộn lên hội thoại trước">↑ Hội thoại trước</button></span>'), extra: `<button class="c1n" data-act="c1new" aria-label="Về tin mới nhất"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111113" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>`, body: `<div class="c1t">${C1H()}<div class="c1m">${eb(greet(), 1)}${t36('Anh cần Pivi giúp gì hôm nay?', false)}<div class="grow"></div><div style="margin-bottom:8px">${bento(DAYB, DUYET)}</div></div></div>` });
 SC.C3 = SC.C1;
 /* Lịch sử hội thoại nằm phía trên big title: cuộn lên để xem, nút "Mới nhất" đưa về big title */
 const C1H = () => `<div class="c1h"><div class="c1hs">${[
@@ -246,6 +246,22 @@ SC['SP-3'] = () => chat({ body: `${eb('Pivi gợi ý riêng cho anh')}${t36('Mua
   <button class="lnk" style="display:flex;align-items:center;gap:4px;margin-top:6px;line-height:16px" data-act="toast" data-msg="Mua sắm online tăng 3 tháng liền, trong khi quỹ học của bé là mục tiêu anh đặt ưu tiên.">Vì sao Pivi gợi ý${IL('chev', 14, '#0346B0')}</button>${slider('Trượt để áp dụng', 'apply')}</div>`, ft: foot('Để sau hoặc muốn sửa, anh nhắn Pivi') });
 
 
+/* 29/12 (comment anh): "Ăn uống tăng 18%" không mở dashboard nữa. Pivi tự phân tích hành vi chi tiêu, nói rõ vì sao, rồi tư vấn một việc cụ thể, liền mạch trong một hội thoại */
+const anTop = () => hdr('BACK', S.c5 === 'c');
+const AN = {
+  q1: 'Ăn uống tuần này tăng 18%, vì sao em?',
+  p1: 'Tăng chủ yếu vì đồ ăn đặt sau 21h: tuần này 7 lần, thường anh chỉ 2. Mỗi bữa khuya đắt gấp đôi bữa trưa vì phí giao đêm.',
+  c1: `<div class="cd kh sv2">${tth('Đồ ăn đặt sau 21h', 'Tuần này')}<div class="svn">980.000 ₫</div><i class="ke"></i>${dgs([['Số lần', '7 · thường 2'], ['Mỗi bữa', '≈ 140.000 ₫'], ['Hay đặt vào', 'Thứ 2 – Thứ 5']])}<div class="khn">Giao dịch thẻ và tài khoản 4 tuần gần nhất</div></div>`,
+  q2: 'Em giúp anh giảm khoản này',
+  p2: 'Em đề xuất hạn mức đồ ăn đêm 300 nghìn mỗi tuần, đúng nhịp cũ của anh. Cuối tuần còn dư, em chuyển vào quỹ học cho con.'
+};
+SC['AN-1'] = () => chat({ top: anTop(), body: `<div class="msgs">${qK(AN.q1)}${qP(AN.p1)}</div>${AN.c1}<div class="grow"></div>`, ft: foot(undefined, [[AN.q2, 'go', 'AN-2'], ['Để anh tự để ý', 'chipmsg']]) });
+SC['AN-2'] = () => chat({ top: anTop(), body: `<div class="msgs">${qK(AN.q1)}<div class="bp a">${AN.p1}</div>${AN.c1.replace('class="cd kh sv2"', 'class="cd kh sv2 a"')}${qK(AN.q2)}${qP(AN.p2)}</div>`,
+  dock: `<div class="cd kh sv2">${tth('Hạn mức đồ ăn đêm', 'Đề xuất')}<div class="svn">300.000 ₫<small style="font-size:15px;color:#6B6B72"> /tuần</small></div><i class="ke"></i>${dgs([['Chạm 80% hạn mức', 'Em nhắc anh'], ['Chủ nhật còn dư', 'Vào quỹ học cho con'], ['Để dành thêm', '≈ 2,7 triệu/tháng']])}${slider('Trượt để áp dụng', 'apply')}</div>`,
+  ft: foot('Muốn sửa gì, anh nhắn cho Pivi') });
+SC['AN-3'] = () => chat({ top: hdr('BACK', false, true), body: success({ l1: 'Đã đặt hạn mức đồ ăn đêm', n: '300.000', u: ' ₫/tuần', l3: 'Còn dư cuối tuần vào quỹ học cho con', card: `<div class="rows">${rows([['Chạm 80% hạn mức', 'Em nhắc anh'], ['Chủ nhật', 'Em chuyển phần dư vào quỹ'], ['Tắt lại', 'Trong Cài đặt Pivi']])}</div>`, sec: ['Cài đặt Pivi', 'Anh tắt hoặc chỉnh hạn mức này trong Cài đặt Pivi.'] }) });
+
+
 
 /* Widget flow */
 /* Thẻ người nhận theo concept Transfer (932:11104): logo ngân hàng, tên, ngân hàng | số tài khoản */
@@ -330,7 +346,7 @@ SC.B2 = () => chat({ top: hdrNB(), body: `<div class="msgs"><div class="dtl a">H
 SC.C5a = () => c5(greet(), 'Anh cần Pivi giúp gì hôm nay?', DAYB, DUYET);
 SC.C5b = () => c5('Lương tháng 12 đã về', 'Gửi góp 2 triệu cho quỹ học của bé nhé?', [['Gửi góp 2 triệu ngay', 'Quỹ học của bé đạt 64% mục tiêu sau lần này', 'go', 'T2-2'], ['Đổi số tiền', 'Anh nhắn, Pivi tính lại', 'toast', '', 'Anh nhắn số tiền mới, Pivi tính lại.'], ['Để sau', 'Pivi nhắc lại ngày 25/12', 'toast', '', 'Pivi sẽ nhắc lại ngày 25/12.']],
   `<span style="margin-top:auto;width:100%;height:8px;border-radius:4px;background:#FFF1C2;overflow:hidden;display:block"><i style="display:block;height:100%;width:64%;border-radius:4px;background:var(--rad);animation:grow64 1s .5s var(--ease) both"></i></span><span style="font-size:12px;font-weight:600;margin:8px 0 -1px">64% → 70%</span>`);
-SC.C5c = () => c5('Pivi nhắc anh', 'Có 1 việc cần anh duyệt hôm nay', [['Duyệt hoá đơn điện', '1.240.000 đ · hạn hôm nay 20/12', 'go', 'HD-1', '', 'paper'], ['Ăn uống tăng 18%', 'Cao hơn mức anh đặt', 'go', 'SP', '', 'chart'], ['Gửi góp 25/12', 'Pivi tự làm khi đến ngày', '', '', '', 'time']], DUYET);
+SC.C5c = () => c5('Pivi nhắc anh', 'Có 1 việc cần anh duyệt hôm nay', [['Duyệt hoá đơn điện', '1.240.000 đ · hạn hôm nay 20/12', 'go', 'HD-1', '', 'paper'], ['Ăn uống tăng 18%', 'Cao hơn tuần trước', 'go', 'AN-1', '', 'chart'], ['Gửi góp 25/12', 'Pivi tự làm khi đến ngày', '', '', '', 'time']], DUYET);
 SC.C6 = () => chat({ top: hdrT('Tất cả hội thoại', 'Mọi đoạn chat theo thời gian'), body: `<div class="msgs" style="margin-top:18px;gap:10px">
   <div class="day a" style="margin:0 0 -2px">Hôm qua</div><div class="bk a">Chuyển cho mẹ 2 triệu</div><div class="bp a">Đã chuyển 2.000.000 đ cho Mẹ.</div><button class="xc a" data-act="toast" data-msg="Trong bản demo, mở # Tiết kiệm để xem mẫu lịch sử.">↳ Đã xếp vào # Chuyển tiền</button>
   <div class="day a" style="margin:8px 0 -2px">Hôm nay</div><div class="bk a">Gửi tiết kiệm cho con thế nào cho lợi?</div><div class="bp a" style="margin-top:6px">Đã mở gửi góp cho con, 2.000.000 đ vào ngày lương mỗi tháng.</div><button class="xc a" data-act="go" data-to="C4">↳ Đã xếp vào # Tiết kiệm</button>
@@ -542,7 +558,7 @@ function t3play(id) {
    · Xong: (nếu trước đó có dòng trạng thái) gom thành 1 dòng nhỏ có thời gian, bấm mở lại · Suốt lúc chạy: mic đổi thành nút Dừng · Dừng: giữ phần đã trả lời + "Anh đã dừng" + chip Tiếp tục */
 const STOPI = '<i class="sq"></i>'; /* 25/12 (anh): cùng icon với nút dừng của ô voice; demo chỉ hiển thị, không cho bấm */
 const thk = () => `<div class="thk"><img src="assets/pivi-mascot.png" alt=""><span class="typing"><i></i><i></i><i></i></span></div>`;
-const DONE = { 'T1-3': ['Đã xem lãi suất 3 kỳ hạn · 3 giây', ['Đọc câu hỏi của anh', 'Xem lãi suất hôm nay', 'So 3 kỳ hạn cho 50 triệu', 'Soạn gợi ý, nói rõ lãi từng kỳ hạn']] };
+const DONE = { 'AN-1': ['Đã xem giao dịch ăn uống 4 tuần · 3 giây', ['Đọc câu hỏi của anh', 'Xem giao dịch ăn uống 4 tuần', 'Tách theo giờ và nơi đặt', 'So với nhịp thường của anh']], 'T1-3': ['Đã xem lãi suất 3 kỳ hạn · 3 giây', ['Đọc câu hỏi của anh', 'Xem lãi suất hôm nay', 'So 3 kỳ hạn cho 50 triệu', 'Soạn gợi ý, nói rõ lãi từng kỳ hạn']] };
 const dln = (t, steps) => `<button class="dln" data-act="dln"><span>${t}</span>${chev(14)}</button><div class="dll">${steps.map(x => `<div class="wl ok"><i class="ok">${ICON.ok}</i>${x}</div>`).join('')}</div>`;
 function setStop(host, on) {
   const m = host.querySelector('.ft .mic'); if (!m) return;
@@ -638,6 +654,7 @@ function c1Bind(root) {
   const atBot = () => h.scrollTop + h.clientHeight >= h.scrollHeight - 2;
   const fit = () => { t.style.setProperty('--ph', H() + 'px'); t.style.transform = `translateY(${up ? 0 : -H()}px)`; };
   const set = v => { if (v === up || Date.now() < lock) return; up = v; lock = Date.now() + 700; if (v) { h.scrollTop = h.scrollHeight; botAt = Date.now() + 700; } fit(); nb.classList.toggle('on', up); root.querySelector('.c1up')?.classList.toggle('off', up); };
+  root.querySelector('.c1up')?.addEventListener('click', e => { e.stopPropagation(); set(true); }); /* 29/12 (anh): chạm để tự cuộn lên */
   t.style.transition = 'none'; fit(); requestAnimationFrame(() => { fit(); h.scrollTop = h.scrollHeight; requestAnimationFrame(() => t.style.transition = ''); });
   h.addEventListener('scroll', () => { if (atBot()) { if (!botAt) botAt = Date.now(); } else botAt = 0; }, { passive: true });
   const leaveOk = () => atBot() && botAt && Date.now() - botAt > 350;
@@ -684,7 +701,7 @@ function done(what, sl) {
     later(() => S.scr === id && host.insertAdjacentHTML('beforeend', faceid()), 300); later(() => { host.querySelector('.fid-box')?.classList.add('done'); buzz(12); }, 1450);
     later(() => { const f = host.querySelector('.sl.fid'); if (f) f.querySelector('.lab').textContent = lab; host.querySelector('.fid-ov')?.remove(); }, 2000); return later(() => S.scr === id && go(to), 2700); }
   /* 24/12 (comment anh: trượt xong ngõ cụt) → báo đang áp dụng rồi sang màn thành công */
-  if (what === 'apply') { const id = S.scr; sl.outerHTML = busySl('Đang áp dụng…'); busy(1300, 'Pivi đang áp dụng, anh chờ chút nhé.'); return later(() => S.scr === id && go('SP-4'), 1300); }
+  if (what === 'apply') { const id = S.scr; sl.outerHTML = busySl('Đang áp dụng…'); busy(1300, 'Pivi đang áp dụng, anh chờ chút nhé.'); return later(() => S.scr === id && go(id === 'AN-2' ? 'AN-3' : 'SP-4'), 1300); }
   if (next) go(next);
 }
 /* chip → thành tin nhắn của khách, Pivi trả lời */
