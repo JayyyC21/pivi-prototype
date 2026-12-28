@@ -54,7 +54,8 @@ const widget = () => `<div class="wg a">
   <div class="vd"><i class="on"></i><i></i><i></i></div></div>
   <div class="tiles"><button class="tile" data-act="go" data-to="TR"><span>${ICON.send}</span>Chuyển tiền</button><button class="tile" data-act="toast" data-msg="Quét QR nằm ngoài phạm vi bản demo này."><span>${ICON.qr}</span>Quét QR</button></div>
 </div>`;
-SC.HS = () => `<div class="scr wall">${sb(1)}${widget()}<div class="wgl">PVConnect</div>${hi()}</div>`;
+/* 28/12 (anh): màn hình máy có thêm icon app PVConnect, chạm là vào thẳng Trang chủ */
+SC.HS = () => `<div class="scr wall">${sb(1)}${widget()}<div class="wgl">PVConnect</div><div class="apps a"><button class="appic" data-act="go" data-to="HOME" aria-label="Mở app PVConnect"><img src="assets/pvconnect-app.png" alt=""><span>PVConnect</span></button></div>${hi()}</div>`;
 SC.W1 = SC.HS;
 
 const lock = (time, title, text, btns, day = 'Thứ Hai, 25 tháng 11', open = false) => `<div class="scr wall">${sb(1)}<div class="lock"><p>${day}</p><h2>${time}</h2></div>

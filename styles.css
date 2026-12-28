@@ -1119,3 +1119,9 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 @keyframes spk{0%,100%{opacity:.15;transform:translate(0,0) scale(.7)}50%{opacity:.85;transform:translate(3px,-5px) scale(1)}}
 @media (prefers-reduced-motion:reduce){.sky .spark i{animation:none;opacity:.5}}
 .sky .spark{left:0;top:0;width:100%;height:100%;bottom:auto;right:auto}
+/* 28/12: icon app PVConnect trên màn hình máy */
+.wall .apps{zoom:var(--wz,1);position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);margin:22px 16px 0;justify-items:center}
+.wall .appic{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;padding:0;width:72px}
+.wall .appic img{width:62px;height:62px;border-radius:15px;display:block;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.wall .appic span{font-size:12px;line-height:14px;font-weight:500;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.wall .appic:active img{transform:scale(.92);filter:brightness(.92)}
