@@ -316,11 +316,11 @@ SC.W7 = () => chat({ top: hdr('BACK', false, true), body: success({ l1: 'Chuyể
 
 /* Điều hướng */
 /* Việc Pivi đang làm: mở ngay trong menu, chạm một việc để làm tiếp đúng chỗ đang dở (giống thẻ việc dở B1) */
-const WORKS = [['Mở sổ Học phí lớp 1 cho con · 3/4', 'Chờ anh xác nhận', 3, 'T1-5b'], ['Nhắc hoá đơn điện · 2/4', 'Pivi đang soạn, báo anh trước 20/12', 2, 'C5c']];
+const WORKS = [['Mở sổ Học phí lớp 1 cho con · 3/4', 'Chờ anh xác nhận', 3, 'T1-5b']];
 const DRAWER = () => `<div class="drw">
   <button class="pvc" data-act="go" data-to="C5">${mascot(56)}<span class="tx"><b>Pivi</b><small><i></i>1 việc cần duyệt</small></span>${chev(16, '#111113')}</button>
   <div class="srch gls2">${IL('search', 18, '#6B6B73')}Tìm hội thoại</div>
-  <div class="grp gls2 wkg"><button class="lr" data-act="drawerwork"><span class="ic36 w">${IL('time', 20)}</span><b>Việc Pivi đang làm</b><span class="badge">2</span><i class="wkc">${chev(16)}</i></button><div class="wkl"><div>${WORKS.map(w => `<button class="wk" data-act="wkgo" data-to="${w[3]}"><small>${w[0]}</small><b>${w[1]}</b><span class="bar4">${[0, 1, 2, 3].map(i => `<i class="${i < w[2] ? 'f' : ''}"></i>`).join('')}</span></button>`).join('')}</div></div></div>
+  <div class="grp gls2 wkg"><button class="lr" data-act="drawerwork"><span class="ic36 w">${IL('time', 20)}</span><b>Việc Pivi đang làm</b><span class="badge">1</span><i class="wkc">${chev(16)}</i></button><div class="wkl"><div>${WORKS.map(w => `<button class="wk" data-act="wkgo" data-to="${w[3]}"><small>${w[0]}</small><b>${w[1]}</b><span class="bar4">${[0, 1, 2, 3].map(i => `<i class="${i < w[2] ? 'f' : ''}"></i>`).join('')}</span></button>`).join('')}</div></div></div>
   <div class="dlbl">Đã xong</div>
   <div class="grp gls2 dx">${[['wallet', 'Tiết kiệm', '18/12', 'C4'], ['send', 'Chuyển tiền', '19/12'], ['paper', 'Hoá đơn', '15/12'], ['card', 'Thẻ', '02/12'], ['chart', 'Chi tiêu', '10/12'], ['profile', 'Hỗ trợ tài khoản', '28/11']].map(x => `<button class="lr" data-act="${x[3] ? 'go' : 'toast'}" data-to="${x[3] || ''}" data-msg="Trong bản demo, mở mục Tiết kiệm để xem mẫu lịch sử."><span class="ic36">${IL(x[0], 20)}</span><b>${x[1]}</b><span class="r">${x[2]}</span></button>`).join('')}</div>
   <div class="dfoot"><button class="gls2" data-act="toast" data-msg="Liên hệ hỗ trợ: tổng đài PVcomBank 1900 5555 92.">${ICON.call}Liên hệ hỗ trợ</button><button class="gls2 gear" data-act="go" data-to="C7" aria-label="Cài đặt">${IL('setting', 22)}</button></div></div>`;
