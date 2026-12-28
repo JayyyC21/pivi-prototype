@@ -250,16 +250,16 @@ SC['SP-3'] = () => chat({ body: `${eb('Pivi gợi ý riêng cho anh')}${t36('Mua
 const anTop = () => hdr('BACK', S.c5 === 'c');
 const AN = {
   q1: 'Ăn uống tuần này tăng 18%, vì sao em?',
-  p1: 'Tăng chủ yếu vì đồ ăn đặt sau 21h: tuần này 7 lần, thường anh chỉ 2. Mỗi bữa khuya đắt gấp đôi bữa trưa vì phí giao đêm.',
-  c1: `<div class="cd kh sv2">${tth('Đồ ăn đặt sau 21h', 'Tuần này')}<div class="svn">980.000 ₫</div><i class="ke"></i>${dgs([['Số lần', '7 · thường 2'], ['Mỗi bữa', '≈ 140.000 ₫'], ['Hay đặt vào', 'Thứ 2 – Thứ 5']])}</div>`,
+  p1: 'Chủ yếu vì anh đặt đồ ăn qua app nhiều hơn: tuần này 9 lần, tuần trước 4 lần. Phần lớn là bữa trưa ngày thường.',
+  c1: `<div class="cd kh sv2">${tth('Đặt đồ ăn qua app', 'Tuần này')}<div class="svn">765.000 ₫</div><i class="ke"></i>${dgs([['Số lần', '9 · tuần trước 4'], ['Mỗi lần', '≈ 85.000 ₫'], ['Hay đặt', 'Bữa trưa, Thứ 2 – Thứ 6']])}</div>`,
   q2: 'Em giúp anh giảm khoản này',
-  p2: 'Em đề xuất hạn mức đồ ăn đêm 300 nghìn mỗi tuần, đúng nhịp cũ của anh. Cuối tuần còn dư, em chuyển vào quỹ học cho con.'
+  p2: 'Em đề xuất mức 500 nghìn mỗi tuần cho đồ ăn đặt qua app. Gần chạm mức em nhắc anh, cuối tuần còn dư em chuyển vào tiết kiệm.'
 };
 SC['AN-1'] = () => chat({ top: anTop(), body: `<div class="msgs">${qK(AN.q1)}${qP(AN.p1)}</div>${AN.c1}<div class="grow"></div>`, ft: foot(undefined, [[AN.q2, 'go', 'AN-2'], ['Để anh tự để ý', 'chipmsg']]) });
 SC['AN-2'] = () => chat({ top: anTop(), body: `<div class="msgs">${qK(AN.q1)}<div class="bp a">${AN.p1}</div>${AN.c1.replace('class="cd kh sv2"', 'class="cd kh sv2 a"')}${qK(AN.q2)}${qP(AN.p2)}</div>`,
-  dock: `<div class="cd kh sv2">${tth('Hạn mức đồ ăn đêm', 'Đề xuất')}<div class="svn">300.000 ₫<small style="font-size:15px;color:#6B6B72"> /tuần</small></div><i class="ke"></i>${dgs([['Chạm 80% hạn mức', 'Em nhắc anh'], ['Chủ nhật còn dư', 'Vào quỹ học cho con'], ['Để dành thêm', '≈ 2,7 triệu/tháng']])}${slider('Trượt để áp dụng', 'apply')}</div>`,
+  dock: `<div class="cd kh sv2">${tth('Mức chi đặt đồ ăn', 'Đề xuất')}<div class="svn">500.000 ₫<small style="font-size:15px;color:#6B6B72"> /tuần</small></div><i class="ke"></i>${dgs([['Gần chạm mức', 'Em nhắc anh'], ['Cuối tuần còn dư', 'Chuyển vào tiết kiệm'], ['Mỗi tháng để dành', '≈ 1 triệu']])}${slider('Trượt để áp dụng', 'apply')}</div>`,
   ft: foot('Muốn sửa gì, anh nhắn cho Pivi') });
-SC['AN-3'] = () => chat({ top: hdr('BACK', false, true), body: success({ l1: 'Đã đặt hạn mức đồ ăn đêm', n: '300.000', u: ' ₫/tuần', l3: 'Còn dư cuối tuần vào quỹ học cho con', card: `<div class="rows">${rows([['Chạm 80% hạn mức', 'Em nhắc anh'], ['Chủ nhật', 'Em chuyển phần dư vào quỹ'], ['Tắt lại', 'Trong Cài đặt Pivi']])}</div>`, sec: ['Cài đặt Pivi', 'Anh tắt hoặc chỉnh hạn mức này trong Cài đặt Pivi.'] }) });
+SC['AN-3'] = () => chat({ top: hdr('BACK', false, true), body: success({ l1: 'Đã đặt mức chi đặt đồ ăn', n: '500.000', u: ' ₫/tuần', l3: 'Cuối tuần còn dư sẽ vào tiết kiệm', card: `<div class="rows">${rows([['Gần chạm mức', 'Em nhắc anh'], ['Chủ nhật', 'Em chuyển phần dư vào tiết kiệm'], ['Tắt lại', 'Trong Cài đặt Pivi']])}</div>`, sec: ['Cài đặt Pivi', 'Anh tắt hoặc chỉnh mức này trong Cài đặt Pivi.'] }) });
 
 
 
@@ -560,7 +560,7 @@ function t3play(id) {
    · Xong: (nếu trước đó có dòng trạng thái) gom thành 1 dòng nhỏ có thời gian, bấm mở lại · Suốt lúc chạy: mic đổi thành nút Dừng · Dừng: giữ phần đã trả lời + "Anh đã dừng" + chip Tiếp tục */
 const STOPI = '<i class="sq"></i>'; /* 25/12 (anh): cùng icon với nút dừng của ô voice; demo chỉ hiển thị, không cho bấm */
 const thk = () => `<div class="thk"><img src="assets/pivi-mascot.png" alt=""><span class="typing"><i></i><i></i><i></i></span></div>`;
-const DONE = { 'AN-1': ['Đã xem giao dịch ăn uống 4 tuần · 3 giây', ['Đọc câu hỏi của anh', 'Xem giao dịch ăn uống 4 tuần', 'Tách theo giờ và nơi đặt', 'So với nhịp thường của anh']], 'T1-3': ['Đã xem lãi suất 3 kỳ hạn · 3 giây', ['Đọc câu hỏi của anh', 'Xem lãi suất hôm nay', 'So 3 kỳ hạn cho 50 triệu', 'Soạn gợi ý, nói rõ lãi từng kỳ hạn']] };
+const DONE = { 'AN-1': ['Đã xem giao dịch ăn uống 2 tuần · 3 giây', ['Đọc câu hỏi của anh', 'Xem giao dịch ăn uống 2 tuần', 'Tách theo nơi chi và giờ', 'So với tuần trước']], 'T1-3': ['Đã xem lãi suất 3 kỳ hạn · 3 giây', ['Đọc câu hỏi của anh', 'Xem lãi suất hôm nay', 'So 3 kỳ hạn cho 50 triệu', 'Soạn gợi ý, nói rõ lãi từng kỳ hạn']] };
 const dln = (t, steps) => `<button class="dln" data-act="dln"><span>${t}</span>${chev(14)}</button><div class="dll">${steps.map(x => `<div class="wl ok"><i class="ok">${ICON.ok}</i>${x}</div>`).join('')}</div>`;
 function setStop(host, on) {
   const m = host.querySelector('.ft .mic'); if (!m) return;
