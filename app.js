@@ -882,7 +882,7 @@ function endCard() {
 const tabs = $('#tabs');
 tabs.innerHTML = `<button data-view="cover">Tổng quan</button>` + ORDER.map(k => `<button data-flow="${k}">${FLOWS[k].tab}</button>`).join('');
 const TOUR = ORDER.filter(k => k !== 'free');
-$('#cards').innerHTML = `<button class="act1" data-flow="free"><span class="n">1</span><b>Tự trải nghiệm</b><span>Tự chạm, gõ hoặc nói với Pivi. Bản demo chỉ dựng sẵn: chuyển tiền, trả hoá đơn, xem việc Pivi đang làm, việc đã xong và cài đặt Pivi.</span><i>Bắt đầu ›</i></button>
+$('#cards').innerHTML = `<button class="act1" data-flow="free"><span class="n">1</span><b>Tự trải nghiệm</b><span>Demo có sẵn: chuyển tiền, trả hoá đơn, phân tích chi tiêu, việc Pivi đang làm, lịch sử và cài đặt.</span><i>Bắt đầu ›</i></button>
 <button class="act2" data-flow="${TOUR[0]}"><span class="n">2</span><b>Xem theo luồng</b><span class="tiers"><em>Tầng 1</em><span>Nhu cầu chung cho mọi khách</span><em>Tầng 2</em><span>Cá nhân hoá theo phân khúc</span><em>Tầng 3</em><span>Cá nhân hoá cho từng khách</span></span><i>Bắt đầu ›</i></button>`;
 
 function startFlow(k, i = 0) { S.voice = false;
