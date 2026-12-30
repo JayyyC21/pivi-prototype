@@ -39,7 +39,7 @@ button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .card.glass{background:rgba(255,255,255,.55);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.9)}
 .cover-phone{grid-column:2;grid-row:1/3;display:grid;place-items:center}
 .cover-phone .mini{width:min(380px,80%);aspect-ratio:440/956;border-radius:56px;background:#111;padding:12px;box-shadow:0 40px 80px rgba(60,40,0,.25)}
-.cover-phone .mini::after{content:"";display:block;width:100%;height:100%;border-radius:46px;background:url(assets/home-figma.png?v=1798481672) top/100% auto no-repeat #fff}
+.cover-phone .mini::after{content:"";display:block;width:100%;height:100%;border-radius:46px;background:url(assets/home-figma.png?v=1798645087) top/100% auto no-repeat #fff}
 
 /* stage */
 #stage{display:grid;grid-template-columns:300px minmax(0,1fr) 280px;grid-template-rows:1fr auto;gap:0 24px;padding:4px 28px 16px;min-height:0}
@@ -1158,3 +1158,15 @@ button.act2{border:0;font:inherit;color:inherit;cursor:pointer}
 .drw .dfoot button{font-weight:400}
 /* 29/12 (comment anh): chip không bấm được là <span>, phải căn giữa chữ như chip nút */
 span.chip{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+/* 30/12: section Dịch vụ dạng lưới icon, nổi hơn trong phân cấp Trang chủ */
+.svh{display:flex;align-items:center;justify-content:space-between;margin:4px 0 12px}
+.svh b{font-size:17px;line-height:22px;font-weight:600}
+.svh button{display:flex;align-items:center;gap:2px;font-size:14px;font-weight:500;color:#0346B0}
+.svg4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:28px}
+.svt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:0;background:none;border:0}
+.svt .ti{position:relative;width:60px;height:60px;border-radius:20px;background:var(--info,#EDF3FD);display:grid;place-items:center;color:#0346B0;box-shadow:inset 0 0 0 1px #DCE6F7;transition:transform .2s var(--ease)}
+.svt .ti svg{width:24px;height:24px}
+.svt:active .ti{transform:scale(.94)}
+.svt b{font-size:13px;line-height:16px;font-weight:500;color:#111113}
+.svt small{font-size:11px;line-height:13px;font-weight:600;color:#0346B0;margin-top:-6px}
+.svt .bd2{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:#E5474D;box-shadow:0 0 0 2px #EDF3FD}

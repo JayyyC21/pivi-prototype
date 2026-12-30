@@ -68,6 +68,10 @@ SC.TB2 = () => lock('09:15', 'Cần anh duyệt', 'Mở sổ Cố Định 24 th�
 /* Trang chủ (Homepage concept / T1-7) */
 /* 29/12 (anh): bỏ chấm sáng (cả lớp chấm trong ảnh Figma), thay bằng ánh sáng lướt rất nhẹ trên khối kính + quầng sáng thở chậm */
 const SPARK = `<div class="glow" aria-hidden="true"></div><div class="sheen" aria-hidden="true"></div>`;
+/* 30/12 (comment anh): section Dịch vụ nổi hơn. Tiêu đề + "Tất cả" bên phải, 4 ô icon lớn, ô Hoá đơn có trạng thái theo ngữ cảnh (Pivi biết hoá đơn sắp đến hạn) */
+const OOS = 'Mục này nằm ngoài phạm vi bản demo này.';
+const svcs = lan => `<div class="svh a"><b>Dịch vụ</b><button data-act="toast" data-msg="${OOS}">Tất cả${IL('chev', 14, '#0346B0')}</button></div>
+  <div class="svg4 a">${[['paper', 'Hoá đơn', lan ? '' : 'Hạn 20/12', lan ? ['toast', '', OOS] : ['go', 'HD-1']], ['call', 'Nạp ĐT', '', ['toast', '', OOS]], ['wallet', 'Tiết kiệm', '', ['toast', '', OOS]], ['card', 'Thẻ', '', ['toast', '', OOS]]].map(x => `<button class="svt${x[2] ? ' due' : ''}" data-act="${x[3][0]}" data-to="${x[3][1]}" data-msg="${x[3][2] || ''}"><span class="ti">${x[0] === 'call' ? ICON.call : IL(x[0], 24)}${x[2] ? '<i class="bd2"></i>' : ''}</span><b>${x[1]}</b>${x[2] ? `<small>${x[2]}</small>` : ''}</button>`).join('')}</div>`;
 SC.HOME = (lan) => `<div class="scr hm"><div class="sky"><img src="assets/hero.png" alt="">${SPARK}</div>${sb()}
   <div class="hh"><div class="row"><button class="gl" data-act="toast" data-msg="Trang cá nhân nằm ngoài phạm vi bản demo này."><img src="assets/avatar.png" alt="Anh Minh"></button><button class="gl" data-act="toast" data-msg="Thông báo nằm ngoài phạm vi bản demo này.">${ICON.bell}</button></div>
   <h1 class="a">${greet().split(',')[0]}, <span style="color:#fff">${lan ? 'chị Lan' : 'anh Minh'}!</span></h1>
@@ -75,8 +79,8 @@ SC.HOME = (lan) => `<div class="scr hm"><div class="sky"><img src="assets/hero.p
   <div class="a hin ${S.t1done || lan ? 'after' : ''}">${lan ? inp('Nhắn cho Pivi', 'T3-0').replace('data-act="mic"', 'data-act="go" data-to="T3-0"') : inp('Nhắn cho Pivi', 'C1')}</div></div>
   <div class="paper"><div class="bal a${S.balLock ? ' lk' : ''}"><small>Tổng số dư ${ICON.eye}</small><div><span class="num">${lan ? '420.000.000' : '128.450.000'} <span class="vnd">₫</span></span><span class="msk" aria-label="Số dư đang ẩn">${'<i></i>'.repeat(7)}</span></div></div>
   <div class="acts a"><button class="y" data-act="go" data-to="TR">${ICON.send}Chuyển tiền</button><button data-act="toast" data-msg="Quét QR nằm ngoài phạm vi bản demo này.">${ICON.qr}QR</button></div>
-  <div class="cap a">Dịch vụ</div><div class="svc a">${lan ? '<span>Hoá đơn</span>' : '<span data-act="go" data-to="HD-1">Hoá đơn</span>'}<span>Nạp ĐT</span><span>Tiết kiệm</span><span>Tất cả</span></div>
-  <div class="cap a">Dành cho bạn</div><div class="promo a"><i class="p3"></i><i class="p2"></i><button class="p1" data-act="toast" data-msg="Ưu đãi nằm ngoài phạm vi bản demo này."><small>PV OIL · ưu đãi</small><b>Hoàn 5% khi đổ xăng bằng thẻ PVConnect</b><span>Đến 31/12/2026</span></button></div></div>
+  ${svcs(lan)}
+  <div class="svh a"><b>Dành cho bạn</b></div><div class="promo a"><i class="p3"></i><i class="p2"></i><button class="p1" data-act="toast" data-msg="Ưu đãi nằm ngoài phạm vi bản demo này."><small>PV OIL · ưu đãi</small><b>Hoàn 5% khi đổ xăng bằng thẻ PVConnect</b><span>Đến 31/12/2026</span></button></div></div>
   <div class="tfade"></div>
   <div class="tabbar"><div class="home">${ICON.tabhome}Trang chủ</div><span class="t">${ICON.tabcard}</span><span class="t"><img src="assets/tab-history.png" alt="" width="22" height="22"></span><span class="t">${ICON.tabset}</span></div>${hi()}</div>`;
 SC['T1-7'] = () => { S.t1done = true; return SC.HOME(); };
