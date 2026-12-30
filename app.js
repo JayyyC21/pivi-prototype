@@ -70,8 +70,18 @@ SC.TB2 = () => lock('09:15', 'Cần anh duyệt', 'Mở sổ Cố Định 24 th�
 const SPARK = `<div class="glow" aria-hidden="true"></div><div class="sheen" aria-hidden="true"></div>`;
 /* 30/12 (comment anh): section Dịch vụ nổi hơn. Tiêu đề + "Tất cả" bên phải, 4 ô icon lớn, ô Hoá đơn có trạng thái theo ngữ cảnh (Pivi biết hoá đơn sắp đến hạn) */
 const OOS = 'Mục này nằm ngoài phạm vi bản demo này.';
+/* Icon hai lớp kính: khối xanh phía sau, tấm kính mờ phía trước */
+const GI = (() => { let n = 0; return (back, front, mark) => { const k = 'gi' + (++n);
+  return `<svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true"><defs><linearGradient id="${k}a" x1="6" y1="3" x2="28" y2="31" gradientUnits="userSpaceOnUse"><stop stop-color="#5B93EE"/><stop offset="1" stop-color="#0346B0"/></linearGradient><linearGradient id="${k}b" x1="10" y1="10" x2="30" y2="33" gradientUnits="userSpaceOnUse"><stop stop-color="#fff" stop-opacity=".78"/><stop offset="1" stop-color="#D3E2FA" stop-opacity=".62"/></linearGradient><linearGradient id="${k}s" x1="10" y1="10" x2="30" y2="33" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#A9C5F2"/></linearGradient><filter id="${k}f" x="-10" y="-10" width="56" height="56" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="2.2"/></filter><clipPath id="${k}c">${front}</clipPath></defs><g fill="url(#${k}a)">${back}</g><g clip-path="url(#${k}c)"><rect width="36" height="36" fill="#EDF3FD"/><g fill="url(#${k}a)" filter="url(#${k}f)">${back}</g></g><g fill="url(#${k}b)" stroke="url(#${k}s)">${front}</g><g stroke="#0346B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${mark}</g></svg>`; }; })();
+const GIC = {
+  bill: () => GI('<rect x="5" y="3" width="19" height="24" rx="5"/>', '<rect x="12" y="10" width="19" height="23" rx="5"/>', '<path d="M17 18h9M17 22.5h9M17 27h5"/>'),
+  phone: () => GI('<rect x="6" y="3" width="17" height="28" rx="5"/>', '<circle cx="23" cy="23" r="9.5"/>', '<path d="M23 18.8v8.4M18.8 23h8.4"/>'),
+  save: () => GI('<circle cx="14" cy="14" r="11"/>', '<rect x="11" y="13" width="21" height="19" rx="6"/>', '<path d="M16.5 26l3.6-4 2.8 2.4 4-4.9"/>'),
+  card: () => GI('<rect x="3" y="6" width="25" height="18" rx="5"/>', '<rect x="8" y="13" width="25" height="18" rx="5"/>', '<path d="M8.8 19h23.4M13 26h4.5"/>')
+};
 const svcs = lan => `<div class="svh a"><b>Dịch vụ</b><button data-act="toast" data-msg="${OOS}">Tất cả${IL('chev', 14, '#0346B0')}</button></div>
-  <div class="svg4 a">${[['paper', 'Hoá đơn', lan ? '' : 'Hạn 20/12', lan ? ['toast', '', OOS] : ['go', 'HD-1']], ['call', 'Nạp ĐT', '', ['toast', '', OOS]], ['wallet', 'Tiết kiệm', '', ['toast', '', OOS]], ['card', 'Thẻ', '', ['toast', '', OOS]]].map(x => `<button class="svt${x[2] ? ' due' : ''}" data-act="${x[3][0]}" data-to="${x[3][1]}" data-msg="${x[3][2] || ''}"><span class="ti">${x[0] === 'call' ? ICON.call : IL(x[0], 24)}${x[2] ? '<i class="bd2"></i>' : ''}</span><b>${x[1]}</b>${x[2] ? `<small>${x[2]}</small>` : ''}</button>`).join('')}</div>`;
+  <div class="svg4 a">${[['bill', 'Hoá đơn', lan ? 0 : 'HD-1'], ['phone', 'Nạp ĐT'], ['save', 'Tiết kiệm'], ['card', 'Thẻ']].map(x => `<button class="svt" ${x[2] ? `data-act="go" data-to="${x[2]}"` : `data-act="toast" data-msg="${OOS}"`}>${GIC[x[0]]()}<b>${x[1]}</b></button>`).join('')}</div>`;
+
 SC.HOME = (lan) => `<div class="scr hm"><div class="sky"><img src="assets/hero.png" alt="">${SPARK}</div>${sb()}
   <div class="hh"><div class="row"><button class="gl" data-act="toast" data-msg="Trang cá nhân nằm ngoài phạm vi bản demo này."><img src="assets/avatar.png" alt="Anh Minh"></button><button class="gl" data-act="toast" data-msg="Thông báo nằm ngoài phạm vi bản demo này.">${ICON.bell}</button></div>
   <h1 class="a">${greet().split(',')[0]}, <span style="color:#fff">${lan ? 'chị Lan' : 'anh Minh'}!</span></h1>
