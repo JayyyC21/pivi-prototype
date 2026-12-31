@@ -23,7 +23,7 @@
 
   var deferred = null;
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; var b = document.getElementById('pgInstall'); if (b) b.hidden = false; var s = document.getElementById('pgSteps'); if (s && mode === 'android') s.classList.add('alt'); });
-  window.addEventListener('appinstalled', function () { var c = document.querySelector('#pvGuide .pg-card'); if (c) c.innerHTML = '<div class="pg-ok">' + CHECK + '<b>Đã cài xong</b><p>Mở <b>Pivi demo</b> từ màn hình chính để xem toàn màn hình.</p></div>'; });
+  window.addEventListener('appinstalled', function () { var c = document.querySelector('#pvGuide .pg-card'); if (c) c.innerHTML = '<div class="pg-ok">' + CHECK + '<b>Đã cài xong</b><p>Mở <b>Demo PVConnect</b> từ màn hình chính để xem toàn màn hình.</p></div>'; });
 
   var ICON = '<img class="pg-app" src="assets/app-icon.png" alt="">';
   var SHARE = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0346B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
@@ -45,7 +45,7 @@
       step(3, 'Chạm ' + k(PLUS, 'Thêm vào MH chính') + ' rồi <b>Thêm</b>.') + '</ol>';
     arrow = '<div class="pg-arrow bl" aria-hidden="true"></div>';
   } else if (mode === 'android') {
-    body = '<button id="pgInstall" class="pg-cta" hidden>Cài Pivi demo</button>' +
+    body = '<button id="pgInstall" class="pg-cta" hidden>Cài Demo PVConnect</button>' +
       '<ol class="pg-steps" id="pgSteps">' +
       step(1, 'Chạm ' + k(KEBAB) + ' ở góc trên bên phải.') +
       step(2, 'Chọn ' + k(PLUS, 'Thêm vào màn hình chính') + '') +

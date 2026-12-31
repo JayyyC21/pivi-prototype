@@ -1,6 +1,6 @@
 {
-  "name": "Pivi demo · PVConnect",
-  "short_name": "Pivi demo",
+  "name": "Demo PVConnect",
+  "short_name": "Demo PVConnect",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
